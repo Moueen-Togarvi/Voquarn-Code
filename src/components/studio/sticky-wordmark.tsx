@@ -45,18 +45,27 @@ export function StickyWordmark({ stats, leftLabel, rightLabel, word = "voquarn" 
       if (Math.abs(p - lastP) < 0.0004) return;
       lastP = p;
 
-      const night = easeOut(range(p, 0.1, 0.3));
-      const circle = easeInOut(range(p, 0.8, 0.99));
-      const statsIn = easeOut(range(p, 0.58, 0.74));
+      const night = easeOut(range(p, 0.08, 0.24));
+      const circle = easeInOut(range(p, 0.68, 0.88));
+      const statsIn = easeOut(range(p, 0.48, 0.62));
       const st = section.style;
       st.setProperty("--sw-p", p.toFixed(4));
       st.setProperty("--sw-night", night.toFixed(4));
-      st.setProperty("--sw-horizon", easeOut(range(p, 0.18, 0.42)).toFixed(4));
-      st.setProperty("--sw-mark", easeOut(range(p, 0.24, 0.52)).toFixed(4));
-      st.setProperty("--sw-labels", easeOut(range(p, 0.5, 0.64)).toFixed(4));
+      st.setProperty("--sw-horizon", easeOut(range(p, 0.14, 0.34)).toFixed(4));
+      st.setProperty("--sw-mark", easeOut(range(p, 0.2, 0.42)).toFixed(4));
+      st.setProperty("--sw-labels", easeOut(range(p, 0.4, 0.52)).toFixed(4));
       st.setProperty("--sw-stats", statsIn.toFixed(4));
       st.setProperty("--sw-circle", circle.toFixed(4));
-      st.setProperty("--sw-vis", night > 0 ? "1" : "0");
+      // Once the circle has filled the screen the (cream) overlay is hidden so the
+      // next section, tucked beneath, shows through with no empty scroll gap.
+      st.setProperty("--sw-vis", night > 0 && circle < 1 ? "1" : "0");
+      // The sticky hero underneath would otherwise peek out below the next
+      // section once the overlay is gone, so hide it after the reveal.
+      const hero = section.previousElementSibling as HTMLElement | null;
+      if (hero) {
+        const hidden = circle >= 1 ? "hidden" : "";
+        if (hero.style.visibility !== hidden) hero.style.visibility = hidden;
+      }
 
       const nextTheme = night > 0.5 && circle < 0.5 ? "dark" : "light";
       if (nextTheme !== theme) {
@@ -195,7 +204,7 @@ export function StickyWordmark({ stats, leftLabel, rightLabel, word = "voquarn" 
             >
               <dl className="ml-auto grid max-w-3xl grid-cols-3 gap-4 md:gap-8">
                 {stats.slice(0, 3).map((stat) => (
-                  <div key={stat.label} className="flex flex-col-reverse border-t border-[var(--night-line)] pt-3">
+                  <div key={stat.label} className="flex flex-col-reverse justify-end border-t border-[var(--night-line)] pt-3">
                     <dt className="mt-2 text-[12px] text-[var(--on-night-2)] md:text-[13px]">{stat.label}</dt>
                     <dd className="text-[clamp(1.6rem,3vw,2.4rem)] font-medium leading-none tracking-[-0.04em] text-[var(--on-night)]">
                       <CountUp value={stat.value} suffix={stat.suffix} active={statsActive} />

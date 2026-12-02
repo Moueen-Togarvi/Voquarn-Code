@@ -19,7 +19,7 @@ export function HomeHero() {
       </div>
 
       <div className="pointer-events-none relative z-10 flex h-full flex-col justify-between">
-        <div className="n-wrap pt-[104px] md:pt-[120px]">
+        <div className="n-wrap pt-[max(104px,23svh)] md:pt-[120px]">
           <RevealLines
             as="h1"
             onLoad

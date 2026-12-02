@@ -85,7 +85,7 @@ export default async function HomePage() {
       />
       <JsonLd data={faqJsonLd(faqItems)} />
 
-      <div className="relative">
+      <div className="relative -mb-[90svh]">
         <HomeHero />
         <StickyWordmark
           stats={stats}
@@ -94,7 +94,7 @@ export default async function HomePage() {
         />
       </div>
 
-      <section className="relative overflow-hidden pb-28 pt-24 md:pb-40 md:pt-36">
+      <section className="relative overflow-hidden bg-[var(--ground)] pb-14 pt-14 md:pb-20 md:pt-20">
         <div className="n-wrap">
           <Reveal as="p" className="n-label mb-8" variant="fade">
             The studio
@@ -109,7 +109,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-[var(--line)] py-24 md:py-32">
+      <section className="border-t border-[var(--line)] py-14 md:py-20">
         <div className="n-wrap">
           <ListRows
             label="What we do"
@@ -134,7 +134,7 @@ export default async function HomePage() {
 
       <PinnedWork id="portfolio" items={portfolioItems} />
 
-      <section className="pb-24 pt-24 md:pb-32 md:pt-36">
+      <section className="pb-14 pt-14 md:pb-20 md:pt-20">
         <div className="n-wrap">
           <Reveal as="p" className="n-label mb-8" variant="fade">
             Industry suites
@@ -156,7 +156,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-[var(--line)] py-24 md:py-32">
+      <section className="border-t border-[var(--line)] py-14 md:py-20">
         <div className="n-wrap grid gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
             <Reveal as="p" className="n-label mb-6" variant="fade">
@@ -175,7 +175,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="reviews" className="border-t border-[var(--line)] py-24 md:py-32">
+      <section id="reviews" className="border-t border-[var(--line)] py-14 md:py-20">
         <div className="n-wrap">
           <Reveal as="p" className="n-label mb-8" variant="fade">
             Client words

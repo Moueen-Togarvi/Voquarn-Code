@@ -23,10 +23,10 @@ export function ContactNight({ settings, headline = ["So, what's", "the idea?"] 
   return (
     <footer data-nav-theme="dark" className="n-night relative overflow-hidden">
       <div className="n-wrap relative z-10 pt-24 md:pt-36">
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
-          <div className="flex flex-col gap-8 md:col-span-3">
+        <div className="grid gap-12 text-center md:grid-cols-12 md:gap-8 md:text-left">
+          <div className="flex flex-col items-center gap-8 md:col-span-3 md:items-start">
             <p className="n-label">Contact</p>
-            <div className="flex flex-col gap-6 text-[var(--on-night)]">
+            <div className="flex flex-col items-start gap-6 text-left text-[var(--on-night)]">
               <AnalogClock label="Your time" />
               <AnalogClock timeZone="Asia/Karachi" label="Bahawalnagar, Pakistan" />
             </div>
@@ -61,7 +61,7 @@ export function ContactNight({ settings, headline = ["So, what's", "the idea?"] 
               </div>
             </Reveal>
 
-            <Reveal className="mt-10 flex flex-wrap items-center gap-6" delay={0.1}>
+            <Reveal className="mt-10 flex flex-wrap items-center justify-center gap-6 md:justify-start" delay={0.1}>
               <Btn href="/contact" tone="light">
                 Start a project
               </Btn>
@@ -84,11 +84,11 @@ export function ContactNight({ settings, headline = ["So, what's", "the idea?"] 
       </div>
 
       <div className="n-wrap relative z-10 -mt-16 pb-8 md:-mt-24">
-        <div className="flex flex-col gap-5 border-t border-[var(--night-line)] pt-6 text-[12px] text-[var(--on-night-2)] lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-5 border-t border-[var(--night-line)] pt-6 text-[12px] text-[var(--on-night-2)] items-center text-center lg:flex-row lg:items-center lg:justify-between lg:text-left">
           <p>
             © {new Date().getFullYear()} Voquarn Code, {settings.location}
           </p>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
+          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-5 gap-y-2 lg:justify-start">
             {footerLinks.map((link) => (
               <Link key={link.href} href={link.href} className="transition-colors hover:text-[var(--on-night)]">
                 {link.label}
@@ -101,7 +101,7 @@ export function ContactNight({ settings, headline = ["So, what's", "the idea?"] 
               Privacy
             </Link>
           </nav>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap justify-center gap-5">
             <a href={settings.socials.linkedin} target="_blank" rel="noreferrer" className="transition-colors hover:text-[var(--on-night)]">
               LinkedIn
             </a>

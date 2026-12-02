@@ -9,7 +9,7 @@ export function ClientLogos({ logos, categories }: { logos: ClientLogo[]; catego
   const loop = Array.from({ length: repeat }, () => logos).flat();
 
   return (
-    <section id="trusted" className="border-t border-[var(--line)] py-16 md:py-24">
+    <section id="trusted" className="border-t border-[var(--line)] py-10 md:py-14">
       <div className="n-wrap grid gap-8 md:grid-cols-12 md:items-center">
         <Reveal as="p" className="n-label md:col-span-3" variant="fade">
           Teams we&rsquo;ve worked with

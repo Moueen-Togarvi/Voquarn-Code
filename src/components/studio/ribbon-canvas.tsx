@@ -15,7 +15,7 @@ type XY = { x: number; y: number };
  * to evenly spaced points so the rope physics stays even along its length.
  */
 function restShape(width: number, height: number, narrow: boolean): XY[] {
-  const y0 = height * (narrow ? 0.6 : 0.66);
+  const y0 = height * (narrow ? 0.56 : 0.66);
   const R = narrow ? Math.min(height * 0.075, width * 0.1) : Math.min(height * 0.12, width * 0.062);
   const pts: XY[] = [];
   const line = (x1: number, x2: number, y: number) => {
