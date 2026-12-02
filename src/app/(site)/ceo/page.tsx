@@ -1,16 +1,16 @@
 import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { JsonLd } from "@/components/seo/json-ld";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { PageIntro } from "@/components/studio/page-intro";
+import { Reveal, RevealLines } from "@/components/studio/reveal";
+import { Btn, ULink } from "@/components/studio/buttons";
 import { buildMetadata } from "@/lib/metadata";
 import { personJsonLd } from "@/lib/schema";
 import { getSiteSettings } from "@/lib/data";
-import { Globe, Sparkles, MessageCircle, ArrowRight, CheckCircle2, ShieldCheck, Zap } from "lucide-react";
-import Link from "next/link";
 import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 
 const pageTitle = "Moueen Togarvi, Founder & CEO | Voquarn Code";
 const pageDescription =
-  "Meet Moueen Togarvi, Founder and CEO of Voquarn Code, leading web development, SEO, AI automation, and product engineering delivery.";
+  "Meet Moueen Togarvi, Founder and CEO of Voquarn Code, leading web development, AI automation, and product engineering delivery.";
 
 export const metadata = buildMetadata(
   pageTitle,
@@ -45,115 +45,84 @@ export default async function CeoPage() {
           path: "/ceo",
         })}
       />
-      <section className="page-section mt-14 lg:mt-16">
-        <SectionHeading
-          eyebrow="Our CEO"
-          title="Engineering Leadership & Strategic Vision"
-          description="Moueen Togarvi leads Voquarn Code with a singular focus: building high-performance, AI-integrated digital systems that drive measurable business outcomes without corporate bloat."
-          headingLevel="h1"
-        />
+      <PageIntro
+        eyebrow="Our CEO"
+        title={["Moueen", "Togarvi."]}
+        intro="Founder and CEO. Moueen leads Voquarn Code with one focus: high-performance, AI-integrated digital systems that drive measurable business outcomes without corporate bloat."
+      />
 
-        <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: CEO Profile Card */}
-          <div className="lg:col-span-5 bg-white border border-neutral-200 rounded-[2.5rem] p-8 sm:p-10 shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#ff5400]/5 rounded-full blur-2xl pointer-events-none" />
-            
-            {/* Avatar / Monogram */}
-            <div className="w-28 h-28 rounded-[2rem] bg-neutral-900 text-white font-display font-black text-4xl flex items-center justify-center shadow-lg mb-8">
-              MT
+      <section className="border-t border-[var(--line)] py-20 md:py-28">
+        <div className="n-wrap grid gap-12 md:grid-cols-12 md:gap-8">
+          <Reveal className="md:col-span-4">
+            <div className="relative flex aspect-square items-end overflow-hidden rounded-[4px] bg-[var(--night)] p-6 text-[var(--on-night)]">
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-[-20%] bottom-[-50%] h-full rounded-[50%]"
+                style={{ background: "radial-gradient(closest-side, rgba(123,63,228,0.55), rgba(255,84,0,0.2) 60%, transparent 75%)" }}
+              />
+              <span aria-hidden="true" className="relative text-[clamp(4rem,9vw,7rem)] font-semibold leading-none tracking-[-0.06em]">
+                MT
+              </span>
             </div>
-
-            <h3 className="font-display text-3xl font-black text-neutral-900 tracking-tight">
-              Moueen Togarvi
-            </h3>
-            <p className="mt-1.5 text-xs font-black uppercase tracking-widest text-[#ff5400]">
-              Founder & Chief Executive Officer
-            </p>
-            <p className="mt-6 text-sm text-neutral-600 leading-relaxed font-medium">
-              Moueen combines deep technical engineering expertise with strategic product vision. He oversees the core architecture, AI workflow integrations, and deployment standards across all client engagements at Voquarn Code.
-            </p>
-
-            <div className="mt-8 pt-8 border-t border-neutral-100 space-y-4">
+            <p className="mt-5 text-[1.2rem] font-medium tracking-[-0.02em]">Moueen Togarvi</p>
+            <p className="text-[14px] text-[var(--ink-2)]">Founder &amp; Chief Executive Officer</p>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
               <WhatsAppLink
                 href={`https://wa.me/${site.whatsapp}?text=Hi%20Moueen,%20I%20would%20like%20to%20discuss%20a%20strategic%20project%20with%20Voquarn%20Code.`}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#ff5400] py-4 text-xs font-black uppercase tracking-widest text-white hover:bg-[#e04800] shadow-lg transition-all hover:scale-105"
+                className="n-link n-link--accent"
               >
-                <MessageCircle className="w-4 h-4" /> Message CEO on WhatsApp
+                Message on WhatsApp
               </WhatsAppLink>
-
-              <div className="flex items-center justify-center gap-6 pt-4 text-neutral-400">
-                <a href={site.socials.linkedin} target="_blank" rel="noreferrer" className="hover:text-black transition-colors flex items-center gap-1.5 text-xs font-bold">
-                  <Globe className="w-4 h-4" /> Voquarn on LinkedIn
-                </a>
-              </div>
+              <ULink href={site.socials.linkedin} arrow="up-right" external>
+                Voquarn on LinkedIn
+              </ULink>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Right Column: CEO Philosophy & Pillars */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="bg-white border border-neutral-200 rounded-[2rem] p-8 shadow-md">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-[#ff5400]/10 flex items-center justify-center text-[#ff5400]">
-                  <Zap className="w-5 h-5" />
-                </div>
-                <h4 className="font-display text-xl font-bold text-neutral-900 tracking-tight">Velocity Over Bureaucracy</h4>
-              </div>
-              <p className="text-sm text-neutral-600 leading-relaxed font-medium">
-                &ldquo;We believe that lengthy meetings and corporate ceremony destroy product momentum. We keep our feedback loops instant, our documentation crisp, and our focus entirely on shipping high-converting software.&rdquo;
-              </p>
-            </div>
-
-            <div className="bg-white border border-neutral-200 rounded-[2rem] p-8 shadow-md">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600">
-                  <CheckCircle2 className="w-5 h-5" />
-                </div>
-                <h4 className="font-display text-xl font-bold text-neutral-900 tracking-tight">AI-First Engineering Standards</h4>
-              </div>
-              <p className="text-sm text-neutral-600 leading-relaxed font-medium">
-                &ldquo;Artificial Intelligence is not a gimmick to be tacked onto a website. We build autonomous lead scoring, automated triage, and smart workflows directly into the foundational Next.js and Supabase architecture.&rdquo;
-              </p>
-            </div>
-
-            <div className="bg-white border border-neutral-200 rounded-[2rem] p-8 shadow-md">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-600">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <h4 className="font-display text-xl font-bold text-neutral-900 tracking-tight">Uncompromising Digital Credibility</h4>
-              </div>
-              <p className="text-sm text-neutral-600 leading-relaxed font-medium">
-                &ldquo;Your website is your ultimate digital storefront. If it looks generic or loads slowly, you lose high-intent buyers instantly. We ensure every pixel we deploy reflects absolute industry leadership.&rdquo;
-              </p>
-            </div>
+          <div className="md:col-span-7 md:col-start-6">
+            <Reveal as="p" className="n-lead text-[var(--ink-2)]">
+              Moueen combines deep technical engineering expertise with strategic product vision. He oversees the core architecture,
+              AI workflow integrations, and deployment standards across all client engagements at Voquarn Code.
+            </Reveal>
+            <ol className="mt-14 border-b border-[var(--line)]">
+              {[
+                {
+                  title: "Velocity over bureaucracy",
+                  body: "Lengthy meetings and corporate ceremony destroy product momentum. We keep feedback loops instant, documentation crisp, and the focus on shipping software that converts.",
+                },
+                {
+                  title: "AI-first engineering standards",
+                  body: "AI is not a gimmick tacked onto a website. We build lead scoring, automated triage and smart workflows directly into the foundations of the product.",
+                },
+                {
+                  title: "Uncompromising digital credibility",
+                  body: "Your website is your storefront. If it looks generic or loads slowly, high-intent buyers leave. Every pixel we deploy should reflect leadership in your industry.",
+                },
+              ].map((pillar, index) => (
+                <li key={pillar.title} data-reveal="" className="grid grid-cols-[3rem_1fr] border-t border-[var(--line)] py-7">
+                  <span className="n-accent-text pt-1.5 text-[13px] tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h2 className="n-h4">{pillar.title}</h2>
+                    <p className="n-body mt-2 max-w-xl text-[var(--ink-2)]">&ldquo;{pillar.body}&rdquo;</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* Amazing Interactive Call to Action */}
-      <section className="page-section pt-12">
-        <div className="rounded-[2.5rem] border border-neutral-900 bg-neutral-900 p-10 sm:p-14 shadow-2xl relative overflow-hidden text-white flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#ff5400]/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="max-w-xl relative z-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ff5400]/20 border border-[#ff5400]/30 text-white text-[10px] font-black uppercase tracking-widest mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-[#ff5400]" /> Direct Partnership
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-black tracking-tight text-white leading-tight">
-              Ready to scope your project directly with our CEO?
-            </h2>
-            <p className="mt-4 text-neutral-300 text-sm sm:text-base leading-relaxed">
-              Bypass sales reps entirely. Discuss your architecture, timelines, and growth objectives directly with Moueen Togarvi.
-            </p>
+      <section className="border-t border-[var(--line)] py-20 md:py-28">
+        <div className="n-wrap grid gap-8 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-8">
+            <RevealLines as="h2" className="n-h2 max-w-[16ch]" lines={["Scope your project", "with the founder."]} />
+            <Reveal as="p" className="n-lead mt-6 max-w-xl text-[var(--ink-2)]" delay={0.1}>
+              Skip the sales reps. Discuss architecture, timelines and growth goals directly with Moueen.
+            </Reveal>
           </div>
-          <div className="relative z-10 w-full md:w-auto flex-shrink-0">
-            <Link
-              href="/contact"
-              className="w-full md:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#ff5400] px-8 py-5 text-xs font-black uppercase tracking-widest text-white hover:bg-[#e04800] shadow-xl transition-all hover:scale-105"
-            >
-              <span>Book Strategy Call</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+          <Reveal className="md:col-span-4 md:text-right" delay={0.2}>
+            <Btn href="/contact">Book a strategy call</Btn>
+          </Reveal>
         </div>
       </section>
     </>

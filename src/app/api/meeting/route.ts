@@ -27,7 +27,7 @@ type MeetingPayload = {
 
 const topics = new Set([
   "Project consultation",
-  "Website or SEO audit",
+  "Website audit",
   "AI and automation",
   "Partnership",
   "Other",

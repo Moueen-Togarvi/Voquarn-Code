@@ -23,7 +23,7 @@ export type Service = {
 export type PortfolioItem = {
   slug: string;
   title: string;
-  category: "Web Development" | "App Development" | "SEO" | "AI Solutions" | "Graphic Design" | "Ecommerce";
+  category: "Web Development" | "App Development" | "Game Development" | "AI Solutions" | "Graphic Design" | "Ecommerce";
   summary: string;
   outcome: string;
   stack: string[];
@@ -119,7 +119,7 @@ export const site = {
     facebook: "https://www.facebook.com/voquarncode",
   },
   description:
-    "Voquarn Code designs growth-ready websites, apps, SEO systems, and AI workflows for businesses that want sharp execution and clear outcomes.",
+    "Voquarn Code designs growth-ready websites, apps, games, and AI workflows for businesses that want sharp execution and clear outcomes.",
 };
 
 export const navItems: NavItem[] = [
@@ -306,7 +306,7 @@ export const portfolioItems: PortfolioItem[] = [
     category: "Web Development",
     summary: "A healthcare booking experience with service discovery, trust-building content, and appointment capture.",
     outcome: "32% increase in completed bookings within eight weeks of launch.",
-    stack: ["Next.js", "Tailwind CSS", "Forms", "SEO"],
+    stack: ["Next.js", "Tailwind CSS", "Forms"],
     liveUrl: "https://example.com/atlas-health",
     imageUrl: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=85&w=1200",
   },
@@ -321,14 +321,14 @@ export const portfolioItems: PortfolioItem[] = [
     imageUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&q=85&w=1200",
   },
   {
-    slug: "nexa-search-growth",
-    title: "Nexa Search Growth Sprint",
-    category: "SEO",
-    summary: "A technical SEO and content roadmap for a B2B services brand with weak organic visibility.",
-    outcome: "Doubled top-10 keyword coverage across priority service pages.",
-    stack: ["SEO audit", "Content strategy", "Schema"],
-    liveUrl: "https://example.com/nexa-growth",
-    imageUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=85&w=1200",
+    slug: "umbra",
+    title: "Umbra",
+    category: "Game Development",
+    summary: "A wordless, atmospheric silhouette platformer: a boy runs from home into the night and must find his way back across 40 short chapters.",
+    outcome: "Released free on itch.io as an HTML5 game, playable in the browser.",
+    stack: ["HTML5", "2D platformer", "itch.io"],
+    liveUrl: "https://voquarn.itch.io/umbra",
+    imageUrl: "/uploads/umbra-trailer.png",
   },
   {
     slug: "signaldesk-ai",
@@ -397,7 +397,7 @@ export const team: TeamMember[] = [
   {
     name: "Saad Ahmed",
     role: "Growth Strategist",
-    bio: "Connects SEO, funnel design, and content strategy to measurable acquisition goals.",
+    bio: "Connects funnel design, analytics, and content strategy to measurable acquisition goals.",
   },
   {
     name: "Mahnoor Ali",
@@ -419,7 +419,7 @@ export const pricingPlans: PricingPlan[] = [
     description: "For startups and small businesses that need a sharp first digital presence.",
     pricePkr: 10000,
     priceUsd: 35,
-    features: ["5-page website", "Lead form setup", "Basic SEO structure", "2 weeks support"],
+    features: ["5-page website", "Lead form setup", "Search-ready page structure", "2 weeks support"],
   },
   {
     name: "Growth",
@@ -427,7 +427,7 @@ export const pricingPlans: PricingPlan[] = [
     pricePkr: 45000,
     priceUsd: 160,
     featured: true,
-    features: ["10+ pages", "Portfolio or blog", "Advanced SEO", "CRM or WhatsApp workflow"],
+    features: ["10+ pages", "Portfolio or blog", "Analytics and tracking setup", "CRM or WhatsApp workflow"],
   },
   {
     name: "Scale",

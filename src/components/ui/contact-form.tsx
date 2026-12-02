@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Clock3, LifeBuoy, LoaderCircle, MessageSquare, Send } from "lucide-react";
+import { Clock3, LoaderCircle, MessageSquare, Send } from "lucide-react";
 import { trackLead } from "@/lib/pixels";
 import { Button } from "@/components/ui/button";
 import { ConfettiBurst } from "@/components/ui/confetti-burst";
@@ -20,11 +20,11 @@ import { Textarea } from "@/components/ui/textarea";
 // local list so the contact page does not pull the whole site-data module
 // (portfolio, team, testimonials, FAQs) into its client bundle for a few labels.
 const categoryOptions = [
+  "Game Development",
   "Web Development",
   "App Development",
   "SaaS Applications",
   "CRM & Management Systems",
-  "SEO & Growth",
   "Graphic Design",
   "Something else",
 ];
@@ -65,7 +65,7 @@ function validate(form: typeof initialState): FieldErrors {
 }
 
 const fieldClass =
-  "h-11 rounded-xl border-[var(--border)] bg-[var(--surface)] px-3.5 text-sm font-medium text-[var(--foreground)] shadow-none placeholder:text-[var(--muted)] focus-visible:border-[#ff5400] focus-visible:ring-[2px] focus-visible:ring-[#ff5400]/20";
+  "h-12 rounded-none border-0 border-b border-[var(--line)] bg-transparent px-0 text-[15px] text-[var(--ink)] shadow-none placeholder:text-[var(--ink-3)] focus-visible:border-[var(--ink)] focus-visible:ring-0";
 const invalidClass = "border-red-500/70 focus-visible:border-red-500 focus-visible:ring-red-500/20";
 const errorClass = "mt-1 text-[11px] font-semibold text-red-500";
 const srLabel = "sr-only";
@@ -118,28 +118,22 @@ export function ContactForm() {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--panel)] shadow-sm">
-      <header className="flex items-center gap-3 border-b border-[var(--border)] px-5 py-4">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#ff5400]/10 text-[#ff5400]">
-          <LifeBuoy className="size-4.5" aria-hidden="true" />
-        </span>
+    <div className="overflow-hidden border-t border-[var(--ink)]">
+      <header className="flex items-end justify-between gap-6 py-6">
         <div>
-          <h2 className="font-display text-[15px] font-bold leading-tight text-[var(--foreground)]">
-            Contact Voquarn Code
-          </h2>
-          <p className="text-xs leading-tight text-[var(--muted)]">We typically respond within 24 hours</p>
+          <p className="n-label">Project inquiry</p>
+          <h2 className="mt-1 text-[1.6rem] font-medium leading-tight tracking-[-0.035em]">Tell us about your project</h2>
         </div>
+        <p className="hidden shrink-0 text-[12px] text-[var(--ink-2)] sm:block">Reply within 24 hours</p>
       </header>
 
       {status === "success" ? (
-        <div className="flex flex-col items-center px-5 py-12 text-center">
+        <div className="py-12">
           {/* Mounted only by this branch, so it fires once per accepted inquiry. */}
           <ConfettiBurst />
-          <span className="flex size-12 items-center justify-center rounded-full bg-[#ff5400]/10 text-[#ff5400]">
-            <Send className="size-5" aria-hidden="true" />
-          </span>
-          <h3 className="mt-4 font-display text-lg font-bold text-[var(--foreground)]">Inquiry received</h3>
-          <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[var(--muted)]">
+          <div className="n-rule mb-8 w-24" />
+          <h3 className="text-[clamp(1.8rem,3.4vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.04em]">Inquiry received.</h3>
+          <p className="n-body mt-3 max-w-sm text-[var(--ink-2)]">
             {feedback} We will review the details and reply within 24 hours.
           </p>
           <Button
@@ -148,13 +142,13 @@ export function ContactForm() {
               setStatus("idle");
               setFeedback("");
             }}
-            className="mt-5 h-10 rounded-xl bg-[#ff5400] px-5 text-xs font-bold text-white hover:bg-[#e64c00]"
+            className="mt-5 h-11 rounded-[3px] bg-[var(--ink)] px-5 text-[14px] font-medium text-[var(--ground)] transition-colors hover:bg-[var(--accent-from)]"
           >
             Send another inquiry
           </Button>
         </div>
       ) : (
-        <form className="space-y-3 p-5" onSubmit={handleSubmit} noValidate>
+        <form className="space-y-3 py-5" onSubmit={handleSubmit} noValidate>
           <div className="sr-only" aria-hidden="true">
             <Label htmlFor="contact-company-website">Company website</Label>
             <Input
@@ -266,7 +260,7 @@ export function ContactForm() {
               onChange={(event) => update("message", event.target.value)}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? "contact-message-error" : undefined}
-              className={`min-h-[150px] resize-y rounded-xl border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 text-sm font-medium text-[var(--foreground)] shadow-none placeholder:text-[var(--muted)] focus-visible:border-[#ff5400] focus-visible:ring-[2px] focus-visible:ring-[#ff5400]/20 ${errors.message ? invalidClass : ""}`}
+              className={`min-h-[150px] resize-y rounded-none border-0 border-b border-[var(--line)] bg-transparent px-0 py-3 text-[15px] text-[var(--ink)] shadow-none placeholder:text-[var(--ink-3)] focus-visible:border-[var(--ink)] focus-visible:ring-0 ${errors.message ? invalidClass : ""}`}
               placeholder="Describe your project — goals, timeline, and budget range."
             />
             {errors.message ? <p id="contact-message-error" className={errorClass}>{errors.message}</p> : null}
@@ -275,7 +269,7 @@ export function ContactForm() {
           <Button
             type="submit"
             disabled={status === "loading"}
-            className="h-11 w-full rounded-xl bg-[#ff5400] text-sm font-bold text-white shadow-[0_6px_16px_rgba(255,84,0,0.25)] transition-colors hover:bg-[#e64c00]"
+            className="h-12 w-full rounded-[3px] bg-[var(--ink)] text-[15px] font-medium text-[var(--ground)] transition-colors duration-500 hover:bg-[var(--accent-from)]"
           >
             {status === "loading" ? (
               <LoaderCircle className="animate-spin" aria-hidden="true" />
@@ -287,27 +281,27 @@ export function ContactForm() {
 
           <p
             aria-live="polite"
-            className={`text-center text-[11px] font-semibold ${status === "error" ? "text-red-500" : "text-[var(--muted)]"}`}
+            className={`text-center text-[12px] ${status === "error" ? "text-red-600" : "text-[var(--ink-2)]"}`}
           >
             {feedback || "No spam — your details are only used to reply to this inquiry."}
           </p>
         </form>
       )}
 
-      <section className="border-t border-[var(--border)] px-5 py-4">
-        <h3 className="flex items-center gap-2 text-xs font-semibold text-[var(--muted)]">
+      <section className="border-t border-[var(--border)] px-0 py-5">
+        <h3 className="flex items-center gap-2 text-[12px] text-[var(--ink-2)]">
           <Clock3 className="size-3.5" aria-hidden="true" />
           Reserved tickets
         </h3>
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-3">
           {reservedTickets.map((ticket) => (
             <li
               key={ticket.id}
-              className="flex items-center gap-3 rounded-xl bg-[var(--surface)] px-3.5 py-2.5"
+              className="flex items-center gap-3 border-t border-[var(--line)] py-2.5 last:border-b"
             >
               <MessageSquare className="size-3.5 shrink-0 text-[var(--muted)]" aria-hidden="true" />
               {/* Subjects belong to other clients, so only the age is legible. */}
-              <span className="min-w-0 flex-1 select-none truncate text-sm font-semibold text-[var(--foreground)] blur-[5px]" aria-hidden="true">
+              <span className="min-w-0 flex-1 select-none truncate text-sm text-[var(--ink)] blur-[5px]" aria-hidden="true">
                 {ticket.label}
               </span>
               <span className="shrink-0 text-[11px] font-medium text-[var(--muted)]">{ticket.age}</span>

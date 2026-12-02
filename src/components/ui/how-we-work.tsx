@@ -22,7 +22,7 @@ const PROCESS_STEPS = [
     num: "03",
     icon: Code,
     title: "Build",
-    description: "Clean, performant code with real functionality. Every feature tested, every page optimized for speed and SEO.",
+    description: "Clean, performant code with real functionality. Every feature tested, every page optimized for speed.",
     color: "#ff5400",
   },
   {

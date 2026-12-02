@@ -7,14 +7,14 @@ const locationKeywords = [
 
 const serviceClusters: Array<{ match: RegExp; keywords: string[] }> = [
   {
-    match: /seo|search/i,
+    match: /game/i,
     keywords: [
-      "technical SEO services",
-      "local SEO agency Pakistan",
-      "SEO audit services",
-      "on-page SEO company",
-      "ecommerce SEO Pakistan",
-      "SEO content strategy",
+      "game development company Pakistan",
+      "2D game development",
+      "HTML5 browser game development",
+      "mobile game development Pakistan",
+      "indie game studio",
+      "itch.io game publishing",
     ],
   },
   {
@@ -69,7 +69,7 @@ const serviceClusters: Array<{ match: RegExp; keywords: string[] }> = [
       "custom website development",
       "ecommerce website development Pakistan",
       "business website design",
-      "fast SEO friendly website development",
+      "fast website development",
     ],
   },
 ];

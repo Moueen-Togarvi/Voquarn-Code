@@ -1,27 +1,28 @@
-import Link from "next/link";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { JsonLd } from "@/components/seo/json-ld";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { ServicesToggle } from "@/components/ui/services-toggle";
 import { buildMetadata } from "@/lib/metadata";
 import { itemListJsonLd, serviceJsonLd } from "@/lib/schema";
 import { getServices, getSiteSettings } from "@/lib/data";
-import { GSAPReveal, GSAPStagger } from "@/components/ui/gsap-reveal";
+import { PageIntro } from "@/components/studio/page-intro";
+import { MediaCard } from "@/components/studio/media-card";
+import { ProcessSteps } from "@/components/studio/process-steps";
+import { Reveal, RevealLines } from "@/components/studio/reveal";
+import { ULink } from "@/components/studio/buttons";
+import { gamesFirst } from "@/lib/service-priority";
 
 const process = [
-  "Discovery and positioning",
-  "UX, structure, and visual direction",
-  "Build, content, and implementation",
-  "Launch support and iteration",
+  { title: "Discovery and positioning", body: "Goals, audience and scope agreed in writing before work starts." },
+  { title: "Structure and visual direction", body: "UX, page structure and the look, designed with your real content." },
+  { title: "Build and content", body: "Implementation, integrations and copy, tested on real devices." },
+  { title: "Launch and iteration", body: "Go live, measure, then improve with analytics and regular updates." },
 ];
 
-const pageTitle = "Web Development, SEO, Apps & AI Automation Services | Voquarn Code";
+const pageTitle = "Web, App, Game & AI Automation Services | Voquarn Code";
 const pageDescription =
-  "Explore Voquarn Code services for conversion-focused websites, mobile apps, SaaS products, SEO systems, and AI workflow automation.";
+  "Explore Voquarn Code services for conversion-focused websites, mobile apps, SaaS products, games, and AI workflow automation.";
 const pageKeywords = [
   "web development services Pakistan",
-  "SEO services Pakistan",
-  "technical SEO agency",
   "mobile app development services",
   "SaaS development agency",
   "AI automation services",
@@ -47,7 +48,8 @@ export const metadata = buildMetadata(
 export const revalidate = 3600;
 
 export default async function ServicesPage() {
-  const [services, settings] = await Promise.all([getServices(), getSiteSettings()]);
+  const [allServices, settings] = await Promise.all([getServices(), getSiteSettings()]);
+  const services = gamesFirst(allServices);
 
   return (
     <>
@@ -73,61 +75,74 @@ export default async function ServicesPage() {
           ...services.map(serviceJsonLd),
         ]}
       />
-      <section className="page-section mt-14 lg:mt-16 relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full pointer-events-none opacity-[0.06] z-0 blur-[120px]"
-          style={{ background: "radial-gradient(circle, #ff5400 0%, transparent 70%)" }}
-        />
-        <div className="relative z-10">
-          <GSAPReveal direction="up">
-            <SectionHeading
-              eyebrow="Services"
-              title="Execution across the work that shapes digital credibility"
-              description="We combine product thinking, strong visuals, and technical delivery so the final result looks sharp and performs like it was planned properly."
-              headingLevel="h1"
-            />
-          </GSAPReveal>
-          <GSAPReveal direction="up" delay={0.15}>
-            <div className="mt-10">
-              <ServicesToggle services={services} whatsapp={settings.whatsapp} />
+      <PageIntro
+        eyebrow="Services"
+        title={["Games, web, apps", "and AI, end to end."]}
+        intro="Product thinking, sharp visuals and solid engineering, so the result looks right and performs like it was planned properly."
+        chips={services.map((service) => ({ href: `#${service.id}`, label: service.title }))}
+      />
+
+      {services.map((service, index) => {
+        const included = service.subServices?.length
+          ? service.subServices.map((sub) => sub.name)
+          : service.deliverables;
+        return (
+          <section key={service.id} id={service.id} className="scroll-mt-24 border-t border-[var(--line)] py-20 md:py-28">
+            <div className="n-wrap grid gap-10 md:grid-cols-12 md:gap-8">
+              <Reveal className={`md:col-span-6 ${index % 2 ? "md:order-2 md:col-start-7" : ""}`}>
+                <MediaCard index={index + 1} label={service.title} caption={service.subServices?.length ? `${service.subServices.length} packages` : undefined} />
+              </Reveal>
+              <div className={`md:col-span-5 ${index % 2 ? "md:order-1" : "md:col-start-8"}`}>
+                <RevealLines as="h2" className="n-h3" lines={[service.title]} />
+                <Reveal as="p" className="n-body mt-5 text-[var(--ink-2)]" delay={0.1}>
+                  {service.description}
+                </Reveal>
+                {included.length ? (
+                  <Reveal className="mt-8" delay={0.15}>
+                    <p className="n-label mb-2">What&rsquo;s included</p>
+                    <ul className="border-b border-[var(--line)]">
+                      {included.slice(0, 6).map((item) => (
+                        <li key={item} className="border-t border-[var(--line)] py-3 text-[15px]">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </Reveal>
+                ) : null}
+                <Reveal className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[15px]" delay={0.2}>
+                  <ULink href={`/services/${service.id}`} accent>
+                    Details and pricing
+                  </ULink>
+                  <ULink href="/contact">Talk to us about {service.title.toLowerCase()}</ULink>
+                </Reveal>
+              </div>
             </div>
-          </GSAPReveal>
+          </section>
+        );
+      })}
+
+      <section id="pricing" className="scroll-mt-24 border-t border-[var(--line)] py-20 md:py-32">
+        <div className="n-wrap">
+          <Reveal as="p" className="n-label mb-8" variant="fade">
+            Pricing
+          </Reveal>
+          <RevealLines as="h2" className="n-h2 mb-12 max-w-[14ch] md:mb-16" lines={["Packages with", "clear prices."]} />
+          <Reveal>
+            <ServicesToggle services={services} whatsapp={settings.whatsapp} />
+          </Reveal>
         </div>
       </section>
 
-      <section className="page-section">
-        <GSAPReveal direction="up">
-          <SectionHeading
-            eyebrow="Process"
-            title="A simple delivery rhythm"
-            description="Enough structure to keep things clear, without burying the project in ceremony."
-          />
-        </GSAPReveal>
-        <GSAPStagger className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-          {process.map((step, index) => (
-            <div key={step} className="rounded-[2rem] border border-neutral-200 bg-white p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
-              <p className="text-xs font-black uppercase tracking-[0.2em] text-[#ff5400]">Step {index + 1}</p>
-              <p className="mt-6 font-display text-2xl font-bold text-neutral-900 tracking-tight leading-snug">{step}</p>
-            </div>
-          ))}
-        </GSAPStagger>
-      </section>
-
-      <section className="page-section pt-12">
-        <GSAPReveal direction="up" delay={0.1}>
-          <div className="rounded-[2.5rem] border border-neutral-900 bg-neutral-900 p-10 sm:p-14 shadow-2xl relative overflow-hidden text-white">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#ff5400]/10 rounded-full blur-3xl pointer-events-none" />
-            <h2 className="font-display text-4xl sm:text-5xl font-black tracking-tight text-white max-w-3xl leading-tight">Need help choosing the right service mix?</h2>
-            <p className="mt-6 max-w-2xl text-neutral-300 text-base sm:text-lg leading-relaxed font-medium">
-              We can scope a focused launch, a multi-phase rebuild, or a growth plan that pairs design and delivery with acquisition.
-            </p>
-            <Link
-              href="/contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#ff5400] px-8 py-4 text-xs font-black uppercase tracking-widest text-white hover:bg-[#e04800] shadow-lg transition-all hover:scale-105"
-            >
-              Talk through your project
-            </Link>
-          </div>
-        </GSAPReveal>
+      <section className="border-t border-[var(--line)] py-20 md:py-32">
+        <div className="n-wrap">
+          <RevealLines as="h2" className="n-h2 mb-16 max-w-[14ch] md:mb-24" lines={["A simple", "delivery rhythm."]} />
+          <ProcessSteps steps={process} label="How a project runs" />
+          <Reveal className="mt-16" delay={0.1}>
+            <ULink href="/contact" accent>
+              Need help choosing the right mix? Talk it through
+            </ULink>
+          </Reveal>
+        </div>
       </section>
     </>
   );

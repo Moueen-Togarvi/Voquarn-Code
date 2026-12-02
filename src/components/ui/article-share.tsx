@@ -29,7 +29,7 @@ export function ArticleShare({ title, url }: { title: string; url: string }) {
       <button
         type="button"
         onClick={copyLink}
-        className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--panel)] px-3 text-xs font-bold text-[var(--foreground)] hover:border-[#ff5400]/50 hover:text-[#ff5400] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5400]"
+        className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-[var(--line)] px-3 text-[13px] text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
       >
         {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
         {copied ? "Copied" : "Copy"}
@@ -37,7 +37,7 @@ export function ArticleShare({ title, url }: { title: string; url: string }) {
       <button
         type="button"
         onClick={shareArticle}
-        className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#ff5400] px-3 text-xs font-bold text-white hover:bg-[#e04800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5400] focus-visible:ring-offset-2"
+        className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[3px] bg-[var(--ink)] px-3 text-[13px] text-[var(--ground)] transition-colors duration-500 hover:bg-[var(--accent-from)]"
       >
         <Share2 className="h-4 w-4" aria-hidden="true" />
         Share

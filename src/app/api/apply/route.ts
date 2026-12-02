@@ -63,9 +63,9 @@ export async function POST(request: Request) {
     const fileName = cleanText(body.fileName, 255).split(/[\\/]/).pop() || "cv.pdf";
     const fileMatch = body.fileData?.match(/^data:([^;,]*);base64,([\s\S]+)$/);
 
-    if (!name || !email || !phone || !role || !github || !fileMatch) {
+    if (!name || !email || !phone || !role || !fileMatch) {
       return NextResponse.json(
-        { message: "Name, email, phone, role, GitHub URL, and CV file are required." },
+        { message: "Name, email, phone, role, and CV file are required." },
         { status: 400 },
       );
     }
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: "Enter a valid email address." }, { status: 400 });
     }
 
-    if (!isSafeHttpUrl(github) || (website && !isSafeHttpUrl(website))) {
+    if ((github && !isSafeHttpUrl(github)) || (website && !isSafeHttpUrl(website))) {
       return NextResponse.json({ message: "Enter valid GitHub and portfolio URLs." }, { status: 400 });
     }
 

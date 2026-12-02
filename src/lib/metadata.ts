@@ -8,7 +8,6 @@ import { getSiteUrl } from "@/lib/site-url";
 const defaultKeywords = [
   "Voquarn Code",
   "web development agency",
-  "SEO services",
   "app development",
   "AI automation",
   "Next.js development",
@@ -114,7 +113,7 @@ export function buildMetadata(
     },
     ...(Object.keys(verification).length > 0 ? { verification } : {}),
     category: "Technology",
-    classification: "Web development, SEO, mobile apps, SaaS, and AI automation",
+    classification: "Web development, mobile apps, SaaS, games, and AI automation",
     referrer: "origin-when-cross-origin",
     formatDetection: {
       email: false,

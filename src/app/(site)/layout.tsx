@@ -1,9 +1,8 @@
-import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
+import { ContactNight } from "@/components/studio/contact-night";
 import { siteIdentityJsonLd } from "@/lib/schema";
-import { getSiteSettings } from "@/lib/data";
-import { DeferredSiteEffects } from "@/components/layout/deferred-site-effects";
+import { getPortfolioItems, getServices, getSiteSettings } from "@/lib/data";
 import { MetaPixel } from "@/components/analytics/meta-pixel";
 import { TikTokPixel } from "@/components/analytics/tiktok-pixel";
 
@@ -12,7 +11,16 @@ import { TikTokPixel } from "@/components/analytics/tiktok-pixel";
 // the DB-backed (site) routes.
 export const revalidate = 3600;
 
-// Site-only chrome (navbar, footer, WhatsApp button, cursor, intro loader,
+/** Header counts are decoration: a database hiccup must never break the shell. */
+async function countOf(load: () => Promise<unknown[]>) {
+  try {
+    return (await load()).length;
+  } catch {
+    return undefined;
+  }
+}
+
+// Site-only chrome (header, closing contact block, WhatsApp button and
 // structured data). Scoped to this route group so /admin renders its own
 // AdminShell instead — nothing here reaches the admin panel.
 export default async function SiteLayout({
@@ -20,7 +28,11 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const settings = await getSiteSettings();
+  const [settings, workCount, servicesCount] = await Promise.all([
+    getSiteSettings(),
+    countOf(getPortfolioItems),
+    countOf(getServices),
+  ]);
   const structuredData = siteIdentityJsonLd(settings);
 
   return (
@@ -33,13 +45,11 @@ export default async function SiteLayout({
           is loaded once globally from the root layout. */}
       <MetaPixel />
       <TikTokPixel />
-      <div className="relative flex min-h-screen flex-col overflow-x-clip">
-        <div className="pointer-events-none absolute inset-0 -z-50 bg-[radial-gradient(circle_at_top_left,var(--gradient-1),transparent_28%),radial-gradient(circle_at_top_right,var(--gradient-2),transparent_25%),var(--gradient-main)]" />
-        <Navbar />
+      <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[var(--ground)] text-[var(--ink)]">
+        <Navbar workCount={workCount} servicesCount={servicesCount} />
         <main className="flex-1">{children}</main>
-        <Footer settings={settings} />
+        <ContactNight settings={settings} />
         <WhatsAppFloat whatsapp={settings.whatsapp} />
-        <DeferredSiteEffects />
       </div>
     </>
   );

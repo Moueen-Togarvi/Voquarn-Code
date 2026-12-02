@@ -1,6 +1,6 @@
-import Link from "next/link";
+import type React from "react";
 import type { Metadata } from "next";
-import { ArrowRight, Home } from "lucide-react";
+import { Btn, ULink } from "@/components/studio/buttons";
 
 export const metadata: Metadata = {
   title: "Page Not Found | Voquarn Code",
@@ -9,33 +9,25 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[70vh] flex-col items-center justify-center px-6 text-center">
-      <span className="text-[120px] md:text-[180px] font-black leading-none text-[#ff5400]/15 select-none">
-        404
-      </span>
-
-      <h1 className="mt-[-24px] text-3xl md:text-4xl font-black uppercase tracking-tighter text-[var(--foreground)]">
-        Page Not Found
+    <section className="n-wrap flex min-h-[80svh] flex-col justify-end pb-20 pt-36 md:pb-28">
+      <p className="n-label mb-6">404</p>
+      <h1 className="n-h1 n-lines n-lines--load max-w-[12ch]">
+        <span style={{ "--i": 0 } as React.CSSProperties}>
+          <span>This page</span>
+        </span>
+        <span style={{ "--i": 1 } as React.CSSProperties}>
+          <span>wandered off.</span>
+        </span>
       </h1>
-
-      <p className="mt-4 max-w-md text-[15px] font-medium leading-7 text-[var(--muted)]">
-        The page you&apos;re looking for doesn&apos;t exist or has been moved. Let&apos;s get you back on track.
-      </p>
-
-      <div className="mt-8 flex flex-col sm:flex-row gap-3">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 rounded-full bg-[#ff5400] px-8 py-4 text-sm font-black uppercase tracking-widest text-white hover:scale-105 transition-all shadow-xl"
-        >
-          <Home size={16} /> Go Home
-        </Link>
-        <Link
-          href="/contact"
-          className="inline-flex items-center gap-2 rounded-full border-2 border-[var(--foreground)] bg-[var(--panel)] px-8 py-4 text-sm font-black uppercase tracking-widest text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] transition-all"
-        >
-          Contact Us <ArrowRight size={16} />
-        </Link>
+      <div className="mt-12 flex flex-col gap-8 md:mt-16 md:flex-row md:items-end md:justify-between">
+        <p className="n-lead max-w-md text-[var(--ink-2)]">
+          The page you&apos;re looking for doesn&apos;t exist or has been moved. Let&apos;s get you back on track.
+        </p>
+        <div className="flex items-center gap-7">
+          <Btn href="/">Go home</Btn>
+          <ULink href="/contact">Contact us</ULink>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

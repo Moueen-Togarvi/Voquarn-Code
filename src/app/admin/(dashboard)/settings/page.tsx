@@ -7,7 +7,7 @@ import { AdminPageHeader } from "@/components/admin/admin-page-header";
 
 const defaultSettings: Record<string, string> = {
   site_name: "Voquarn Code",
-  site_description: "Voquarn Code designs growth-ready websites, apps, SEO systems, and AI workflows for businesses.",
+  site_description: "Voquarn Code designs growth-ready websites, apps, games, and AI workflows for businesses.",
   site_email: "hello@voquarn.com",
   site_phone: "+92 324 1940988",
   site_whatsapp: "923241940988",

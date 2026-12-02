@@ -52,7 +52,7 @@ export async function GET() {
   lines.push(`> ${site.description}`);
   lines.push("");
   lines.push(
-    `${site.name} is a digital agency based in ${site.location}, serving clients in Pakistan and internationally. We build websites, mobile apps, SaaS products, SEO systems, and AI automation workflows. Published starting prices use PKR and USD; billing terms and final scope depend on the service.`,
+    `${site.name} is a digital agency based in ${site.location}, serving clients in Pakistan and internationally. We build websites, mobile apps, SaaS products, games, and AI automation workflows. Published starting prices use PKR and USD; billing terms and final scope depend on the service.`,
   );
   lines.push("");
   lines.push(`- Website: ${abs("/")}`);
@@ -66,7 +66,7 @@ export async function GET() {
   // ── Concise entity facts for direct answers and citations ──
   lines.push("## Quick facts");
   lines.push("");
-  lines.push(`- **What is ${site.name}?** A web development, SEO, mobile app, SaaS, and AI automation agency.`);
+  lines.push(`- **What is ${site.name}?** A web development, mobile app, SaaS, game development, and AI automation studio.`);
   lines.push(`- **Where is ${site.name} based?** ${site.location}.`);
   lines.push("- **Who does the agency serve?** Startups, local businesses, service companies, ecommerce brands, and international teams.");
   lines.push("- **Which markets are served?** Pakistan and remote clients worldwide, including the United States, United Kingdom, and United Arab Emirates.");
@@ -136,7 +136,7 @@ export async function GET() {
   lines.push(`- [Portfolio](${abs("/portfolio")}): Case studies with measured outcomes.`);
   lines.push(`- [About](${abs("/about")}): How the agency works and what it optimises for.`);
   lines.push(`- [Team](${abs("/team")}): The people delivering the work.`);
-  lines.push(`- [Blog](${abs("/blog")}): Articles on SEO, web performance, and AI workflows.`);
+  lines.push(`- [Blog](${abs("/blog")}): Articles on web development, performance, and AI workflows.`);
   lines.push(`- [Full publication sitemap](${abs("/sitemap.xml")}): All published articles and public pages.`);
   lines.push(`- [Contact](${abs("/contact")}): Project enquiries and quotes.`);
   lines.push("");

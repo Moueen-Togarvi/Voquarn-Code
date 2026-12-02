@@ -67,7 +67,7 @@ function TextNode({ node, nodeKey }: { node: RichNode; nodeKey: string }) {
       const href = safeHref(mark.attrs?.href);
       if (href) {
         const external = /^https?:\/\//i.test(href);
-        output = <a key={key} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} className="font-semibold text-[var(--blog-accent)] underline decoration-[#ff5400]/35 decoration-2 underline-offset-4 hover:text-[#ff5400] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5400]">{output}</a>;
+        output = <a key={key} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} className="font-semibold text-[var(--blog-accent)] underline decoration-[var(--accent-from)]/35 decoration-2 underline-offset-4 hover:text-[var(--accent-from)] focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-from)]">{output}</a>;
       }
     }
   }
@@ -89,21 +89,21 @@ function Node({ node, nodeKey, headingAnchor }: { node: RichNode; nodeKey: strin
       return <p className="my-5 text-[1.05rem] leading-8 text-[var(--muted)] sm:text-[1.1rem]">{children}</p>;
     case "heading": {
       const level = Number(node.attrs?.level ?? 2);
-      const className = "scroll-mt-28 font-display font-black tracking-tight text-[var(--foreground)]";
+      const className = "scroll-mt-28 font-medium tracking-[-0.035em] leading-[1.1] text-[var(--ink)]";
       if (level === 3) return <h3 id={headingAnchor ?? undefined} className={`${className} mb-3 mt-9 text-xl sm:text-2xl`}>{children}</h3>;
       if (level === 1) return <h2 id={headingAnchor ?? undefined} className={`${className} mb-4 mt-12 text-3xl sm:text-4xl`}>{children}</h2>;
       return <h2 id={headingAnchor ?? undefined} className={`${className} mb-4 mt-12 text-2xl sm:text-3xl`}>{children}</h2>;
     }
     case "bulletList":
-      return <ul className="my-6 list-disc space-y-2.5 pl-6 text-[1.05rem] leading-7 text-[var(--muted)] marker:text-[#ff5400] sm:text-[1.1rem]">{node.content?.map((item, index) => <Node key={`${nodeKey}-${index}`} node={item} nodeKey={`${nodeKey}-${index}`} />)}</ul>;
+      return <ul className="my-6 list-disc space-y-2.5 pl-6 text-[1.05rem] leading-7 text-[var(--muted)] marker:text-[var(--accent-from)] sm:text-[1.1rem]">{node.content?.map((item, index) => <Node key={`${nodeKey}-${index}`} node={item} nodeKey={`${nodeKey}-${index}`} />)}</ul>;
     case "orderedList":
-      return <ol className="my-6 list-decimal space-y-2.5 pl-6 text-[1.05rem] leading-7 text-[var(--muted)] marker:font-bold marker:text-[#ff5400] sm:text-[1.1rem]">{node.content?.map((item, index) => <Node key={`${nodeKey}-${index}`} node={item} nodeKey={`${nodeKey}-${index}`} />)}</ol>;
+      return <ol className="my-6 list-decimal space-y-2.5 pl-6 text-[1.05rem] leading-7 text-[var(--muted)] marker:font-bold marker:text-[var(--accent-from)] sm:text-[1.1rem]">{node.content?.map((item, index) => <Node key={`${nodeKey}-${index}`} node={item} nodeKey={`${nodeKey}-${index}`} />)}</ol>;
     case "listItem":
       return <li className="pl-1 [&>p]:my-0">{children}</li>;
     case "blockquote":
-      return <blockquote className="my-8 rounded-r-2xl border-l-4 border-[#ff5400] bg-[#ff5400]/6 px-6 py-2 italic [&_p]:text-[var(--foreground)]">{children}</blockquote>;
+      return <blockquote className="my-8 border-l-2 border-[var(--accent-from)] pl-6 py-1 text-[1.2rem] tracking-[-0.01em] [&_p]:text-[var(--foreground)]">{children}</blockquote>;
     case "codeBlock":
-      return <pre className="my-8 overflow-x-auto rounded-2xl border border-white/10 bg-[#111113] p-5 text-sm leading-6 text-neutral-100"><code>{plainText(node)}</code></pre>;
+      return <pre className="my-8 overflow-x-auto rounded-[4px] bg-[var(--night)] p-5 text-sm leading-6 text-neutral-100"><code>{plainText(node)}</code></pre>;
     case "horizontalRule":
       return <hr className="my-10 border-[var(--border)]" />;
     default:

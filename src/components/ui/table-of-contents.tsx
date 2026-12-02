@@ -43,9 +43,9 @@ export function TableOfContents({ items }: { items: TableOfContentsItem[] }) {
   return (
     <nav
       aria-labelledby="table-of-contents-heading"
-      className="hidden rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-5 shadow-[0_12px_30px_rgba(0,0,0,0.04)] lg:block"
+      className="hidden lg:block"
     >
-      <h2 id="table-of-contents-heading" className="mb-4 text-xs font-black uppercase tracking-[0.18em] text-[var(--foreground)]">
+      <h2 id="table-of-contents-heading" className="n-label mb-4">
         In this article
       </h2>
       <ol className="space-y-0.5 border-l border-[var(--border)]">
@@ -54,18 +54,18 @@ export function TableOfContents({ items }: { items: TableOfContentsItem[] }) {
           return (
             <li key={item.id} className="relative">
               {isActive && (
-                <span aria-hidden="true" className="absolute inset-y-0.5 -left-px w-[2px] rounded-full bg-[#ff5400]" />
+                <span aria-hidden="true" className="absolute inset-y-0.5 -left-px w-[2px] bg-[image:var(--accent-gradient)]" />
               )}
               <a
                 href={`#${item.id}`}
                 aria-current={isActive ? "location" : undefined}
                 onClick={() => setActiveId(item.id)}
-                className={`block rounded-r-md py-1 pr-1 text-[13px] leading-[1.45] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5400] ${
+                className={`block rounded-r-md py-1 pr-1 text-[13px] leading-[1.45] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-from)] ${
                   item.level === 3 ? "pl-7" : "pl-4"
                 } ${
                   isActive
-                    ? "font-bold text-[var(--blog-accent)]"
-                    : "text-[var(--muted)] hover:text-[#ff5400]"
+                    ? "text-[var(--ink)]"
+                    : "text-[var(--ink-2)] hover:text-[var(--ink)]"
                 }`}
               >
                 {item.label}

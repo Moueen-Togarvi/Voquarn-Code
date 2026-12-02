@@ -4,7 +4,6 @@ import { FormEvent, useMemo, useState } from "react";
 import {
   ArrowLeft,
   CalendarCheck,
-  CalendarDays,
   ChevronLeft,
   ChevronRight,
   LoaderCircle,
@@ -38,7 +37,7 @@ const commonTimezones = [
 // These four lists must stay in sync with the allow-lists in src/app/api/meeting/route.ts.
 const topics = [
   "Project consultation",
-  "Website or SEO audit",
+  "Website audit",
   "AI and automation",
   "Partnership",
   "Other",
@@ -247,9 +246,9 @@ export function MeetingBookingForm() {
   }
 
   const fieldClass =
-    "h-11 rounded-xl border-[var(--border)] bg-[var(--surface)] px-3.5 text-sm font-medium text-[var(--foreground)] shadow-none placeholder:text-[var(--muted)] focus-visible:border-[#ff5400] focus-visible:ring-[2px] focus-visible:ring-[#ff5400]/20";
+    "h-12 rounded-none border-0 border-b border-[var(--line)] bg-transparent px-0 text-[15px] text-[var(--ink)] shadow-none placeholder:text-[var(--ink-3)] focus-visible:border-[var(--ink)] focus-visible:ring-0";
   const metaSelectClass =
-    "h-10 w-full rounded-xl border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--foreground)] shadow-none focus-visible:border-[#ff5400] focus-visible:ring-[2px] focus-visible:ring-[#ff5400]/20";
+    "h-12 w-full rounded-none border-0 border-b border-[var(--line)] bg-transparent px-0 text-[15px] text-[var(--ink)] shadow-none focus-visible:border-[var(--ink)] focus-visible:ring-0";
 
   const selectedDate = form.date ? keyToUtcDate(form.date) : null;
   const selectedDayLabel = selectedDate
@@ -261,15 +260,13 @@ export function MeetingBookingForm() {
 
   if (status === "success") {
     return (
-      <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--panel)] shadow-sm">
-        <div className="flex flex-col items-center px-5 py-12 text-center">
+      <div className="overflow-hidden border-t border-[var(--ink)]">
+        <div className="py-12">
           {/* Mounted only by this branch, so it fires once per booked slot. */}
           <ConfettiBurst />
-          <span className="flex size-12 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
-            <CalendarCheck className="size-5" aria-hidden="true" />
-          </span>
-          <h3 className="mt-4 font-display text-lg font-bold text-[var(--foreground)]">Meeting requested</h3>
-          <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[var(--muted)]">
+          <div className="n-rule mb-8 w-24" />
+          <h3 className="text-[clamp(1.8rem,3.4vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.04em]">Meeting requested.</h3>
+          <p className="n-body mt-3 max-w-sm text-[var(--ink-2)]">
             {feedback} The slot is held only once our team confirms it by email.
           </p>
           <Button
@@ -279,7 +276,7 @@ export function MeetingBookingForm() {
               setFeedback("");
               setStep("slot");
             }}
-            className="mt-5 h-10 rounded-xl bg-[#ff5400] px-5 text-xs font-bold text-white hover:bg-[#e64c00]"
+            className="mt-5 h-11 rounded-[3px] bg-[var(--ink)] px-5 text-[14px] font-medium text-[var(--ground)] transition-colors hover:bg-[var(--accent-from)]"
           >
             Book another time
           </Button>
@@ -289,20 +286,16 @@ export function MeetingBookingForm() {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--panel)] shadow-sm">
-      <header className="flex items-center gap-3 border-b border-[var(--border)] px-5 py-4">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
-          <CalendarDays className="size-4.5" aria-hidden="true" />
-        </span>
+    <div className="overflow-hidden border-t border-[var(--ink)]">
+      <header className="flex items-end justify-between gap-6 py-6">
         <div>
-          <h2 className="font-display text-[15px] font-bold leading-tight text-[var(--foreground)]">
-            Schedule a meeting
-          </h2>
-          <p className="text-xs leading-tight text-[var(--muted)]">Pick a slot — we confirm it by email</p>
+          <p className="n-label">Book a meeting</p>
+          <h2 className="mt-1 text-[1.6rem] font-medium leading-tight tracking-[-0.035em]">Pick a time that suits you</h2>
         </div>
+        <p className="hidden shrink-0 text-[12px] text-[var(--ink-2)] sm:block">We confirm it by email</p>
       </header>
 
-      <div className="grid gap-2.5 border-b border-[var(--border)] px-5 py-3.5 sm:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-2 border-t border-[var(--line)] pb-6 pt-2 sm:grid-cols-2">
         <div>
           <Label htmlFor="meeting-topic" className="sr-only">Meeting topic</Label>
           <Select value={form.topic} onValueChange={(topic) => setForm((current) => ({ ...current, topic }))}>
@@ -355,11 +348,11 @@ export function MeetingBookingForm() {
       </div>
 
       {step === "slot" ? (
-        <div className="grid gap-4 p-5 sm:grid-cols-[1fr_10rem]">
+        <div className="grid gap-8 border-t border-[var(--line)] py-6 sm:grid-cols-[1fr_11rem]">
           <div>
             <div className="mb-2.5 flex items-center justify-between">
-              <p className="text-sm font-bold text-[var(--foreground)]">
-                {monthLabel} <span className="font-medium text-[var(--muted)]">{viewMonth.year}</span>
+              <p className="text-[1.15rem] font-medium tracking-[-0.02em]">
+                {monthLabel} <span className="text-[var(--ink-2)]">{viewMonth.year}</span>
               </p>
               <div className="flex gap-1">
                 <button
@@ -385,7 +378,7 @@ export function MeetingBookingForm() {
 
             <div className="grid grid-cols-7 gap-1">
               {weekdayLabels.map((weekday) => (
-                <div key={weekday} className="pb-1 text-center text-[10px] font-bold tracking-wide text-[var(--muted)]">
+                <div key={weekday} className="pb-2 text-center text-[11px] text-[var(--ink-2)]">
                   {weekday}
                 </div>
               ))}
@@ -399,12 +392,12 @@ export function MeetingBookingForm() {
                     disabled={!cell.selectable}
                     aria-pressed={form.date === cell.key}
                     onClick={() => setForm((current) => ({ ...current, date: cell.key, time: "" }))}
-                    className={`flex aspect-square items-center justify-center rounded-lg text-xs font-semibold transition-colors ${
+                    className={`flex aspect-square items-center justify-center rounded-full text-[13px] tabular-nums transition-colors ${
                       form.date === cell.key
-                        ? "bg-[#ff5400] text-white shadow-[0_4px_12px_rgba(255,84,0,0.3)]"
+                        ? "bg-[var(--ink)] text-[var(--ground)]"
                         : cell.selectable
-                          ? "bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--surface-hover)]"
-                          : "text-[var(--muted)] opacity-40"
+                          ? "text-[var(--ink)] ring-1 ring-inset ring-[var(--line)] hover:ring-[var(--ink)]"
+                          : "text-[var(--ink-3)] opacity-50"
                     }`}
                   >
                     {cell.day}
@@ -416,19 +409,17 @@ export function MeetingBookingForm() {
 
           <div className="min-w-0">
             <div className="mb-2.5 flex items-center justify-between gap-2">
-              <p className="truncate text-sm font-bold text-[var(--foreground)]">
+              <p className="truncate text-[1.15rem] font-medium tracking-[-0.02em]">
                 {selectedDayLabel || "Pick a day"}
               </p>
-              <div className="flex shrink-0 rounded-lg bg-[var(--surface)] p-0.5">
+              <div className="flex shrink-0 gap-0.5 text-[11px]">
                 {(["12h", "24h"] as const).map((option) => (
                   <button
                     key={option}
                     type="button"
                     onClick={() => setHourFormat(option)}
-                    className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold transition-colors ${
-                      hourFormat === option
-                        ? "bg-[var(--panel)] text-[var(--foreground)] shadow-sm"
-                        : "text-[var(--muted)]"
+                    className={`rounded-[3px] px-1.5 py-0.5 transition-colors ${
+                      hourFormat === option ? "bg-[var(--ink)] text-[var(--ground)]" : "text-[var(--ink-2)] hover:text-[var(--ink)]"
                     }`}
                   >
                     {option}
@@ -445,33 +436,33 @@ export function MeetingBookingForm() {
                       key={minutes}
                       type="button"
                       onClick={() => selectSlot(minutes)}
-                      className="w-full rounded-lg border border-[var(--border)] py-2 text-xs font-semibold text-[var(--foreground)] transition-colors hover:border-[#ff5400] hover:bg-[#ff5400]/10 hover:text-[#ff5400]"
+                      className="w-full rounded-[3px] border border-[var(--line)] py-2.5 text-[13px] tabular-nums text-[var(--ink)] transition-colors hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--ground)]"
                     >
                       {formatSlot(minutes, hourFormat)}
                     </button>
                   ))}
                 </div>
               ) : (
-                <p className="rounded-lg bg-[var(--surface)] px-3 py-6 text-center text-[11px] font-medium text-[var(--muted)]">
+                <p className="border-t border-[var(--line)] py-6 text-[12px] text-[var(--ink-2)]">
                   No slots left today. Try another day.
                 </p>
               )
             ) : (
-              <p className="rounded-lg bg-[var(--surface)] px-3 py-6 text-center text-[11px] font-medium text-[var(--muted)]">
+              <p className="border-t border-[var(--line)] py-6 text-[12px] text-[var(--ink-2)]">
                 Select a date to see open times.
               </p>
             )}
           </div>
         </div>
       ) : (
-        <form className="space-y-3 p-5" onSubmit={handleSubmit} noValidate>
+        <form className="space-y-3 py-5" onSubmit={handleSubmit} noValidate>
           <button
             type="button"
             onClick={() => {
               setStep("slot");
               setForm((current) => ({ ...current, time: "" }));
             }}
-            className="flex items-center gap-2 rounded-xl bg-[#ff5400]/10 px-3 py-2 text-xs font-bold text-[#ff5400] transition-colors hover:bg-[#ff5400]/15"
+            className="n-link flex items-center gap-2 text-[13px]"
           >
             <ArrowLeft className="size-3.5" aria-hidden="true" />
             {selectedFullLabel} · {formatSlot(timeToMinutes(form.time), hourFormat)} · {form.timezone}
@@ -547,7 +538,7 @@ export function MeetingBookingForm() {
               maxLength={3000}
               value={form.agenda}
               onChange={(event) => setForm((current) => ({ ...current, agenda: event.target.value }))}
-              className="min-h-[110px] resize-y rounded-xl border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 text-sm font-medium text-[var(--foreground)] shadow-none placeholder:text-[var(--muted)] focus-visible:border-[#ff5400] focus-visible:ring-[2px] focus-visible:ring-[#ff5400]/20"
+              className="min-h-[110px] resize-y rounded-none border-0 border-b border-[var(--line)] bg-transparent px-0 py-3 text-[15px] text-[var(--ink)] shadow-none placeholder:text-[var(--ink-3)] focus-visible:border-[var(--ink)] focus-visible:ring-0"
               placeholder="What would you like to cover?"
             />
           </div>
@@ -555,7 +546,7 @@ export function MeetingBookingForm() {
           <Button
             type="submit"
             disabled={status === "loading"}
-            className="h-11 w-full rounded-xl bg-emerald-600 text-sm font-bold text-white shadow-[0_6px_16px_rgba(5,150,105,0.25)] transition-colors hover:bg-emerald-700"
+            className="h-12 w-full rounded-[3px] bg-[var(--ink)] text-[15px] font-medium text-[var(--ground)] transition-colors duration-500 hover:bg-[var(--accent-from)]"
           >
             {status === "loading" ? (
               <LoaderCircle className="animate-spin" aria-hidden="true" />
@@ -567,7 +558,7 @@ export function MeetingBookingForm() {
 
           <p
             aria-live="polite"
-            className={`text-center text-[11px] font-semibold ${status === "error" ? "text-red-500" : "text-[var(--muted)]"}`}
+            className={`text-center text-[12px] ${status === "error" ? "text-red-600" : "text-[var(--ink-2)]"}`}
           >
             {feedback || "No payment required. Confirmation arrives by email."}
           </p>

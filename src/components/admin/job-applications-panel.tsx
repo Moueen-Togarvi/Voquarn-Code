@@ -356,9 +356,11 @@ export function JobApplicationsPanel() {
                   <a href={`tel:${selected.phone}`} className="inline-flex min-h-8 items-center gap-1.5 text-[var(--foreground)] hover:text-[#ff5400]">
                     <Phone size={15} /> {selected.phone}
                   </a>
-                  <a href={selected.githubUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-1.5 text-[var(--foreground)] hover:text-[#ff5400]">
-                    GitHub <ExternalLink size={14} />
-                  </a>
+                  {selected.githubUrl ? (
+                    <a href={selected.githubUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-1.5 text-[var(--foreground)] hover:text-[#ff5400]">
+                      GitHub <ExternalLink size={14} />
+                    </a>
+                  ) : null}
                   {selected.websiteUrl && (
                     <a href={selected.websiteUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-1.5 text-[var(--foreground)] hover:text-[#ff5400]">
                       Portfolio <ExternalLink size={14} />

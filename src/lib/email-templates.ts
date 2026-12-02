@@ -347,7 +347,7 @@ export function applyAdminEmail(
     detailRow("Phone", escapeHtml(input.phone || "Not provided")),
     detailRow(
       "GitHub",
-      `<a href="${escapeHtml(input.github)}" style="color:${BRAND_COLOR};text-decoration:none;">${escapeHtml(input.github)}</a>`,
+      input.github ? `<a href="${escapeHtml(input.github)}" style="color:${BRAND_COLOR};text-decoration:none;">${escapeHtml(input.github)}</a>` : "Not provided",
     ),
     detailRow(
       "Portfolio",

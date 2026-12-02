@@ -101,9 +101,7 @@ export function siteIdentityJsonLd(site: SiteSettings): JsonLdData {
         knowsAbout: [
           "Web development",
           "Next.js development",
-          "Search engine optimization",
-          "Technical SEO",
-          "Local SEO",
+          "Game development",
           "Mobile app development",
           "SaaS development",
           "AI workflow automation",
@@ -274,7 +272,7 @@ export function blogJsonLd(posts: BlogPost[]): Record<string, unknown> {
     "@type": "Blog",
     "@id": `${absoluteUrl("/blog")}#blog`,
     name: "Voquarn Code Blog",
-    description: "SEO articles, digital growth notes, and practical AI workflow guidance.",
+    description: "Web development articles, digital growth notes, and practical AI workflow guidance.",
     url: absoluteUrl("/blog"),
     publisher: { "@id": organizationId() },
     blogPost: posts.map((post) => ({

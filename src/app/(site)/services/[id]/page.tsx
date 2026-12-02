@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import { ArrowLeft, CheckCircle2, ArrowRight, Globe, Smartphone, Building2, Code2, Layers, MessageCircle, Star } from "lucide-react";
+import Image from "next/image";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { Reveal, RevealLines } from "@/components/studio/reveal";
+import { Btn, ULink } from "@/components/studio/buttons";
+import { FaqRows } from "@/components/studio/faq-rows";
 import { buildMetadata } from "@/lib/metadata";
 import { faqJsonLd, serviceJsonLd } from "@/lib/schema";
 import { getServices, getService, getPortfolioItems, getSiteSettings } from "@/lib/data";
@@ -13,23 +14,6 @@ import { serviceKeywordCluster } from "@/lib/seo-keywords";
 
 type ServiceDetailPageProps = {
   params: Promise<{ id: string }>;
-};
-
-// Helper to map categories and item IDs to elegant Lucide icons matching services
-const getPricingIcon = (categoryName: string, id: string) => {
-  if (categoryName.toLowerCase().includes("web")) {
-    return <Globe className="w-5 h-5 text-white" />;
-  }
-  if (categoryName.toLowerCase().includes("crm") || categoryName.toLowerCase().includes("management")) {
-    return <Building2 className="w-5 h-5 text-white" />;
-  }
-  if (id.toLowerCase().includes("saas")) {
-    return <Code2 className="w-5 h-5 text-white" />;
-  }
-  if (categoryName.toLowerCase().includes("app")) {
-    return <Smartphone className="w-5 h-5 text-white" />;
-  }
-  return <Layers className="w-5 h-5 text-white" />;
 };
 
 // Matches the "Best for SaaS" / "Most Popular" badges used in services-toggle.tsx.
@@ -78,8 +62,8 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
 function getRelatedWork(serviceTitle: string, portfolioItems: PortfolioItem[]) {
   const title = serviceTitle.toLowerCase();
   const keywordToCategory: [string, PortfolioItem["category"]][] = [
+    ["game", "Game Development"],
     ["ai", "AI Solutions"],
-    ["seo", "SEO"],
     ["design", "Graphic Design"],
     ["app", "App Development"],
     ["ecommerce", "Ecommerce"],
@@ -117,7 +101,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
   ];
 
   return (
-    <div className="relative bg-white text-black min-h-screen pt-40 lg:pt-48">
+    <div className="relative">
       <PageStructuredData
         path={`/services/${service.id}`}
         name={`${service.title} Services in Pakistan | Voquarn Code`}
@@ -132,209 +116,155 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
       />
       <JsonLd data={serviceJsonLd(service)} />
       <JsonLd data={faqJsonLd(serviceFaqs)} />
-      <section className="page-section relative overflow-hidden mt-14 lg:mt-16">
-        {/* Ambient signature orange gradient glow in background */}
-        <div 
-          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full pointer-events-none opacity-[0.05] z-0 blur-[140px]" 
-          style={{
-            background: "radial-gradient(circle, #ff5400 0%, transparent 70%)"
-          }}
-        />
 
-        <div className="relative z-10 mx-auto max-w-5xl">
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#ff5400] hover:text-[#ff5400]/80 transition-colors mb-8"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back to all services
-          </Link>
-
-          <div className="panel rounded-[2.5rem] p-8 sm:p-14 border border-neutral-200 bg-white shadow-xl relative z-10">
-            <span className="eyebrow text-[#ff5400] font-black">Service Overview</span>
-            <h1 className="mt-4 font-display text-4xl font-black tracking-tight text-neutral-900 sm:text-6xl uppercase leading-none">
-              {service.title}
-            </h1>
-            <p data-speakable className="mt-6 text-lg leading-relaxed text-neutral-600 max-w-3xl font-medium">
-              {service.description}
-            </p>
-            <section className="mt-10 space-y-5 border-t border-neutral-200 pt-8" aria-labelledby="service-questions">
-              <h2 id="service-questions" className="font-display text-2xl font-bold text-neutral-900">Before you start</h2>
-              {serviceFaqs.map((item) => (
-                <div key={item.question}>
-                  <h3 className="font-semibold text-neutral-900">{item.question}</h3>
-                  <p className="mt-2 leading-relaxed text-neutral-600">{item.answer}</p>
-                </div>
-              ))}
-              <Link href="/contact" className="inline-flex min-h-11 items-center font-semibold text-[#c83f00] underline underline-offset-4">Discuss the scope of your project</Link>
-            </section>
-
-            {/* Deliverables */}
-            <div className="mt-12 pt-12 border-t border-neutral-200">
-              <h2 className="font-display text-2xl font-bold text-neutral-900 mb-8 uppercase tracking-wide">
-                What We Deliver
-              </h2>
-              <div className="grid gap-6 sm:grid-cols-2">
-                {service.deliverables.map((item) => (
-                  <div key={item} className="flex items-start gap-4 p-6 rounded-2xl bg-neutral-50 border border-neutral-200/60 shadow-sm">
-                    <CheckCircle2 className="w-6 h-6 text-[#ff5400] flex-shrink-0 mt-0.5" />
-                    <div>
-                      <h3 className="font-bold text-lg text-neutral-900">{item}</h3>
-                      <p className="mt-1.5 text-xs text-neutral-500 font-medium leading-relaxed">
-                        High-fidelity execution, rigorous testing, and seamless integration tailored for your business goals.
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Sub-services / Sub-types breakdown */}
-            {service.subServices && service.subServices.length > 0 && (
-              <div className="mt-16 pt-16 border-t border-neutral-200">
-                <h2 className="font-display text-2xl font-bold text-neutral-900 mb-8 uppercase tracking-wide">
-                  Available Sub-types
-                </h2>
-                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                  {service.subServices.map((sub) => {
-                    const featured = featuredSubServiceIds.has(sub.id);
-                    const plan = servicePlans[service.id] ?? null;
-                    return (
-                    <article
-                      key={sub.id}
-                      className="group relative flex flex-col justify-between rounded-[32px] border border-neutral-200/80 bg-white p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.04)] h-full min-h-[380px]"
-                    >
-                      {featured && (
-                        <div className="absolute -right-11 top-6 w-40 rotate-45 bg-[#ff5400] py-1.5 shadow-[0_4px_12px_rgba(255,84,0,0.35)] z-20">
-                          <span className="flex items-center justify-center gap-1 text-[9px] font-black uppercase tracking-wider text-white">
-                            <Star className="w-2.5 h-2.5 fill-white" /> Best Choice
-                          </span>
-                        </div>
-                      )}
-
-                      <div className="relative z-10 flex flex-col h-full justify-between">
-
-                        {/* ── Top Row: Icon & Starting Price ── */}
-                        <div className="flex items-start justify-between">
-                          <div className="w-[46px] h-[46px] rounded-[14px] bg-[#ff5400] flex items-center justify-center shadow-[0_4px_12px_rgba(255,84,0,0.25)] group-hover:scale-105 transition-transform duration-300">
-                            {getPricingIcon(service.title, sub.id)}
-                          </div>
-                          <div className="text-right">
-                            <p className="text-[9px] font-semibold uppercase tracking-wide text-neutral-400">from</p>
-                            <p className="text-sm font-bold text-neutral-900">
-                              PKR <span className="text-[#ff5400]">{sub.pricePkr.toLocaleString()}</span>
-                              {plan ? <span className="text-[11px] text-neutral-400">{plan.unit}</span> : null}
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* ── Middle Section: Category, Title, Checklist ── */}
-                        <div className="mt-6 flex-1 flex flex-col justify-center">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-[13px] font-medium text-neutral-800">Voquarn</span>
-                            <span className="text-[11px] text-neutral-400">• {service.title}</span>
-                          </div>
-
-                          <h3 className="mt-1.5 text-base sm:text-[18px] font-bold text-neutral-900 tracking-tight leading-tight line-clamp-2">
-                            {sub.name}
-                          </h3>
-
-                          {plan ? (
-                            <p className="mt-3 rounded-lg bg-neutral-100 px-3 py-2 text-[11px] font-semibold text-neutral-500">
-                              <span className="text-neutral-900">Or</span> {plan.alternatives.join("  ·  ")}
-                            </p>
-                          ) : null}
-
-                          <div className="my-4 border-t border-neutral-200/80" />
-
-                          <ul className="space-y-2">
-                            {sub.features.slice(0, 3).map((feature) => (
-                              <li key={feature} className="flex items-center gap-2 text-[12px] font-medium text-neutral-500">
-                                <CheckCircle2 className="w-4 h-4 text-[#ff5400] flex-shrink-0" />
-                                <span className="truncate">{feature}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        {/* ── Bottom Section: Scope Button ── */}
-                        <div className="mt-6 pt-2">
-                          <div className="my-4 border-t border-neutral-200/80" />
-
-                          <WhatsAppLink
-                            href={`https://wa.me/${site.whatsapp}?text=Hi%20Voquarn%20Code,%20I%20want%20to%20discuss%20the%20${encodeURIComponent(service.title + " - " + sub.name)}%20package.`}
-                            className="w-full h-12 py-3 rounded-full text-white font-medium text-[13px] flex items-center justify-center transition-all duration-300 active:scale-[0.98] cursor-pointer tracking-wide bg-gradient-to-b from-[#ff6b21] to-[#e04800] hover:from-[#ff7c3b] hover:to-[#f05000] shadow-[0_8px_20px_rgba(255,84,0,0.2)]"
-                          >
-                            <MessageCircle className="w-4 h-4 mr-2" /> Discuss on WhatsApp
-                          </WhatsAppLink>
-                        </div>
-
-                      </div>
-                    </article>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-          </div>
+      <section className="n-wrap pb-16 pt-36 md:pb-24 md:pt-48">
+        <Reveal className="mb-6 flex gap-2 text-[13px] text-[var(--ink-2)]" variant="fade">
+          <ULink href="/services" arrow="none">
+            Services
+          </ULink>
+          <span aria-hidden="true">/</span>
+          <span>{service.title}</span>
+        </Reveal>
+        <RevealLines as="h1" className="n-h1 max-w-[14ch]" lines={[service.title]} />
+        <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-12 md:items-end">
+          <Reveal as="p" className="n-lead max-w-xl text-[var(--ink-2)] md:col-span-7" delay={0.2}>
+            <span data-speakable>{service.description}</span>
+          </Reveal>
+          <Reveal className="flex items-center gap-7 md:col-span-5 md:justify-end" delay={0.3}>
+            <Btn href="/contact">Start a project</Btn>
+            <ULink href="#packages" arrow="down">
+              See packages
+            </ULink>
+          </Reveal>
         </div>
       </section>
 
-      {/* Related Work Section */}
-      {relatedWork.length > 0 && (
-        <section className="page-section pt-8">
-          <div className="mx-auto max-w-5xl">
-            <SectionHeading
-              eyebrow="Proven Track Record"
-              title="Relevant Case Studies"
-              description="Explore recent engagements where we delivered robust solutions in this domain."
-            />
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {relatedWork.map((item) => (
-                <article key={item.slug} className="rounded-[2rem] p-8 flex flex-col justify-between border border-neutral-200 bg-white hover:border-neutral-300 hover:shadow-lg transition-all shadow-sm">
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#ff5400]">{item.category}</span>
-                    <h3 className="mt-3 font-display text-2xl font-bold text-neutral-900">{item.title}</h3>
-                    <p className="mt-3 text-sm text-neutral-600 leading-relaxed font-medium">{item.summary}</p>
-                  </div>
-                  <div className="mt-8 pt-6 border-t border-neutral-100 flex items-center justify-between">
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">Outcome</span>
-                      <p className="text-sm font-semibold text-teal-700 mt-0.5">{item.outcome}</p>
+      {service.deliverables.length ? (
+        <section className="border-t border-[var(--line)] py-20 md:py-28">
+          <div className="n-wrap grid gap-8 md:grid-cols-12">
+            <Reveal as="p" className="n-label md:col-span-3" variant="fade">
+              What we deliver
+            </Reveal>
+            <ul className="border-b border-[var(--line)] md:col-span-9">
+              {service.deliverables.map((item, index) => (
+                <li key={item} data-reveal="" className="grid grid-cols-[3rem_1fr] border-t border-[var(--line)] py-5 md:py-6">
+                  <span className="n-accent-text pt-1 text-[13px] tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="n-h4">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {service.subServices && service.subServices.length > 0 ? (
+        <section id="packages" className="scroll-mt-24 border-t border-[var(--line)] py-20 md:py-28">
+          <div className="n-wrap">
+            <Reveal as="p" className="n-label mb-8" variant="fade">
+              Packages
+            </Reveal>
+            <RevealLines as="h2" className="n-h2 mb-12 max-w-[14ch] md:mb-16" lines={["Pick a starting", "point."]} />
+            <div className="grid border-l border-t border-[var(--line)] md:grid-cols-2 lg:grid-cols-3">
+              {service.subServices.map((sub) => {
+                const featured = featuredSubServiceIds.has(sub.id);
+                const plan = servicePlans[service.id] ?? null;
+                return (
+                  <article
+                    key={sub.id}
+                    data-reveal=""
+                    className="group relative flex flex-col border-b border-r border-[var(--line)] p-6 transition-colors duration-500 hover:bg-[#f7f6f3] md:p-8"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[image:var(--accent-gradient)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                    />
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-[1.25rem] font-medium leading-snug tracking-[-0.02em]">{sub.name}</h3>
+                      {featured ? <span className="n-accent-text shrink-0 pt-1 text-[11px] font-medium">Best choice</span> : null}
                     </div>
-                    <Link
-                      href={item.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-neutral-900 hover:text-[#ff5400] transition-colors"
-                    >
-                      View Live <ArrowRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </article>
+                    {sub.description ? <p className="mt-2 text-[13px] leading-5 text-[var(--ink-2)]">{sub.description}</p> : null}
+                    <p className="mt-6 text-[2rem] font-medium leading-none tracking-[-0.04em]">
+                      <span className="mr-1 align-top text-[12px] font-normal tracking-normal text-[var(--ink-2)]">PKR</span>
+                      {sub.pricePkr.toLocaleString()}
+                      {plan ? <span className="text-[13px] font-normal tracking-normal text-[var(--ink-2)]">{plan.unit}</span> : null}
+                    </p>
+                    <p className="mt-1 text-[12px] text-[var(--ink-2)]">
+                      Starting from{sub.priceUsd ? ` · USD ${sub.priceUsd.toLocaleString()}` : ""}
+                    </p>
+                    {plan ? <p className="mt-3 text-[12px] text-[var(--ink-2)]">Or {plan.alternatives.join("  ·  ")}</p> : null}
+                    <ul className="mt-6 border-b border-[var(--line)]">
+                      {sub.features.slice(0, 5).map((feature) => (
+                        <li key={feature} className="border-t border-[var(--line)] py-2.5 text-[13px] leading-5 text-[var(--ink-2)]">
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-auto pt-6 text-[14px]">
+                      <WhatsAppLink
+                        href={`https://wa.me/${site.whatsapp}?text=Hi%20Voquarn%20Code,%20I%20want%20to%20discuss%20the%20${encodeURIComponent(service.title + " - " + sub.name)}%20package.`}
+                        className="n-link"
+                      >
+                        Discuss on WhatsApp <span aria-hidden="true" className="n-arrow n-arrow--up">↗</span>
+                      </WhatsAppLink>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {relatedWork.length > 0 ? (
+        <section className="n-night py-20 md:py-28" data-nav-theme="dark">
+          <div className="n-wrap">
+            <div className="mb-10 flex items-baseline justify-between gap-6">
+              <h2 className="text-[13px]">Related work</h2>
+              <ULink href="/portfolio" accent className="text-[13px]">
+                All work
+              </ULink>
+            </div>
+            <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+              {relatedWork.slice(0, 4).map((item) => (
+                <Reveal key={item.slug} as="article">
+                  <a href={item.liveUrl || "/portfolio"} target="_blank" rel="noreferrer" className="group block">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-[#111]">
+                      {item.imageUrl ? (
+                        <Image
+                          src={item.imageUrl}
+                          alt={`${item.title} preview`}
+                          fill
+                          sizes="(min-width: 768px) 45vw, 92vw"
+                          className="object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                          unoptimized
+                        />
+                      ) : null}
+                    </div>
+                    <p className="mt-4 text-[13px]">
+                      {item.title}
+                      <span className="text-[var(--on-night-2)]"> / {item.category}</span>
+                    </p>
+                    {item.outcome ? <p className="mt-1 text-[13px] text-[var(--on-night-2)]">{item.outcome}</p> : null}
+                  </a>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
-      )}
+      ) : null}
 
-      {/* CTA Section */}
-      <section className="page-section pt-12 pb-20">
-        <div className="mx-auto max-w-5xl rounded-[3rem] border-4 border-black bg-white p-12 sm:p-16 relative overflow-hidden group shadow-xl">
-          <div className="absolute top-0 right-0 h-32 w-32 bg-[#ff5400] rounded-bl-[4rem] transition-transform group-hover:scale-110" />
-          <span className="eyebrow text-[#ff5400] font-black">Next Steps</span>
-          <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
-              <h2 className="font-display text-3xl font-black uppercase tracking-tighter text-black sm:text-4xl leading-tight">
-                READY TO ELEVATE YOUR DIGITAL CAPABILITIES WITH {service.title}?
-              </h2>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex rounded-full bg-[#ff5400] px-10 py-5 text-sm font-black uppercase tracking-widest text-white hover:scale-105 transition-all active:scale-95 shadow-xl flex-shrink-0"
-            >
-              Start Project
-            </Link>
+      <section className="border-t border-[var(--line)] py-20 md:py-28" aria-labelledby="service-questions">
+        <div className="n-wrap grid gap-10 md:grid-cols-12 md:gap-8">
+          <div className="md:col-span-4">
+            <RevealLines as="h2" id="service-questions" className="n-h3" lines={["Before", "you start"]} />
+            <Reveal className="mt-8" delay={0.1}>
+              <ULink href="/contact" accent>
+                Discuss the scope of your project
+              </ULink>
+            </Reveal>
+          </div>
+          <div className="md:col-span-8">
+            <FaqRows items={serviceFaqs} />
           </div>
         </div>
       </section>

@@ -3,184 +3,166 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, CalendarDays } from "lucide-react";
-import { navItems } from "@/lib/site-data";
+import { useEffect, useState } from "react";
+import { MessageCircleMore } from "lucide-react";
 
-// Contact is the standalone call to action on the right, so it is not repeated
-// inside the centre group.
-const navbarNavItems = navItems.filter((item) => item.href !== "/contact");
+type NavbarProps = {
+  workCount?: number;
+  servicesCount?: number;
+};
 
-// The hash is read by ContactPanel to open the matching tab.
-const quickActions = [
-  { href: "/contact#meeting", label: "Book a meeting", Icon: CalendarDays, dot: true },
-];
+const HEADER_PROBE_Y = 36;
 
-export function Navbar() {
+/**
+ * Full-width studio header. Text links with small counts, a "Let's talk" call
+ * to action with the accent square, and automatic light text whenever the
+ * header sits over a section marked data-nav-theme="dark".
+ */
+export function Navbar({ workCount, servicesCount }: NavbarProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const progressRef = useRef<HTMLDivElement>(null);
+  const [onDark, setOnDark] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  const links = [
+    { href: "/about", label: "About" },
+    { href: "/portfolio", label: "Work", count: workCount },
+    { href: "/team", label: "Team" },
+    { href: "/services", label: "Services", count: servicesCount },
+    { href: "/blog", label: "Blog" },
+    { href: "/careers", label: "Careers" },
+  ];
 
   useEffect(() => {
-    let frameId = 0;
-
-    const handleScroll = () => {
-      if (frameId) return;
-
-      frameId = window.requestAnimationFrame(() => {
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-        progressRef.current?.style.setProperty("transform", `scaleX(${progress / 100})`);
-        frameId = 0;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 8);
+      let dark = false;
+      document.querySelectorAll<HTMLElement>("[data-nav-theme]").forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= HEADER_PROBE_Y && rect.bottom >= HEADER_PROBE_Y) {
+          dark = el.dataset.navTheme === "dark";
+        }
       });
+      setOnDark(dark);
     };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    // Sticky sections flip their own theme while scrolling, so also re-check
+    // when attributes change.
+    const mo = new MutationObserver(onScroll);
+    mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["data-nav-theme"] });
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      mo.disconnect();
+      window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.documentElement.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  const dark = onDark && !isOpen;
+  const tone = dark ? "text-[var(--on-night)]" : "text-[var(--ink)]";
+  const veil = scrolled && !isOpen ? (dark ? "bg-[rgba(5,4,9,0.55)]" : "bg-[rgba(241,240,236,0.78)]") : "bg-transparent";
 
   return (
-    <header className="fixed top-5 left-1/2 z-50 w-[94%] max-w-6xl -translate-x-1/2">
-      <div className="relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--nav-bg)] px-3 py-2 shadow-[0_18px_44px_rgba(0,0,0,0.12)] backdrop-blur-md">
-        <div
-          ref={progressRef}
-          className="absolute left-0 top-0 h-[2px] w-full origin-left scale-x-0 bg-[#ff5400]"
-        />
-
-        <Link href="/" className="group shrink-0" onClick={() => setIsOpen(false)}>
-          {/* nav-logo.png is final-logo.png with its ~31% dead padding trimmed, so
-              the wordmark stays readable at navbar size. Black line-art, so it
-              needs inverting on dark backgrounds. */}
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${tone}`}>
+      <div className={`absolute inset-0 -z-10 backdrop-blur-md transition-[background-color,opacity] duration-500 ${veil} ${scrolled && !isOpen ? "opacity-100" : "opacity-0"}`} />
+      <div className="n-wrap flex h-[72px] items-center justify-between md:h-[84px]">
+        <Link href="/" aria-label="Voquarn Code, home" className="relative shrink-0" onClick={() => setIsOpen(false)}>
           <Image
             src="/nav-logo.png"
             alt="Voquarn Code"
             width={356}
             height={204}
-            sizes="(min-width: 768px) 70px, 63px"
+            sizes="80px"
             priority
-            className="h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105 md:h-10 dark:brightness-0 dark:invert"
+            className={`h-10 w-auto object-contain transition-[filter] duration-500 md:h-11 ${dark ? "brightness-0 invert" : ""}`}
           />
         </Link>
 
-        <div className="hidden items-center gap-1 rounded-xl bg-[var(--surface)] p-1.5 lg:flex">
-          <nav aria-label="Main menu" className="flex items-center gap-0.5">
-            {navbarNavItems.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`rounded-lg px-3.5 py-2 text-[13px] font-semibold text-[var(--foreground)] transition-all duration-200 ${
-                    active
-                      ? "bg-[var(--panel)] shadow-sm"
-                      : "hover:bg-[var(--surface-hover)]"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+        <nav aria-label="Main menu" className="hidden items-center gap-7 lg:flex xl:gap-8">
+          {links.map((item) => {
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`group relative text-[14px] tracking-[-0.01em] transition-opacity ${active ? "opacity-100" : "opacity-75 hover:opacity-100"}`}
+              >
+                {item.label}
+                {typeof item.count === "number" && item.count > 0 ? (
+                  <sup className="ml-0.5 text-[10px] tabular-nums opacity-70">({item.count})</sup>
+                ) : null}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -bottom-1 left-0 h-px w-full origin-left bg-current transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
+                />
+              </Link>
+            );
+          })}
+          <Link href="/contact" className="inline-flex items-center gap-2.5 text-[14px] font-medium tracking-[-0.01em]">
+            <MessageCircleMore className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+            Let&rsquo;s talk
+          </Link>
+        </nav>
 
-          <span className="mx-1 h-6 w-px bg-[var(--border)]" aria-hidden="true" />
+        <button
+          type="button"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          className="relative -mr-2 inline-flex size-11 items-center justify-center lg:hidden"
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          <span className="relative block h-3 w-6">
+            <span className={`absolute left-0 h-px w-6 bg-current transition-transform duration-500 ${isOpen ? "top-1.5 rotate-45" : "top-0"}`} />
+            <span className={`absolute left-0 h-px w-6 bg-current transition-transform duration-500 ${isOpen ? "top-1.5 -rotate-45" : "top-3"}`} />
+          </span>
+        </button>
+      </div>
 
-          {quickActions.map(({ href, label, Icon, dot }) => (
+      <div
+        id="mobile-menu"
+        className={`fixed inset-0 top-0 -z-20 flex flex-col bg-[var(--ground)] pt-[72px] transition-[opacity,visibility] duration-500 lg:hidden ${isOpen ? "visible opacity-100" : "invisible opacity-0"}`}
+      >
+        <nav aria-label="Mobile menu" className="n-wrap flex flex-1 flex-col justify-center gap-1">
+          {[...links, { href: "/contact", label: "Let’s talk" }].map((item, index) => (
             <Link
-              key={href}
-              href={href}
-              aria-label={label}
-              title={label}
-              className="relative flex size-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--panel)] text-[var(--foreground)] transition-colors hover:border-[#ff5400]/40 hover:text-[#ff5400]"
+              key={item.href}
+              href={item.href}
+              onClick={() => setIsOpen(false)}
+              className="n-h3 flex items-baseline gap-2 py-1.5 text-[var(--ink)] transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{
+                transitionDelay: isOpen ? `${80 + index * 50}ms` : "0ms",
+                transform: isOpen ? "none" : "translateY(16px)",
+                opacity: isOpen ? 1 : 0,
+              }}
             >
-              <Icon className="size-4" aria-hidden="true" />
-              {dot ? (
-                <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-red-500 ring-2 ring-[var(--panel)]" />
+              {item.label}
+              {"count" in item && typeof item.count === "number" && item.count > 0 ? (
+                <sup className="text-[13px] tracking-normal text-[var(--ink-2)]">({item.count})</sup>
               ) : null}
             </Link>
           ))}
-        </div>
-
-        <div className="flex shrink-0 items-center gap-2">
-          <Link
-            href="/contact"
-            className="hidden items-center gap-2 rounded-xl bg-[#ff5400] px-4 py-2.5 text-[13px] font-bold text-white shadow-[0_6px_16px_rgba(255,84,0,0.28)] transition-all duration-300 hover:bg-[#e64c00] active:scale-95 lg:inline-flex"
-            onClick={() => setIsOpen(false)}
-          >
-            Start a Project
-            <ArrowRight className="size-4" aria-hidden="true" />
-          </Link>
-
-          <button
-            type="button"
-            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={isOpen}
-            className="inline-flex size-10 items-center justify-center rounded-xl border border-[var(--border)] text-[var(--foreground)] transition-colors hover:bg-[var(--surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5400] lg:hidden"
-            onClick={() => setIsOpen((open) => !open)}
-          >
-            <span className="space-y-1.5">
-              <span className="block h-0.5 w-5 rounded bg-current" />
-              <span className="block h-0.5 w-5 rounded bg-current" />
-              <span className="block h-0.5 w-5 rounded bg-current" />
-            </span>
-          </button>
+        </nav>
+        <div className="n-wrap pb-8">
+          <div className="n-rule" />
+          <p className="n-label mt-4">Websites, apps, games and AI, built in Pakistan for the world.</p>
         </div>
       </div>
-
-      {isOpen ? (
-        <div className="mt-2.5 rounded-2xl border border-[var(--border)] bg-[var(--nav-bg)] p-3 shadow-2xl backdrop-blur-md animate-in fade-in slide-in-from-top-4 lg:hidden">
-          <nav className="flex flex-col gap-1" aria-label="Mobile menu">
-            {navbarNavItems.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className={`rounded-xl px-4 py-2.5 text-sm font-semibold text-[var(--foreground)] transition-colors ${
-                    active ? "bg-[var(--surface)]" : "hover:bg-[var(--surface)]"
-                  }`}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-
-            <span className="my-1 h-px bg-[var(--border)]" aria-hidden="true" />
-
-            {quickActions.map(({ href, label, Icon, dot }) => (
-              <Link
-                key={href}
-                href={href}
-                className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--surface)]"
-                onClick={() => setIsOpen(false)}
-              >
-                <span className="relative flex size-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--panel)]">
-                  <Icon className="size-4" aria-hidden="true" />
-                  {dot ? (
-                    <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-red-500 ring-2 ring-[var(--panel)]" />
-                  ) : null}
-                </span>
-                {label}
-              </Link>
-            ))}
-
-            <Link
-              href="/contact"
-              className="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#ff5400] px-4 py-3 text-sm font-bold text-white shadow-md transition-transform active:scale-[0.98]"
-              onClick={() => setIsOpen(false)}
-            >
-              Start a Project
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </nav>
-        </div>
-      ) : null}
     </header>
   );
 }

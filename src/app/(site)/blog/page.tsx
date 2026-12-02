@@ -10,12 +10,10 @@ import { buildMetadata, parseBlogPage } from "@/lib/metadata";
 import { blogJsonLd } from "@/lib/schema";
 import { getBlogPosts } from "@/lib/data";
 
-const pageTitle = "Voquarn Code Blog | SEO, Web Development & AI Automation";
+const pageTitle = "Voquarn Code Blog | Web Development, Apps & AI Automation";
 const pageDescription =
-  "Read practical articles from Voquarn Code on technical SEO, website strategy, client portals, AI workflows, and digital growth systems.";
+  "Read practical articles from Voquarn Code on website strategy, client portals, AI workflows, and digital growth systems.";
 const pageKeywords = [
-  "technical SEO guides",
-  "SEO blog Pakistan",
   "web development tutorials",
   "Next.js performance guides",
   "website conversion optimization",
@@ -23,7 +21,6 @@ const pageKeywords = [
   "AI agents for business",
   "SaaS product development articles",
   "digital growth strategy Pakistan",
-  "local SEO tips Pakistan",
 ];
 
 // Regenerated hourly so new/edited posts reach the live site without a redeploy.

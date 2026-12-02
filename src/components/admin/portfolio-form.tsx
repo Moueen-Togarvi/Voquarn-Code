@@ -32,7 +32,7 @@ const categories = [
   "Web Development",
   "App Development",
   "Ecommerce",
-  "SEO",
+  "Game Development",
   "AI Solutions",
   "Graphic Design",
 ];

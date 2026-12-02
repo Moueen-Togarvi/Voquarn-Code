@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { buildMetadata } from "@/lib/metadata";
 
-const pageTitle = "Careers at Voquarn Code | Engineering, Design & SEO Roles";
+const pageTitle = "Careers at Voquarn Code | Engineering & Design Roles";
 const pageDescription =
-  "Explore open roles at Voquarn Code across engineering, UI/UX design, technical SEO, growth, and client delivery.";
+  "Explore open roles at Voquarn Code across engineering, UI/UX design, game development, growth, and client delivery.";
 
 export const metadata = buildMetadata(
   pageTitle,
@@ -15,7 +15,6 @@ export const metadata = buildMetadata(
       "web development jobs Pakistan",
       "software engineer jobs Pakistan",
       "design jobs",
-      "SEO jobs Pakistan",
       "digital agency careers",
     ],
   },

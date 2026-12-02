@@ -41,7 +41,7 @@ export function BlogPreview({ posts }: { posts: PreviewPost[] }) {
               Latest Insights
             </h2>
             <p className="mt-3 max-w-lg text-[15px] font-medium leading-7 text-[var(--muted)]">
-              Practical thinking on SEO, product design, and AI adoption for growing businesses.
+              Practical thinking on web, product design, and AI adoption for growing businesses.
             </p>
           </div>
 

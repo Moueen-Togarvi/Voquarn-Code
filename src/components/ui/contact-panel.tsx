@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CalendarDays, MessageSquareText } from "lucide-react";
 import { ContactForm } from "@/components/ui/contact-form";
 import { MeetingBookingForm } from "@/components/ui/meeting-booking-form";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -11,7 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 // The track needs !h-auto: tabsListVariants pins h-9 on horizontal tabs, which
 // is shorter than the pills and lets the active one overflow the track.
 const tabClass =
-  "contact-mode-tab min-h-9 basis-1/2 gap-1.5 rounded-lg px-3 text-[11px] font-bold transition-[background-color,color,box-shadow,transform] duration-300 active:scale-[0.98] focus-visible:border-[#ff5400] focus-visible:ring-[#ff5400]/30";
+  "contact-mode-tab relative h-11 flex-none gap-2 rounded-none border-0 px-0 text-[15px] font-normal tracking-[-0.01em] transition-colors duration-300 focus-visible:ring-[var(--accent-from)]/30";
 
 const tabValues = new Set(["inquiry", "meeting"]);
 
@@ -31,19 +30,17 @@ export function ContactPanel() {
   }, []);
 
   return (
-    <Tabs value={tab} onValueChange={setTab} className="gap-3">
+    <Tabs value={tab} onValueChange={setTab} className="gap-0">
       <TabsList
         aria-label="Choose how to contact Voquarn Code"
-        className="contact-mode-toggle mx-auto !h-auto w-full max-w-xs rounded-xl border p-1"
+        className="contact-mode-toggle !h-auto w-full justify-start gap-8 rounded-none bg-transparent p-0"
       >
         <TabsTrigger value="inquiry" aria-label="Project inquiry" className={tabClass}>
-          <MessageSquareText className="size-3.5 shrink-0" aria-hidden="true" />
-          <span className="sm:hidden">Inquiry</span>
+                    <span className="sm:hidden">Inquiry</span>
           <span className="hidden sm:inline">Project inquiry</span>
         </TabsTrigger>
         <TabsTrigger value="meeting" aria-label="Book a meeting" className={tabClass}>
-          <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
-          <span className="sm:hidden">Meeting</span>
+                    <span className="sm:hidden">Meeting</span>
           <span className="hidden sm:inline">Book a meeting</span>
         </TabsTrigger>
       </TabsList>
