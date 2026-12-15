@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
+  <title id="title">Voquarn</title>
+  <desc id="desc">Voquarn chevron and orbit wordmark</desc>
+  <g fill="currentColor">
+    <path d="M18 39 54 62 90 39v21L54 84 18 60z"/>
+    <path d="M18 63 54 86 90 63v21L54 108 18 84z"/>
+    <path d="M37 25c5-10 29-10 34 0-5-4-10-6-17-6s-12 2-17 6Z"/>
+    <ellipse cx="54" cy="28" rx="25" ry="5" fill="none" stroke="currentColor" stroke-width="4"/>
+  </g>
+  <text x="116" y="83" fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="600" letter-spacing="-2">Voquarn</text>
+</svg>

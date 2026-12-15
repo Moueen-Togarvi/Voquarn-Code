@@ -13,7 +13,7 @@ import {
   RefreshCw,
   ShieldCheck,
 } from "lucide-react";
-import Image from "next/image";
+import { VoquarnLogo } from "@/components/brand/voquarn-logo";
 
 type LoginStep = "password" | "code";
 
@@ -179,14 +179,7 @@ export default function AdminLoginPage() {
     <main className="flex min-h-dvh items-center justify-center bg-[var(--background)] px-6 py-10">
       <div className="w-full max-w-md">
         <div className="mb-8 flex justify-center">
-          <Image
-            src="/finalvoquarn-logo.png"
-            alt="Voquarn Code"
-            width={180}
-            height={60}
-            priority
-            className="h-14 w-auto object-contain"
-          />
+          <VoquarnLogo priority className="text-3xl font-semibold text-[var(--foreground)]" />
         </div>
 
         <section

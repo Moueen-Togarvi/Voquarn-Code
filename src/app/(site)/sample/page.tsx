@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { VoquarnLogo } from "@/components/brand/voquarn-logo";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Terminal, Sparkles, TrendingUp, Users, ArrowRight, 
@@ -91,8 +92,7 @@ export default function SamplePage() {
             <div className="lg:col-span-5 flex flex-col gap-8 justify-center items-center lg:items-start">
               {/* Agency Logo */}
               <div className="w-64 sm:w-80 h-auto relative bg-white p-8 rounded-3xl border border-neutral-200/80 shadow-lg flex items-center justify-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/final-logo.png" alt="Voquarn Logo" className="w-full h-auto object-contain" />
+                <VoquarnLogo className="text-5xl font-semibold text-black" />
                 <div className="absolute -bottom-3 -right-3 bg-[#ff5400] text-white text-[10px] font-black uppercase px-3 py-1 rounded-full shadow-md">
                   AI Engine Active
                 </div>
@@ -355,8 +355,7 @@ export default function SamplePage() {
           <div className="relative w-full py-20 flex items-center justify-center min-h-[500px]">
             {/* Central Agency Logo */}
             <div className="w-72 sm:w-88 h-auto relative bg-white p-10 rounded-[2.5rem] border border-neutral-200 shadow-2xl flex items-center justify-center z-20">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/final-logo.png" alt="Voquarn Logo" className="w-full h-auto object-contain" />
+              <VoquarnLogo className="text-5xl font-semibold text-black" />
             </div>
 
             {/* Floating Widget 1: Top Right */}

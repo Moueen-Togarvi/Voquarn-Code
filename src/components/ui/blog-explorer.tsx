@@ -59,7 +59,7 @@ function BlogRow({ post, index }: { post: BlogExplorerPost; index: number }) {
         </div>
         <div className="relative hidden aspect-[4/3] overflow-hidden rounded-[4px] bg-[var(--ground-2)] md:col-span-3 md:block">
           {post.coverImage ? (
-            <Image src={post.coverImage} alt="" fill sizes="22vw" className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
+            <Image src={post.coverImage} alt={`${post.title} cover`} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw" className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
           ) : (
             <CoverFallback title={post.title} serial={String(index + 1).padStart(2, "0")} category={post.category} readTime={post.readTime} />
           )}

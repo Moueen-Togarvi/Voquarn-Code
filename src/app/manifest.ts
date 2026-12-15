@@ -15,19 +15,14 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     categories: ["business", "developer", "productivity"],
     icons: [
       {
-        src: site.logoPath,
-        sizes: "500x500",
+        src: site.iconPath,
+        sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/favicon.ico",
-        sizes: "any",
-        type: "image/x-icon",
-      },
-      {
         src: "/apple-icon.png",
-        sizes: "500x500",
+        sizes: "512x512",
         type: "image/png",
         purpose: "maskable",
       },

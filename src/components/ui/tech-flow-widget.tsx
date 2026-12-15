@@ -231,7 +231,7 @@ export function TechFlowWidget() {
               {/* Brand Logo icon */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
-                src="/image-removebg-preview-2.png" 
+                src="/voquarn-mark.svg"
                 className="w-9 h-9 object-contain relative z-10 filter drop-shadow(0 2px 4px rgba(0,0,0,0.05))" 
                 alt="Voquarn Core Engine" 
               />

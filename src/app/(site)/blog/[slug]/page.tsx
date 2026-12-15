@@ -119,7 +119,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {post.coverImage ? (
           <div className="n-wrap">
             <div className="n-load relative aspect-[16/7] overflow-hidden rounded-[4px] bg-[var(--night)]" style={{ "--load-delay": "0.4s" } as React.CSSProperties}>
-              <Image src={post.coverImage} alt="" fill priority sizes="(min-width: 1600px) 1500px, 100vw" className="object-cover" />
+          <Image src={post.coverImage} alt={`${post.title} cover`} fill priority sizes="(min-width: 1600px) 1500px, 100vw" className="object-cover" />
             </div>
           </div>
         ) : null}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics } from "@/components/analytics/google-analytics";
@@ -7,8 +7,12 @@ import { buildMetadata } from "@/lib/metadata";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
-const schibsted = Schibsted_Grotesk({
-  subsets: ["latin"],
+const schibsted = localFont({
+  src: [
+    { path: "./fonts/Lato-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/Lato-Bold.ttf", weight: "700", style: "normal" },
+    { path: "./fonts/Lato-Black.ttf", weight: "900", style: "normal" },
+  ],
   variable: "--font-schibsted",
   display: "swap",
 });
@@ -33,6 +37,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <meta name="p:domain_verify" content="4d3ac0730afd5b1c3f6d7b4393c34d21" />
         <GoogleAnalytics />
       </head>
       <body className="min-h-full bg-[var(--background)] font-sans text-[var(--foreground)]">

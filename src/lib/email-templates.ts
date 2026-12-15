@@ -116,7 +116,7 @@ function emailShell({
 }: EmailShellOptions) {
   const siteUrl = getSiteUrl().toString().replace(/\/$/, "");
   const siteHost = siteUrl.replace(/^https?:\/\//, "");
-  const logoUrl = absoluteAsset("/email-logo.png");
+  const logoUrl = absoluteAsset("/voquarn-wordmark-white.svg");
   const year = new Date().getFullYear();
 
   return `<!doctype html>
@@ -136,7 +136,7 @@ function emailShell({
             <!-- Header -->
             <tr>
               <td style="background-color:${BRAND_DARK};padding:36px 40px;text-align:center;">
-                <img src="${logoUrl}" alt="${escapeHtml(site.name)}" width="72" height="72" style="display:inline-block;border-radius:16px;" />
+                <img src="${logoUrl}" alt="${escapeHtml(site.name)}" width="180" height="42" style="display:inline-block;" />
               </td>
             </tr>
 

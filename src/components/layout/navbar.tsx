@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MessageCircleMore } from "lucide-react";
+import { VoquarnLogo } from "@/components/brand/voquarn-logo";
 
 type NavbarProps = {
   workCount?: number;
@@ -81,14 +81,10 @@ export function Navbar({ workCount, servicesCount }: NavbarProps) {
       <div className={`absolute inset-0 -z-10 backdrop-blur-md transition-[background-color,opacity] duration-500 ${veil} ${scrolled && !isOpen ? "opacity-100" : "opacity-0"}`} />
       <div className="n-wrap flex h-[72px] items-center justify-between md:h-[84px]">
         <Link href="/" aria-label="Voquarn Code, home" className="relative shrink-0" onClick={() => setIsOpen(false)}>
-          <Image
-            src="/nav-logo.png"
-            alt="Voquarn Code"
-            width={356}
-            height={204}
-            sizes="80px"
+          <VoquarnLogo
             priority
-            className={`h-10 w-auto object-contain transition-[filter] duration-500 md:h-11 ${dark ? "brightness-0 invert" : ""}`}
+            markClassName={dark ? "brightness-0 invert" : ""}
+            className="text-[1.45rem] font-semibold transition-colors duration-500 md:text-[1.55rem]"
           />
         </Link>
 

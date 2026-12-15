@@ -57,15 +57,17 @@ export function buildMetadata(
   const siteUrl = getSiteUrl();
   const normalisedPath = canonicalPath(path);
   const url = new URL(normalisedPath, siteUrl).toString();
-  const imageUrl = new URL(options.image || "/og-default.jpg", siteUrl).toString();
-  const images = [
-    {
-      url: imageUrl,
-      width: 1200,
-      height: 675,
-      alt: `${title} — ${site.name}`,
-    },
-  ];
+  const imageUrl = options.image ? new URL(options.image, siteUrl).toString() : undefined;
+  const images = imageUrl
+    ? [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 675,
+          alt: `${title} — ${site.name}`,
+        },
+      ]
+    : undefined;
 
   const openGraph: NonNullable<Metadata["openGraph"]> =
     options.type === "article"
@@ -76,7 +78,7 @@ export function buildMetadata(
           type: "article",
           url,
           locale: "en_PK",
-          images,
+          ...(images ? { images } : {}),
           publishedTime: options.publishedTime,
           modifiedTime: options.modifiedTime || options.publishedTime,
           ...(options.author ? { authors: [new URL(options.author.url, siteUrl).toString()] } : {}),
@@ -88,7 +90,7 @@ export function buildMetadata(
           type: "website",
           url,
           locale: "en_PK",
-          images,
+          ...(images ? { images } : {}),
         };
 
   const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
@@ -126,14 +128,8 @@ export function buildMetadata(
       ICBM: "29.9955, 73.2713",
     },
     // `src/app/icon.png` and `src/app/apple-icon.png` are auto-injected by
-    // Next.js at the correct sizes, so only the ICO fallback needs an explicit
-    // declaration. Previously the same 500×500 logo was emitted twice, once as
-    // "icon" and once as "apple", which prevented browsers from choosing a
-    // properly sized tab icon.
-    icons: {
-      icon: [{ url: "/favicon.ico", sizes: "any" }],
-      shortcut: "/favicon.ico",
-    },
+    // Next.js at the correct sizes. Generic pages intentionally omit OG images
+    // so shared links do not pick up the old space/moon artwork.
     robots: {
       index: !options.noIndex,
       follow: !options.noIndex,
@@ -150,7 +146,7 @@ export function buildMetadata(
       card: "summary_large_image",
       title,
       description,
-      images: [imageUrl],
+      ...(imageUrl ? { images: [imageUrl] } : {}),
     },
   };
 }
