@@ -7,9 +7,9 @@ import { values } from "@/lib/site-data";
 import { AboutBento } from "@/components/studio/about-bento";
 import { getStats } from "@/lib/data";
 
-const pageTitle = "About Voquarn Code | Web, App, Game & AI Studio";
+const pageTitle = "About Voquarn Code | Software Studio in Bahawalnagar, Pakistan";
 const pageDescription =
-  "Learn how Voquarn Code combines web development, game development, AI automation, product thinking, and design to build stronger digital systems for businesses.";
+  "Meet Voquarn Code, a software studio in Bahawalnagar, Pakistan. Explore our team, projects and process for building websites, apps, games and AI workflows.";
 
 export const metadata = buildMetadata(
   pageTitle,
@@ -34,11 +34,11 @@ export default async function AboutPage() {
 
   return (
     <>
-      <PageStructuredData path="/about" name={pageTitle} description={pageDescription} type="AboutPage" />
+      <PageStructuredData path="/about" name={pageTitle} description={pageDescription} type="AboutPage" breadcrumbs={[{name:"Home",path:"/"},{name:"About",path:"/about"}]} />
       <PageIntro
         eyebrow="About"
         title={["A studio for games", "and the web."]}
-        intro="Voquarn Code closes the gap between good ideas and disciplined execution, for teams that want their digital presence to feel as credible as the service behind it."
+        intro={<>Based in <ULink href="/locations/bahawalnagar">Bahawalnagar, Pakistan</ULink>, Voquarn Code builds websites, mobile apps, games and business software. Meet <ULink href="/ceo">Moueen Togarvi</ULink>, our founder, and explore <ULink href="/portfolio">our work</ULink>.</>}
       />
 
       <section className="n-wrap pb-24 md:pb-32">

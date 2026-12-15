@@ -51,7 +51,6 @@ export function PortfolioGrid({ items }: PortfolioGridProps) {
                     fill
                     sizes="(min-width: 768px) 45vw, 92vw"
                     className="object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                    unoptimized
                   />
                 ) : null}
                 <span className="absolute bottom-3 right-3 rounded-full bg-black/60 px-3 py-1.5 text-[12px] text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">

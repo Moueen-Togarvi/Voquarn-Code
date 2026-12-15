@@ -51,7 +51,7 @@ export function RevealLines({ as: Tag = "h2", lines, className, delay = 0, id, o
     >
       {lines.map((line, index) => (
         <span key={index} style={{ "--i": index } as CSSProperties}>
-          <span>{line}</span>
+          <span>{index > 0 ? " " : ""}{line}</span>
         </span>
       ))}
     </Tag>

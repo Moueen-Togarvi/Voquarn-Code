@@ -1,3 +1,4 @@
+import { startingPrice, publicServices } from "../src/lib/discovery";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import blogRedirects from "../content/blog-redirects.json";
@@ -68,10 +69,22 @@ async function main() {
   assert.equal(blogPostJsonLd(post).dateModified, "2026-10-03");
   assert.equal((blogPostJsonLd(post).author as Record<string, unknown>)["@id"], "https://www.voquarn.com/ceo#person");
   assert.ok(!JSON.stringify(siteIdentityJsonLd(site)).includes('"aggregateRating"'));
+  const identity = JSON.stringify(siteIdentityJsonLd(site));
+  assert.ok(identity.includes("https://www.voquarn.com/voquarn-mark.png"));
+  assert.ok(!identity.includes("og-default.jpg"));
+  assert.ok(!("image" in blogPostJsonLd({ ...post, coverImage: null })));
+  const about = buildMetadata("About", "Studio", "/about");
+  assert.ok(JSON.stringify(about.robots).includes('"max-image-preview":"none"'));
+  assert.equal(about.openGraph?.images, undefined);
+  assert.equal(about.twitter?.images, undefined);
   const pricedService: Service = {
     id: "crm-systems", title: "CRM systems", description: "Business CRM", deliverables: [],
     subServices: [{ id: "clinic", name: "Clinic CRM", description: "Clinic workflow", features: [], pricePkr: 2000, priceUsd: 7 }],
   };
+  assert.equal(startingPrice(pricedService), "Clinic CRM starts at PKR 2,000 / USD 7 per month.");
+  const catalogue = publicServices([{ ...pricedService, id: "web-dev" }]);
+  assert.equal(publicServices(catalogue).length, catalogue.length);
+  assert.ok(!catalogue.find(s => s.id === "ecommerce")?.subServices?.length);
   const monthlyOffers = serviceJsonLd(pricedService).offers as Array<{ priceSpecification: Array<Record<string, unknown>> }>;
   assert.equal(monthlyOffers.length, 1);
   assert.deepEqual(monthlyOffers[0].priceSpecification.map(({ price, priceCurrency, billingDuration, unitText }) => ({ price, priceCurrency, billingDuration, unitText })), [

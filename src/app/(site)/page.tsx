@@ -24,7 +24,7 @@ import {
   getClientCategories,
 } from "@/lib/data";
 
-const pageTitle = "Voquarn Code | Web Development, Apps & AI Automation Studio";
+const pageTitle = "Web Development, Apps, Games & AI in Pakistan | Voquarn Code";
 const pageDescription =
   "Voquarn Code builds conversion-focused websites, mobile apps, games, and AI automation workflows for businesses in Pakistan and worldwide.";
 const pageKeywords = [
@@ -145,7 +145,7 @@ export default async function HomePage() {
             rows={SUITES.map((suite) => ({
               title: suite.title,
               description: suite.description,
-              href: `/contact?suite=${suite.id}`,
+              href: `/solutions/${suite.id}`,
             }))}
           />
           <div className="mt-10">

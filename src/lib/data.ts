@@ -1,3 +1,4 @@
+import { portfolioAnswer, publicServices, startingPrice } from "./discovery";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { db } from "@/db";
@@ -78,7 +79,8 @@ const loadServices = unstable_cache(async (): Promise<Service[]> => {
           id: ss.slug || ss.name.toLowerCase().replace(/\s+/g, "-"),
           name: ss.name,
           description: ss.description || "",
-          pricePkr: ss.pricePkr ?? 0,
+          // Suppress the inconsistent legacy pair until the CMS price is corrected.
+          pricePkr: ss.name === "SaaS App" && ss.pricePkr === 30 && ss.priceUsd === 110 ? 0 : ss.pricePkr ?? 0,
           priceUsd: ss.priceUsd ?? 0,
           features: (ss.features as string[]) || [],
         })),
@@ -90,7 +92,7 @@ const loadServices = unstable_cache(async (): Promise<Service[]> => {
   }
 }, ["services"], { tags: [SERVICES_CACHE_TAG], revalidate: 3600 });
 
-export const getServices = cache(loadServices);
+export const getServices = cache(async () => publicServices(await loadServices()));
 
 export const getService = cache(async (slug: string): Promise<Service | undefined> => {
   return (await getServices()).find((service) => service.id === slug);
@@ -174,13 +176,16 @@ export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
 // ── FAQ ──
 export const getFaqItems = cache(async (): Promise<FaqItem[]> => {
   try {
-    return await withRetry(async () => {
-      const items = await db.select().from(faqItems).orderBy(asc(faqItems.order));
-      return items.map((f) => ({
-        question: f.question,
-        answer: f.answer,
-      }));
-    });
+    const [items, catalogue, work] = await Promise.all([
+      withRetry(async () => db.select().from(faqItems).orderBy(asc(faqItems.order))),
+      getServices(), getPortfolioItems(),
+    ]);
+    return items.map(f => ({
+      question: f.question,
+      answer: f.answer.startsWith("We offer fixed-price packages starting from PKR 10,000")
+        ? startingPrice(catalogue.find(s => s.id === "web-dev")) + " Custom projects are quoted individually."
+        : f.answer.startsWith("Absolutely. Our portfolio showcases") ? portfolioAnswer(work) : f.answer,
+    }));
   } catch (error) {
     console.error("getFaqItems DB error:", error);
     throw error;
@@ -234,7 +239,7 @@ export const getStats = cache(async (): Promise<Stat[]> => {
   try {
     return await withRetry(async () => {
       const items = await db.select().from(stats).orderBy(asc(stats.order));
-      return items.map((s) => ({
+      return items.filter(s => !/^(client retention|team disciplines)$/i.test(s.label)).map((s) => ({
         label: s.label,
         value: s.value,
         suffix: s.suffix || undefined,

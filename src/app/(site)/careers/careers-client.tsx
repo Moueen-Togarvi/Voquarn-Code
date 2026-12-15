@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { PageIntro } from "@/components/studio/page-intro";
@@ -83,7 +84,7 @@ export function CareersClient({ jobs }: { jobs: JobOpening[] }) {
   }, [selectedRole]);
 
   const handleShareRole = async (role: JobOpening) => {
-    const shareUrl = `${window.location.origin}/careers#job-${role.id}`;
+    const shareUrl = `${window.location.origin}/careers/${role.id}`;
 
     if (navigator.share) {
       try {
@@ -288,7 +289,7 @@ export function CareersClient({ jobs }: { jobs: JobOpening[] }) {
                   <p className="n-label">
                     {role.department} / {role.location} / {role.type}
                   </p>
-                  <h3 className="n-h3 mt-3">{role.title}</h3>
+                  <h3 className="n-h3 mt-3"><Link href={`/careers/${role.id}`}>{role.title}</Link></h3>
                   <p className="n-body mt-4 max-w-2xl text-[var(--ink-2)]">{role.description}</p>
                   {role.tags.length ? (
                     <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-[var(--ink-2)]">

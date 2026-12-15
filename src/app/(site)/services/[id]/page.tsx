@@ -7,11 +7,12 @@ import { Btn, ULink } from "@/components/studio/buttons";
 import { FaqRows } from "@/components/studio/faq-rows";
 import { buildMetadata } from "@/lib/metadata";
 import { faqJsonLd, serviceJsonLd } from "@/lib/schema";
-import { getServices, getService, getPortfolioItems, getSiteSettings } from "@/lib/data";
+import { buyerQuestions, startingPrice, serviceForTopic } from "@/lib/discovery";
+import { SUITES } from "@/lib/suites";
+import { getBlogPosts, getServices, getService, getPortfolioItems, getSiteSettings } from "@/lib/data";
 import type { PortfolioItem } from "@/lib/site-data";
 import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import { serviceKeywordCluster } from "@/lib/seo-keywords";
-
 type ServiceDetailPageProps = {
   params: Promise<{ id: string }>;
 };
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
 
   return buildMetadata(
     `${service.title} Services in Pakistan | Voquarn Code`,
-    `${service.description} Explore scope, pricing, deliverables, and related ${service.title.toLowerCase()} work for businesses in Pakistan and worldwide.`,
+    service.description,
     `/services/${service.id}`,
     {
       keywords: serviceKeywordCluster(service.title, service.id),
@@ -77,7 +78,7 @@ function getRelatedWork(serviceTitle: string, portfolioItems: PortfolioItem[]) {
     }
   }
 
-  return portfolioItems.slice(0, 2);
+  return [];
 }
 
 export default async function ServiceDetailPage({ params }: ServiceDetailPageProps) {
@@ -94,9 +95,12 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
 
   const relatedWork = getRelatedWork(service.title, portfolioItems);
   const pageKeywords = serviceKeywordCluster(service.title, service.id);
+  const guides = (await getBlogPosts()).filter(p => serviceForTopic(p.title) === id).slice(0, 3);
+  const buyer = buyerQuestions[id];
   const serviceFaqs = [
+
     { question: `Can international clients hire Voquarn Code for ${service.title.toLowerCase()}?`, answer: `Yes. Voquarn Code is based in ${site.location} and works with clients in Pakistan and internationally. Use the contact page to discuss your market, project requirements, and preferred communication schedule.` },
-    { question: `How is ${service.title.toLowerCase()} priced?`, answer: "Review the package scope and available PKR or USD prices on this page. The final quote depends on deliverables, integrations, revisions, and support requirements. Confirm the agreed scope before the project starts." },
+    { question: `How is ${service.title.toLowerCase()} priced?`, answer: startingPrice(service) + " Confirm deliverables, revisions and support before work starts." },
     { question: "What should I include in a project enquiry?", answer: "Share your business goal, current website or system, required deliverables, integrations, target market, budget, and deadline. We can then discuss a suitable scope and next step." },
   ];
 
@@ -132,13 +136,15 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
           </Reveal>
           <Reveal className="flex items-center gap-7 md:col-span-5 md:justify-end" delay={0.3}>
             <Btn href="/contact">Start a project</Btn>
-            <ULink href="#packages" arrow="down">
-              See packages
-            </ULink>
+            {service.subServices?.length ? <ULink href="#packages" arrow="down">See packages</ULink> : <ULink href="#service-questions">Questions</ULink>}
           </Reveal>
         </div>
       </section>
 
+      <section className="n-wrap grid gap-6 pb-16 md:grid-cols-2">
+        <div><h2 className="n-h4">Starting price</h2><p className="n-body mt-3">{startingPrice(service)}</p></div>
+        {buyer && <div><h2 className="n-h4">{buyer[0]}</h2><p className="n-body mt-3">{buyer[1]}</p></div>}
+      </section>
       {service.deliverables.length ? (
         <section className="border-t border-[var(--line)] py-20 md:py-28">
           <div className="n-wrap grid gap-8 md:grid-cols-12">
@@ -185,7 +191,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                     {sub.description ? <p className="mt-2 text-[13px] leading-5 text-[var(--ink-2)]">{sub.description}</p> : null}
                     <p className="mt-6 text-[2rem] font-medium leading-none tracking-[-0.04em]">
                       <span className="mr-1 align-top text-[12px] font-normal tracking-normal text-[var(--ink-2)]">PKR</span>
-                      {sub.pricePkr.toLocaleString()}
+                      {sub.pricePkr ? sub.pricePkr.toLocaleString("en-US") : "On request"}
                       {plan ? <span className="text-[13px] font-normal tracking-normal text-[var(--ink-2)]">{plan.unit}</span> : null}
                     </p>
                     <p className="mt-1 text-[12px] text-[var(--ink-2)]">
@@ -227,7 +233,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
             <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
               {relatedWork.slice(0, 4).map((item) => (
                 <Reveal key={item.slug} as="article">
-                  <a href={item.liveUrl || "/portfolio"} target="_blank" rel="noreferrer" className="group block">
+                  <a href={`/portfolio/${item.slug}`} className="group block">
                     <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-[#111]">
                       {item.imageUrl ? (
                         <Image
@@ -236,7 +242,6 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                           fill
                           sizes="(min-width: 768px) 45vw, 92vw"
                           className="object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                          unoptimized
                         />
                       ) : null}
                     </div>
@@ -253,6 +258,13 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         </section>
       ) : null}
 
+      {id === "crm-systems" || guides.length ? (
+        <section className="n-wrap py-14">
+          <h2 className="n-h3 mb-8">Further reading</h2>
+          {id === "crm-systems" && SUITES.map(s => <div key={s.id} className="py-3"><ULink href={"/solutions/" + s.slug}>{s.title}</ULink></div>)}
+          {guides.map(p => <div key={p.slug} className="py-3"><ULink href={"/blog/" + p.slug}>{p.title}</ULink></div>)}
+        </section>
+      ) : null}
       <section className="border-t border-[var(--line)] py-20 md:py-28" aria-labelledby="service-questions">
         <div className="n-wrap grid gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">

@@ -62,8 +62,7 @@ export function buildMetadata(
     ? [
         {
           url: imageUrl,
-          width: 1200,
-          height: 675,
+          ...(imageUrl.endsWith("/preview") ? { width: 1200, height: 675 } : {}),
           alt: `${title} — ${site.name}`,
         },
       ]
@@ -136,14 +135,14 @@ export function buildMetadata(
       googleBot: {
         index: !options.noIndex,
         follow: !options.noIndex,
-        "max-image-preview": "large",
+        "max-image-preview": normalisedPath === "/about" ? "none" : "large",
         "max-snippet": -1,
         "max-video-preview": -1,
       },
     },
     openGraph,
     twitter: {
-      card: "summary_large_image",
+      card: imageUrl ? "summary_large_image" : "summary",
       title,
       description,
       ...(imageUrl ? { images: [imageUrl] } : {}),

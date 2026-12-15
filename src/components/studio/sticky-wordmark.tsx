@@ -202,7 +202,7 @@ export function StickyWordmark({ stats, leftLabel, rightLabel, word = "voquarn" 
               className={`n-wrap absolute inset-x-0 bottom-8 md:bottom-12 ${statsActive ? "pointer-events-auto" : ""}`}
               style={{ opacity: "var(--sw-stats)", transform: "translate3d(0, calc((1 - var(--sw-stats)) * 24px), 0)" }}
             >
-              <dl className="ml-auto grid max-w-3xl grid-cols-3 gap-4 md:gap-8">
+              <dl className="ml-auto grid max-w-3xl auto-cols-fr grid-flow-col gap-4 md:gap-8">
                 {stats.slice(0, 3).map((stat) => (
                   <div key={stat.label} className="flex flex-col-reverse justify-end border-t border-[var(--night-line)] pt-3">
                     <dt className="mt-2 text-[12px] text-[var(--on-night-2)] md:text-[13px]">{stat.label}</dt>

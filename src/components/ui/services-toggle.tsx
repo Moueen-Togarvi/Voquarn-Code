@@ -164,10 +164,12 @@ export function ServicesToggle({ services, whatsapp, limit }: ServicesToggleProp
 
             <p className="mt-6 text-[clamp(1.6rem,2.4vw,2rem)] font-medium leading-none tracking-[-0.04em]">
               <span className="mr-1 align-top text-[12px] font-normal tracking-normal text-[var(--ink-2)]">{currency}</span>
-              {(currency === "PKR" ? item.pricePkr : item.priceUsd).toLocaleString()}
+              {(currency === "PKR" ? item.pricePkr : item.priceUsd) > 0
+                ? (currency === "PKR" ? item.pricePkr : item.priceUsd).toLocaleString("en-US")
+                : "On request"}
               {item.plan ? <span className="text-[13px] font-normal tracking-normal text-[var(--ink-2)]">{item.plan.unit}</span> : null}
             </p>
-            <p className="mt-1 text-[12px] text-[var(--ink-2)]">Starting from</p>
+            <p className="mt-1 text-[12px] text-[var(--ink-2)]">{(currency === "PKR" ? item.pricePkr : item.priceUsd) > 0 ? "Starting from" : "Contact us for a quote"}</p>
 
             {item.plan ? (
               <p className="mt-3 text-[12px] text-[var(--ink-2)]">

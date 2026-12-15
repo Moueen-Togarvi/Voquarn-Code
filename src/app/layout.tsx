@@ -9,9 +9,9 @@ import "./globals.css";
 
 const schibsted = localFont({
   src: [
-    { path: "./fonts/Lato-Regular.ttf", weight: "400", style: "normal" },
-    { path: "./fonts/Lato-Bold.ttf", weight: "700", style: "normal" },
-    { path: "./fonts/Lato-Black.ttf", weight: "900", style: "normal" },
+    { path: "./fonts/Lato-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Lato-Bold.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/Lato-Black.woff2", weight: "900", style: "normal" },
   ],
   variable: "--font-schibsted",
   display: "swap",
@@ -44,8 +44,12 @@ export default function RootLayout({
         <ThemeProvider attribute="class" forcedTheme="light" defaultTheme="light" enableSystem={false}>
           {children}
         </ThemeProvider>
-        <Analytics />
-        <SpeedInsights />
+        {process.env.VERCEL === "1" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

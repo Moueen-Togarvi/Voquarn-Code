@@ -111,7 +111,7 @@ export const site = {
   email: "hello@voquarn.com",
   phone: "+92 324 1940988",
   whatsapp: "923241940988",
-  logoPath: "/voquarn-wordmark.svg",
+  logoPath: "/voquarn-mark.png",
   iconPath: "/voquarn-mark.png",
   socials: {
     linkedin: "https://www.linkedin.com/company/voquarn-code",

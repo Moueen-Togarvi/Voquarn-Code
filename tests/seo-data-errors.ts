@@ -42,6 +42,8 @@ async function main() {
     // A legitimate empty service list isolates the real Markdown publication
     // inventory without database credentials or a network connection.
     testCache.get = async () => ({ value: { kind: "FETCH", data: { body: "[]" } }, isStale: false });
+    // The remaining public tables are uncached Neon HTTP reads.
+    globalThis.fetch = async () => Response.json({ fields: [], rows: [], rowCount: 0, command: "SELECT" });
     const { getBlogPosts } = await import("../src/lib/data");
     const posts = await getBlogPosts();
     const response = await sitemap();
@@ -50,6 +52,10 @@ async function main() {
     const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
     const blogUrls = urls.filter((url) => url.includes("/blog/"));
     assert.equal(new Set(urls).size, urls.length);
+    assert.equal(urls.filter(url => url.includes("/solutions/")).length, 6);
+    for (const path of ["/faq", "/locations/bahawalnagar", "/services/ai-automation", "/services/ecommerce"]) {
+      assert.ok(urls.includes("https://www.voquarn.com" + path));
+    }
     assert.equal(blogUrls.length, posts.length);
     for (const post of posts) assert.ok(blogUrls.includes(`https://www.voquarn.com/blog/${post.slug}`), post.slug);
     console.log(`Full publication sitemap checks passed: all ${posts.length} published blogs included; outages return an uncached 503.`);

@@ -24,7 +24,7 @@ export function HomeHero() {
             as="h1"
             onLoad
             className="n-h1 max-w-[12ch]"
-            lines={["Games, websites", "and AI, built."]}
+            lines={["Websites, apps,", "games and AI."]}
           />
         </div>
 

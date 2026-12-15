@@ -1,22 +1,8 @@
-import { getBlogPosts, getServices } from "@/lib/data";
+import { publicRoutes } from "@/lib/public-routes";
 import { getSiteUrl } from "@/lib/site-url";
 
 // Regenerated hourly for CMS services. Markdown publication requires a deployment.
 export const revalidate = 3600;
-
-const staticRoutes = [
-  { path: "", changeFrequency: "weekly", priority: 1 },
-  { path: "/services", changeFrequency: "weekly", priority: 0.95 },
-  { path: "/portfolio", changeFrequency: "monthly", priority: 0.85 },
-  { path: "/blog", changeFrequency: "weekly", priority: 0.85 },
-  { path: "/contact", changeFrequency: "yearly", priority: 0.8 },
-  { path: "/about", changeFrequency: "yearly", priority: 0.7 },
-  { path: "/team", changeFrequency: "monthly", priority: 0.65 },
-  { path: "/ceo", changeFrequency: "yearly", priority: 0.6 },
-  { path: "/careers", changeFrequency: "weekly", priority: 0.6 },
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
-  { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
-] as const;
 
 function escapeXml(value: string) {
   return value
@@ -45,7 +31,7 @@ function entry(
 
 export async function GET() {
   const siteUrl = getSiteUrl();
-  const sources = await Promise.all([getServices(), getBlogPosts()]).catch((error) => {
+  const sources = await publicRoutes().catch((error) => {
     console.error("Sitemap sources unavailable:", error);
     return null;
   });
@@ -54,40 +40,14 @@ export async function GET() {
     status: 503,
     headers: { "Retry-After": "300", "Cache-Control": "no-store" },
   });
-  const [services, blogPosts] = sources;
-
-  // Omit lastmod when the source does not track all changes. Blog publication
-  // dates are not evidence that service, portfolio, or static markup changed.
-  const staticEntries = staticRoutes.map((route) =>
-    entry(
-      new URL(route.path || "/", siteUrl).toString(),
-      undefined,
-      route.changeFrequency,
-      route.priority,
-    ),
-  );
-
-  const serviceEntries = services.map((service) =>
-    entry(new URL(`/services/${service.id}`, siteUrl).toString(), undefined, "monthly", 0.8),
-  );
-
-  // The index contains published posts only. Editorial cornerstone status
-  // does not restrict the owner's requested full publication sitemap.
-  const blogEntries = blogPosts.map((post) =>
-      entry(
-        new URL(`/blog/${post.slug}`, siteUrl).toString(),
-        new Date(post.modifiedAt || post.publishedAt),
-        "weekly",
-        0.9,
-      ),
-    );
-
   const body = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...staticEntries,
-    ...serviceEntries,
-    ...blogEntries,
+    ...sources.map(route => entry(
+      new URL(route.path || "/", siteUrl).toString(),
+      "lastModified" in route ? route.lastModified : undefined,
+      route.changeFrequency, route.priority,
+    )),
     "</urlset>",
     "",
   ].join("\n");

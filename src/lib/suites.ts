@@ -3,6 +3,9 @@
 export const SUITES = [
   {
     id: "hospital",
+    slug: "hospital-management-software",
+    workflow: "Follow a patient from admission to discharge. Check who can assign a bed, which charges reach billing and how the pharmacy reconciles returned stock.",
+    brief: "Bring your ward structure, user roles and a blank discharge invoice.",
     num: "01",
     tag: "SYS_HEALTHCARE",
     title: "Hospital Management CRM",
@@ -14,9 +17,12 @@ export const SUITES = [
   },
   {
     id: "pos",
+    slug: "retail-pos-software",
+    workflow: "Scan a sale at one branch, process a return and check the available quantity at another branch. Decide how to reconcile sales recorded during connection outages.",
+    brief: "List your branches, barcode scanners, receipt printers and payment methods.",
     num: "02",
     tag: "SYS_RETAIL_POS",
-    title: "POS Softwares & Systems",
+    title: "Retail POS Software",
     description: "High-speed point of sale architectures engineered for multi-store cloud synchronization and real-time checkout.",
     capabilities: ["Multi-store Cloud Synchronization", "Real-time Inventory Tracking", "Barcode & RFID Hardware Integration"],
     metrics: "Checkout & Inventory Sync",
@@ -25,6 +31,9 @@ export const SUITES = [
   },
   {
     id: "lab",
+    slug: "lab-management-software",
+    workflow: "Track a sample from barcode printing through equipment import and report approval. Decide how staff flag a mismatch or request a repeat test.",
+    brief: "List instrument models, report templates and sign-off roles.",
     num: "03",
     tag: "SYS_DIAGNOSTIC",
     title: "Lab Management CRM",
@@ -36,9 +45,12 @@ export const SUITES = [
   },
   {
     id: "clinic",
+    slug: "clinic-management-software",
+    workflow: "Book a follow-up visit, check the patient in and review who can access visit notes. Separate reception tasks from the clinician’s record view.",
+    brief: "Bring appointment lengths, practitioner schedules and a blank prescription format.",
     num: "04",
     tag: "SYS_CLINIC_MD",
-    title: "Clinic Management CRMs",
+    title: "Clinic Management CRM",
     description: "Intelligent practitioner platforms tailored for seamless appointment scheduling and digital prescription management.",
     capabilities: ["Doctor Appointment Scheduling", "Electronic Health Records (EHR)", "Digital Prescription & Follow-ups"],
     metrics: "Appointment & Queue Management",
@@ -47,6 +59,9 @@ export const SUITES = [
   },
   {
     id: "hotel",
+    slug: "hotel-management-software",
+    workflow: "Walk through a reservation change, a room move and checkout. Check when housekeeping sees the vacancy and how extra charges reach the guest bill.",
+    brief: "List room types, booking channels, rate rules and housekeeping shifts.",
     num: "05",
     tag: "SYS_HOSPITALITY",
     title: "Hotel Management System",
@@ -58,6 +73,9 @@ export const SUITES = [
   },
   {
     id: "dairy",
+    slug: "dairy-farm-management-software",
+    workflow: "Record yield by animal and shift, compare it with feed usage and schedule the next herd check. Identify which readings arrive from sensors and which staff enter manually.",
+    brief: "Bring herd size, animal identifiers, feed units and sensor export formats.",
     num: "06",
     tag: "SYS_AGRI_TECH",
     title: "Dairy Farm Management CRM",

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 /** Counts from 0 to `value` once `active` turns true (or once in view when uncontrolled). */
 export function CountUp({ value, suffix = "", active, duration = 1600 }: { value: number; suffix?: string; active?: boolean; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(value);
   const [inView, setInView] = useState(false);
   const started = useRef(false);
   const run = active ?? inView;
@@ -39,11 +39,7 @@ export function CountUp({ value, suffix = "", active, duration = 1600 }: { value
 
   return (
     <span ref={ref} className="tabular-nums">
-      <span className="sr-only">
-        {value}
-        {suffix}
-      </span>
-      <span aria-hidden="true">
+      <span>
         {display}
         {suffix}
       </span>

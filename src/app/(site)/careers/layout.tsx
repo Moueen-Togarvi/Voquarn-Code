@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { buildMetadata } from "@/lib/metadata";
 
 const pageTitle = "Careers at Voquarn Code | Engineering & Design Roles";
@@ -25,10 +24,5 @@ type CareersLayoutProps = {
 };
 
 export default function CareersLayout({ children }: CareersLayoutProps) {
-  return (
-    <>
-      <PageStructuredData path="/careers" name={pageTitle} description={pageDescription} type="CollectionPage" />
-      {children}
-    </>
-  );
+  return children;
 }

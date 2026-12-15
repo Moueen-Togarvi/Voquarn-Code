@@ -63,7 +63,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2_592_000,
-    remotePatterns: imageHosts.map((hostname) => ({ protocol: "https" as const, hostname })),
+    remotePatterns: [...imageHosts, "*.public.blob.vercel-storage.com"].map((hostname) => ({ protocol: "https" as const, hostname })),
   },
   experimental: {
     optimizePackageImports: ["lucide-react", "@tabler/icons-react"],
@@ -79,6 +79,9 @@ const nextConfig: NextConfig = {
         // Next.js accepts `permanent` or `statusCode`, not both.
         permanent: true,
       },
+      { source: "/services/game-development", destination: "/services/game-dev", permanent: true },
+      { source: "/services/web-development", destination: "/services/web-dev", permanent: true },
+      { source: "/services/app-development", destination: "/services/app-dev", permanent: true },
       // Consolidate matching retired articles into substantive guides. Other
       // retired URLs return 404 instead of redirecting to an unrelated page.
       ...Object.entries(blogRedirects).map(([source, destination]) => ({

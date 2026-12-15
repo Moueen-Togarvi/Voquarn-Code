@@ -11,7 +11,7 @@ import Image from "next/image";
 
 const pageTitle = "Portfolio & Case Studies | Voquarn Code";
 const pageDescription =
-  "Browse Voquarn Code case studies across websites, apps, games, AI systems, and brand design with outcomes and live project references.";
+  "Explore Voquarn Code projects, including ecommerce stores and games. See project outcomes, technologies and live examples.";
 const pageKeywords = [
   "web development portfolio Pakistan",
   "website design case studies",
@@ -52,7 +52,7 @@ export default async function PortfolioPage() {
         data={itemListJsonLd(
           portfolioItems.map((item) => ({
             name: item.title,
-            path: `/portfolio#${item.slug}`,
+            path: `/portfolio/${item.slug}`,
             description: item.summary,
           })),
           "Voquarn Code case studies",
@@ -61,7 +61,7 @@ export default async function PortfolioPage() {
       <PageIntro
         eyebrow="Work"
         title={["Selected work,", "by service."]}
-        intro="Games, websites, apps, stores and systems we have designed, built and launched. Filter by service, then open the live project."
+        intro="Explore our published projects, from online stores to games. Filter by service, then open the live project."
       />
 
       <section className="n-wrap pb-24 md:pb-32">
@@ -85,13 +85,12 @@ export default async function PortfolioPage() {
                       fill
                       sizes="(min-width: 768px) 40vw, 92vw"
                       className="object-cover object-top"
-                      unoptimized
                     />
                   ) : null}
                 </div>
                 <div className="flex flex-col md:col-span-6 md:col-start-7">
                   <p className="n-label">{item.category}</p>
-                  <h3 className="n-h3 mt-3">{item.title}</h3>
+                  <h3 className="n-h3 mt-3"><ULink href={`/portfolio/${item.slug}`}>{item.title}</ULink></h3>
                   {item.summary ? <p className="n-body mt-5 text-[var(--ink-2)]">{item.summary}</p> : null}
                   {item.outcome ? (
                     <div className="mt-6 border-l-2 border-[var(--accent-from)] pl-4">

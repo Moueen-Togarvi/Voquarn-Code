@@ -128,7 +128,7 @@ export default async function ServicesPage() {
           </Reveal>
           <RevealLines as="h2" className="n-h2 mb-12 max-w-[14ch] md:mb-16" lines={["Packages with", "clear prices."]} />
           <Reveal>
-            <ServicesToggle services={services} whatsapp={settings.whatsapp} />
+            <ServicesToggle services={services.filter(s => s.subServices?.length)} whatsapp={settings.whatsapp} />
           </Reveal>
         </div>
       </section>

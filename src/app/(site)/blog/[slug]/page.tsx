@@ -13,6 +13,7 @@ import { getBlogPost, getBlogPosts } from "@/lib/data";
 import { buildMetadata } from "@/lib/metadata";
 import { articleKeywordCluster } from "@/lib/seo-keywords";
 import { blogPostJsonLd } from "@/lib/schema";
+import { serviceForTopic } from "@/lib/discovery";
 import { getSiteUrl } from "@/lib/site-url";
 
 type BlogPostPageProps = { params: Promise<{ slug: string }> };
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
     modifiedTime: post.modifiedAt,
     keywords: seoKeywords(post),
     author: { name: "Moueen Togarvi", url: "/ceo" },
-    ...(post.coverImage ? { image: post.coverImage } : {}),
+    image: post.coverImage || `/blog/${post.slug}/preview`,
   });
 }
 
@@ -53,6 +54,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const [post, posts] = await Promise.all([getBlogPost(slug), getBlogPosts()]);
   if (!post) notFound();
 
+  const relatedService = serviceForTopic(post.title);
   const otherPosts = posts.filter((candidate) => candidate.slug !== post.slug);
   const categoryPosts = otherPosts.filter((candidate) => candidate.category === post.category);
   const relatedPosts = [...categoryPosts, ...otherPosts.filter((candidate) => candidate.category !== post.category)].slice(0, 3);
@@ -80,7 +82,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           { name: post.title, path: `/blog/${post.slug}` },
         ]}
       />
-      <JsonLd data={blogPostJsonLd(post)} />
+      <JsonLd data={blogPostJsonLd({ ...post, coverImage: post.coverImage || `/blog/${post.slug}/preview` })} />
 
       <div className="pb-24 md:pb-32">
         <header className="n-wrap pb-12 pt-32 md:pb-16 md:pt-44">
@@ -185,7 +187,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </p>
             </div>
             <div className="md:col-span-4 md:text-right">
-              <Btn href="/contact">Discuss your project</Btn>
+              <div className="flex flex-wrap items-center gap-6">
+                <Link className="n-link" href={relatedService ? "/services/" + relatedService : "/services"}>Explore services and pricing</Link>
+                <Btn href="/contact">Discuss your project</Btn>
+              </div>
             </div>
           </div>
         </section>

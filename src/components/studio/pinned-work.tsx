@@ -65,7 +65,6 @@ export function PinnedWork({
                       fill
                       sizes="92vw"
                       className="object-cover"
-                      unoptimized
                       loading={index < 1 ? "eager" : "lazy"}
                     />
                   </div>
@@ -140,7 +139,6 @@ export function PinnedWork({
                       fill
                       sizes="(min-width: 768px) 80vw, 92vw"
                       className="object-contain transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
-                      unoptimized
                       loading={index < 2 ? "eager" : "lazy"}
                     />
                   </div>

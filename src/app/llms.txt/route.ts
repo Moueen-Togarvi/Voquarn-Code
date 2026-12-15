@@ -1,3 +1,4 @@
+import { SUITES } from "@/lib/suites";
 import { getSiteUrl } from "@/lib/site-url";
 import {
   getServices,
@@ -123,17 +124,23 @@ export async function GET() {
     lines.push("");
     for (const item of portfolio) {
       lines.push(
-        `- **${item.title}** (${item.category}): ${item.summary}${item.outcome ? ` Outcome: ${item.outcome}` : ""}`,
+        `- [${item.title}](${abs("/portfolio/" + item.slug)}) (${item.category}): ${item.summary}${item.outcome ? ` Outcome: ${item.outcome}` : ""}`,
       );
     }
     lines.push("");
   }
 
   // ── Key pages ──
+  lines.push("## Industry software");
+  for (const suite of SUITES) lines.push(`- [${suite.title}](${abs("/solutions/" + suite.slug)}): ${suite.description}`);
+  lines.push("");
   lines.push("## Key pages");
+  lines.push(`- [Founder and CEO, Moueen Togarvi](${abs("/ceo")})`);
+  lines.push(`- [Bahawalnagar studio](${abs("/locations/bahawalnagar")})`);
+  lines.push(`- [Questions and starting prices](${abs("/faq")})`);
   lines.push("");
   lines.push(`- [Services](${abs("/services")}): Full service catalogue with scope and deliverables.`);
-  lines.push(`- [Portfolio](${abs("/portfolio")}): Case studies with measured outcomes.`);
+  lines.push(`- [Portfolio](${abs("/portfolio")}): Published projects and outcomes.`);
   lines.push(`- [About](${abs("/about")}): How the agency works and what it optimises for.`);
   lines.push(`- [Team](${abs("/team")}): The people delivering the work.`);
   lines.push(`- [Blog](${abs("/blog")}): Articles on web development, performance, and AI workflows.`);

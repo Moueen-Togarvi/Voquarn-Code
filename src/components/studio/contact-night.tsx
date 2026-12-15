@@ -10,6 +10,8 @@ const footerLinks = [
   { href: "/services", label: "Services" },
   { href: "/blog", label: "Blog" },
   { href: "/team", label: "Team" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/locations/bahawalnagar", label: "Bahawalnagar" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
 ];
