@@ -86,18 +86,18 @@ function Node({ node, nodeKey, headingAnchor }: { node: RichNode; nodeKey: strin
     case "text":
       return <TextNode node={node} nodeKey={nodeKey} />;
     case "paragraph":
-      return <p className="my-5 text-[1.05rem] leading-8 text-[var(--muted)] sm:text-[1.1rem]">{children}</p>;
+      return <p className="my-3 text-[1.05rem] leading-8 text-[var(--muted)] sm:text-[1.1rem]">{children}</p>;
     case "heading": {
       const level = Number(node.attrs?.level ?? 2);
       const className = "scroll-mt-28 font-medium tracking-[-0.035em] leading-[1.1] text-[var(--ink)]";
-      if (level === 3) return <h3 id={headingAnchor ?? undefined} className={`${className} mb-3 mt-9 text-xl sm:text-2xl`}>{children}</h3>;
+      if (level === 3) return <h3 id={headingAnchor ?? undefined} className={`${className} mb-2 mt-6 text-lg sm:text-xl`}>{children}</h3>;
       if (level === 1) return <h2 id={headingAnchor ?? undefined} className={`${className} mb-4 mt-12 text-3xl sm:text-4xl`}>{children}</h2>;
-      return <h2 id={headingAnchor ?? undefined} className={`${className} mb-4 mt-12 text-2xl sm:text-3xl`}>{children}</h2>;
+      return <h2 id={headingAnchor ?? undefined} className={`${className} mb-2 mt-7 text-xl sm:text-2xl`}>{children}</h2>;
     }
     case "bulletList":
-      return <ul className="my-6 list-disc space-y-2.5 pl-6 text-[1.05rem] leading-7 text-[var(--muted)] marker:text-[var(--accent-from)] sm:text-[1.1rem]">{node.content?.map((item, index) => <Node key={`${nodeKey}-${index}`} node={item} nodeKey={`${nodeKey}-${index}`} />)}</ul>;
+      return <ul className="my-4 list-disc space-y-2.5 pl-6 text-[1.05rem] leading-7 text-[var(--muted)] marker:text-[var(--accent-from)] sm:text-[1.1rem]">{node.content?.map((item, index) => <Node key={`${nodeKey}-${index}`} node={item} nodeKey={`${nodeKey}-${index}`} />)}</ul>;
     case "orderedList":
-      return <ol className="my-6 list-decimal space-y-2.5 pl-6 text-[1.05rem] leading-7 text-[var(--muted)] marker:font-bold marker:text-[var(--accent-from)] sm:text-[1.1rem]">{node.content?.map((item, index) => <Node key={`${nodeKey}-${index}`} node={item} nodeKey={`${nodeKey}-${index}`} />)}</ol>;
+      return <ol className="my-4 list-decimal space-y-2.5 pl-6 text-[1.05rem] leading-7 text-[var(--muted)] marker:font-bold marker:text-[var(--accent-from)] sm:text-[1.1rem]">{node.content?.map((item, index) => <Node key={`${nodeKey}-${index}`} node={item} nodeKey={`${nodeKey}-${index}`} />)}</ol>;
     case "listItem":
       return <li className="pl-1 [&>p]:my-0">{children}</li>;
     case "blockquote":

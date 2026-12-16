@@ -41,11 +41,11 @@ export default async function AboutPage() {
         intro={<>Based in <ULink href="/locations/bahawalnagar">Bahawalnagar, Pakistan</ULink>, Voquarn Code builds websites, mobile apps, games and business software. Meet <ULink href="/ceo">Moueen Togarvi</ULink>, our founder, and explore <ULink href="/portfolio">our work</ULink>.</>}
       />
 
-      <section className="n-wrap pb-24 md:pb-32">
+      <section className="n-wrap pb-10 md:pb-14">
         <AboutBento stats={stats} />
       </section>
 
-      <section className="border-t border-[var(--line)] py-20 md:py-32">
+      <section className="border-t border-[var(--line)] py-10 md:py-14">
         <div className="n-wrap grid gap-10 md:grid-cols-12 md:gap-8">
           <Reveal as="p" className="n-label md:col-span-3" variant="fade">
             Our story
@@ -67,7 +67,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-[var(--line)] py-20 md:py-28">
+      <section className="border-t border-[var(--line)] py-10 md:py-14">
         <div className="n-wrap grid gap-12 md:grid-cols-2 md:gap-8">
           <Reveal>
             <div className="n-rule mb-6" />
@@ -86,7 +86,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-[var(--line)] py-20 md:py-32">
+      <section className="border-t border-[var(--line)] py-10 md:py-14">
         <div className="n-wrap">
           <Reveal as="p" className="n-label mb-8" variant="fade">
             Core values

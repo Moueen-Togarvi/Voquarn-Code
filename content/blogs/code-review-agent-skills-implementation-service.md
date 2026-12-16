@@ -1,18 +1,23 @@
 ---
-title: "Code Review Agent Skills Implementation Service"
+title: "How to Configure GitHub Copilot Code Review Rules"
 slug: "code-review-agent-skills-implementation-service"
 description: "Plan a code review agent skills implementation that applies team standards, uses controlled context, produces attributable findings, and improves safely."
 category: "AI & Automation"
-targetKeyword: "code review agent skills implementation service"
-secondaryKeywords: "code review agent skills implementation service, agent skills for code review, automated review standards, repository review instructions, ai code review implementation"
+targetKeyword: "GitHub Copilot code review rules"
+secondaryKeywords: "code review skills, repository instructions, review quality"
 readTime: "6 min read"
 publishedAt: "2026-08-22"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
-A **code review agent skills implementation service** converts undocumented engineering expectations into versioned, testable review guidance. The goal is not to make an agent imitate a senior engineer's writing style. It is to help every pull request receive consistent checks based on the repository's architecture, security boundaries, delivery process, and known failure patterns.
+**GitHub Copilot code review rules** work best when reviewers can point to a concrete example of a mistake and a similar change that should pass. Start with one convention your team repeatedly explains in pull requests.
 
 GitHub made [agent skills and MCP support for Copilot code review generally available](https://github.blog/changelog/2026-07-29-copilot-code-review-agent-skills-and-mcp-now-generally-available/) in July 2026. Skills can provide repository-specific standards, while read-only MCP connections can supply context from systems such as issue trackers, documentation, and service catalogues.
+
+## A rule with a counterexample
+
+Suppose the rule asks reviewers to flag a new user-facing message that bypasses translation. Test it against an untranslated checkout button, a correctly translated label and a diagnostic message visible only in development. The third case reveals whether the instruction is too broad. Record both missed problems and unnecessary comments. The [GitHub customization reference](https://docs.github.com/en/copilot/reference/customization-cheat-sheet) helps separate repository instructions from reusable skills.
 
 ## Start with review failures, not a large instruction file
 

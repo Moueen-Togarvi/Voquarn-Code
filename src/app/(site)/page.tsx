@@ -94,7 +94,7 @@ export default async function HomePage() {
         />
       </div>
 
-      <section className="relative overflow-hidden bg-[var(--ground)] pb-14 pt-14 md:pb-20 md:pt-20">
+      <section className="relative overflow-hidden bg-[var(--ground)] py-10 md:py-14">
         <div className="n-wrap">
           <Reveal as="p" className="n-label mb-8" variant="fade">
             The studio
@@ -134,7 +134,7 @@ export default async function HomePage() {
 
       <PinnedWork id="portfolio" items={portfolioItems} />
 
-      <section className="pb-14 pt-14 md:pb-20 md:pt-20">
+      <section className="py-10 md:py-14">
         <div className="n-wrap">
           <Reveal as="p" className="n-label mb-8" variant="fade">
             Industry suites

@@ -1,19 +1,23 @@
 ---
-title: "Next.js Security Patch Readiness Service Guide"
+title: "Next.js Security Updates and Patch Verification Checklist"
 slug: "nextjs-security-patch-readiness-service"
 description: "Prepare a Next.js application for scheduled security patches with dependency inventory, regression tests, rollout controls, monitoring, and verified rollback."
 category: "Next.js Development"
-targetKeyword: "Next.js security patch readiness service"
-secondaryKeywords: "next.js security patch readiness service guide, next.js patch preparation, next.js security upgrade service, framework vulnerability response, next.js release readiness"
+targetKeyword: "Next.js security updates"
+secondaryKeywords: "Next.js patch checklist, dependency inventory, release verification"
 readTime: "6 min read"
 publishedAt: "2026-08-22"
-modifiedAt: "2026-10-14"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
-A **Next.js security patch readiness service** prepares an application to adopt a framework fix quickly without turning the upgrade into an uncontrolled production experiment. The engagement should establish the exact versions in use, identify exposed application surfaces, create a focused regression suite, rehearse deployment, and prove that rollback and monitoring work before the patch arrives.
+**To verify a Next.js security update, match the version running in production to the vendor’s final advisory.** Record the affected release line, the build that replaces it and the result of a deployment check. A change to a dependency file alone leaves the deployed version unverified.
 
-As of this review on 14 October 2026, the [official notice published on 8 October](https://nextjs.org/blog/upcoming-nextjs-security-update-october-2026) schedules an out-of-band update for 14 October covering two critical and one high-severity upstream vulnerabilities. The notice says full impact, affected versions and upgrade instructions will accompany the update. An advance notice is not a patched-version table: check the final advisory before choosing a release or declaring an application unaffected. The earlier August release window has passed.
+The [14 October 2026 bulletin](https://nextjs.org/blog/nextjs-security-update-october-14-2026) superseded the October advance notice. The [November release](https://nextjs.org/blog/november-2026-security-release) followed it. Use the [Next.js security index](https://nextjs.org/blog/security) for subsequent updates. A scheduled date is useful for planning, but only a published release can establish what has shipped.
+
+## What evidence closes an update ticket?
+
+Consider two deployments built from the same repository. The public site has a new build ID while a scheduled worker still runs an older image. Record the release line, owner, rebuild time and rollout status for each. If the worker does not include the affected dependency, document that finding. Keep unresolved deployments visible until someone verifies their state.
 
 ## Start with an exact runtime inventory
 

@@ -14,12 +14,12 @@ type Props = {
 /** Inner-page header: label, big multi-line headline, anchor chips and intro. */
 export function PageIntro({ eyebrow, title, intro, chips, children, as = "h1" }: Props) {
   return (
-    <section className="n-wrap pb-16 pt-36 md:pb-24 md:pt-48">
-      <Reveal as="p" className="n-label mb-6" variant="fade">
+    <section className="n-wrap pb-8 pt-[88px] md:pb-10 md:pt-[104px]">
+      <Reveal as="p" className="n-label mb-3" variant="fade">
         {eyebrow}
       </Reveal>
-      <RevealLines as={as} lines={title} className="n-h1 max-w-[14ch]" />
-      <div className="mt-12 flex flex-col gap-8 md:mt-16 md:flex-row md:items-end md:justify-between">
+      <RevealLines as={as} lines={title} className="n-page-title max-w-[26ch]" />
+      <div className="mt-5 flex flex-col gap-4 md:mt-6 md:flex-row md:items-end md:justify-between">
         {intro ? (
           <Reveal className="n-lead max-w-xl text-[var(--ink-2)]" delay={0.2}>
             {intro}
@@ -57,10 +57,10 @@ export function Section({
   border?: boolean;
 }) {
   return (
-    <section id={id} className={`${border ? "border-t border-[var(--line)]" : ""} py-20 md:py-32 ${className ?? ""}`}>
+    <section id={id} className={`${border ? "border-t border-[var(--line)]" : ""} py-10 md:py-14 ${className ?? ""}`}>
       <div className="n-wrap">
         {label ? (
-          <Reveal as="p" className="n-label mb-10 md:mb-14" variant="fade">
+          <Reveal as="p" className="n-label mb-5 md:mb-7" variant="fade">
             {label}
           </Reveal>
         ) : null}

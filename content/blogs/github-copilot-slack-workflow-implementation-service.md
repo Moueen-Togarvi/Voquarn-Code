@@ -1,18 +1,23 @@
 ---
-title: "GitHub Copilot Slack Workflow Implementation Service"
+title: "GitHub Copilot in Slack for Engineering Teams"
 slug: "github-copilot-slack-workflow-implementation-service"
 description: "Implement GitHub Copilot workflows in Slack with repository boundaries, shared agent sessions, approval controls, budgets, evidence, and safe rollout."
 category: "AI & Automation"
-targetKeyword: "GitHub Copilot Slack workflow implementation service"
-secondaryKeywords: "github copilot slack workflow implementation service, github copilot slack integration, slack coding agent workflow, collaborative agent implementation, slack engineering automation"
-readTime: "5 min read"
+targetKeyword: "GitHub Copilot in Slack"
+secondaryKeywords: "Slack integration, GitHub cloud agent, issue triage"
+readTime: "6 min read"
 publishedAt: "2026-08-22"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
-A **GitHub Copilot Slack workflow implementation service** helps an engineering organization turn conversations into controlled agent tasks without allowing every message to become an unreviewed code change. The implementation covers identity linking, repository access, channel design, task boundaries, approval rules, budgets, review evidence, and incident response.
+**GitHub Copilot in Slack** can help a team turn a support thread into an engineering task. Start by deciding which part of the conversation belongs in a durable issue and who will review the result.
 
-GitHub released a [new Copilot experience in Slack](https://github.blog/changelog/2026-08-21-the-new-github-copilot-experience-in-slack/) in public preview on August 21, 2026. Teams can mention `@GitHub` in conversations, investigate problems, update issues, delegate coding work, follow a shared agent session, and continue from the resulting pull request or development tool.
+The [GitHub Slack integration guide](https://docs.github.com/en/copilot/how-tos/copilot-integrations/integrate-cloud-agent-with-slack) is the place to check current prerequisites and supported actions. A workspace administrator and the repository owner should verify the integration together before a wider rollout.
+
+## What should go into the handoff?
+
+Imagine a customer reports that an invoice shows the wrong month. Ask a teammate to restate the expected date, time zone, sample input and account type using invented data. Put those facts in the issue. Keep the original customer conversation in the restricted channel. Confirm that a reviewer can reproduce the problem from the issue alone.
 
 ## Choose workflows that benefit from shared context
 

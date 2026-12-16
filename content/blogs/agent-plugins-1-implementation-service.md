@@ -1,18 +1,23 @@
 ---
-title: "Agent Plugins 1.0 Implementation Service Guide"
+title: "Agent Plugins 1.0 Compatibility Across Copilot Clients"
 slug: "agent-plugins-1-implementation-service"
 description: "Plan an Agent Plugins 1.0 implementation with portable skills, controlled MCP configuration, compatibility tests, marketplace policy, and safe updates."
 category: "AI & Automation"
-targetKeyword: "Agent Plugins 1.0 implementation service"
-secondaryKeywords: "agent plugins 1.0 implementation service guide, portable agent plugin development, agent plugins migration, agent skill packaging service, mcp plugin governance"
+targetKeyword: "Agent Plugins 1.0 compatibility"
+secondaryKeywords: "Copilot plugins, VS Code agent skills, plugin portability"
 readTime: "6 min read"
 publishedAt: "2026-08-22"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
-An **Agent Plugins 1.0 implementation service** packages reusable agent instructions and tool configuration so compatible clients can discover the same capability without maintaining separate bundles for every environment. The engineering work is modest only when the underlying skill, server, permissions, tests, distribution, and ownership are already mature.
+**Agent Plugins 1.0 compatibility** depends on what a client can load and run. Test discovery, invocation and the final result separately. A plugin appearing in a menu only establishes that the client found its metadata.
 
 GitHub announced [Agent Plugins 1.0 support](https://github.blog/changelog/2026-08-12-agent-plugins-1-0-in-vs-code-copilot-cli-and-the-copilot-app/) across VS Code, Copilot CLI, the Copilot SDK, and the Copilot app in August 2026. The open standard packages skills and MCP server configuration while allowing client-specific behavior under a namespaced directory.
+
+## Can the same plugin run in the editor and terminal?
+
+Give a documentation helper a sample project with one missing heading. Record the exact client version, whether the command appears, the proposed edit and the file actually changed. Run it again with workspace settings disabled. If the terminal silently depends on a tool available only in the editor, document that dependency or ship a simpler fallback. Use the [GitHub customization reference](https://docs.github.com/en/copilot/reference/customization-cheat-sheet) to choose the right configuration for each client.
 
 ## Decide whether portability solves a real problem
 

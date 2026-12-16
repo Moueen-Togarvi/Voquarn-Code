@@ -56,6 +56,7 @@ export const getMarkdownBlogPost = cache(async (slug: string): Promise<BlogPost 
 
   return {
     ...post,
+    studioByline: frontmatter.byline === "studio",
     // Keywords live on the article route only, so they are parsed here rather
     // than carried through the listing index.
     seoKeywords: [

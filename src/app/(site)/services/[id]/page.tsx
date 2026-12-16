@@ -121,16 +121,16 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
       <JsonLd data={serviceJsonLd(service)} />
       <JsonLd data={faqJsonLd(serviceFaqs)} />
 
-      <section className="n-wrap pb-16 pt-36 md:pb-24 md:pt-48">
-        <Reveal className="mb-6 flex gap-2 text-[13px] text-[var(--ink-2)]" variant="fade">
+      <section className="n-wrap pb-8 pt-[88px] md:pb-10 md:pt-[104px]">
+        <Reveal className="mb-3 flex gap-2 text-[13px] text-[var(--ink-2)]" variant="fade">
           <ULink href="/services" arrow="none">
             Services
           </ULink>
           <span aria-hidden="true">/</span>
           <span>{service.title}</span>
         </Reveal>
-        <RevealLines as="h1" className="n-h1 max-w-[14ch]" lines={[service.title]} />
-        <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-12 md:items-end">
+        <RevealLines as="h1" className="n-page-title max-w-[26ch]" lines={[service.title]} />
+        <div className="mt-5 grid gap-4 md:mt-6 md:grid-cols-12 md:items-end">
           <Reveal as="p" className="n-lead max-w-xl text-[var(--ink-2)] md:col-span-7" delay={0.2}>
             <span data-speakable>{service.description}</span>
           </Reveal>
@@ -146,7 +146,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         {buyer && <div><h2 className="n-h4">{buyer[0]}</h2><p className="n-body mt-3">{buyer[1]}</p></div>}
       </section>
       {service.deliverables.length ? (
-        <section className="border-t border-[var(--line)] py-20 md:py-28">
+        <section className="border-t border-[var(--line)] py-10 md:py-14">
           <div className="n-wrap grid gap-8 md:grid-cols-12">
             <Reveal as="p" className="n-label md:col-span-3" variant="fade">
               What we deliver
@@ -164,12 +164,12 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
       ) : null}
 
       {service.subServices && service.subServices.length > 0 ? (
-        <section id="packages" className="scroll-mt-24 border-t border-[var(--line)] py-20 md:py-28">
+        <section id="packages" className="scroll-mt-24 border-t border-[var(--line)] py-10 md:py-14">
           <div className="n-wrap">
             <Reveal as="p" className="n-label mb-8" variant="fade">
               Packages
             </Reveal>
-            <RevealLines as="h2" className="n-h2 mb-12 max-w-[14ch] md:mb-16" lines={["Pick a starting", "point."]} />
+            <RevealLines as="h2" className="n-h2 mb-6 max-w-[16ch] md:mb-8" lines={["Pick a starting", "point."]} />
             <div className="grid border-l border-t border-[var(--line)] md:grid-cols-2 lg:grid-cols-3">
               {service.subServices.map((sub) => {
                 const featured = featuredSubServiceIds.has(sub.id);
@@ -222,7 +222,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
       ) : null}
 
       {relatedWork.length > 0 ? (
-        <section className="n-night py-20 md:py-28" data-nav-theme="dark">
+        <section className="n-night py-10 md:py-14" data-nav-theme="dark">
           <div className="n-wrap">
             <div className="mb-10 flex items-baseline justify-between gap-6">
               <h2 className="text-[13px]">Related work</h2>
@@ -265,7 +265,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
           {guides.map(p => <div key={p.slug} className="py-3"><ULink href={"/blog/" + p.slug}>{p.title}</ULink></div>)}
         </section>
       ) : null}
-      <section className="border-t border-[var(--line)] py-20 md:py-28" aria-labelledby="service-questions">
+      <section className="border-t border-[var(--line)] py-10 md:py-14" aria-labelledby="service-questions">
         <div className="n-wrap grid gap-10 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-4">
             <RevealLines as="h2" id="service-questions" className="n-h3" lines={["Before", "you start"]} />

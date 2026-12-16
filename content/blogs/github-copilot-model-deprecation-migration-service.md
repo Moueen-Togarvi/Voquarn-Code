@@ -1,18 +1,23 @@
 ---
-title: "GitHub Copilot Model Deprecation Migration Service"
+title: "GitHub Copilot Model Retirement and Migration Checklist"
 slug: "github-copilot-model-deprecation-migration-service"
 description: "Migrate GitHub Copilot workflows away from retiring models using inventory, replacement evaluations, policy updates, cost controls, rollout rings, and rollback."
 category: "AI & Automation"
-targetKeyword: "GitHub Copilot model deprecation migration service"
-secondaryKeywords: "github copilot model deprecation migration service, copilot model migration, coding agent model replacement, enterprise ai model policy update, copilot workflow compatibility"
-readTime: "5 min read"
+targetKeyword: "GitHub Copilot model retirement"
+secondaryKeywords: "Copilot model migration, retired AI models, replacement testing"
+readTime: "6 min read"
 publishedAt: "2026-08-22"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
-A **GitHub Copilot model deprecation migration service** identifies where a retiring model is selected, evaluates supported replacements on real engineering tasks, updates enterprise policy and automation, and rolls out the change before availability ends. A dropdown replacement is only the visible part; behavior, cost, context, tools, and review burden can all change.
+**When a GitHub Copilot model retires, check every place your team selected it.** A setting in one editor may have changed automatically while a saved workflow still requests an old model. Compare the replacement on a familiar task before adopting a new default.
 
-GitHub's [August 2026 model deprecation notice](https://github.blog/changelog/2026-07-31-upcoming-august-2026-model-deprecations-in-github-copilot/) lists several models scheduled for removal across chat, edits, agent modes, and completions on September 1, 2026. Enterprise administrators may also need to enable replacement models through policy.
+The 1 September 2026 retirement date has passed. GitHub’s [supported and retired models](https://docs.github.com/en/copilot/reference/ai-models/supported-models) lists Claude Sonnet 4.6 and Gemini 3.1 Pro among the models retired on that date. Check the replacement column, plan eligibility and client support together. An administrator can also restrict availability.
+
+## How do you check a replacement without a live baseline?
+
+Use an archived change request with a known result. Give the proposed replacement the original brief and the repository state from before that change. Ask another developer to evaluate its tests and maintenance cost without seeing the old answer. Record extra review minutes alongside completion rate. When no comparable history exists, label the new run as a baseline.
 
 ## Inventory explicit and implicit model selection
 

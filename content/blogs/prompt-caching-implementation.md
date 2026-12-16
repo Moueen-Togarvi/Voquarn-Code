@@ -1,13 +1,13 @@
 ---
-title: "Prompt Caching Implementation: Prefixes, Cost and Testing"
+title: "Prompt Caching Costs and Cache Hit Rate Explained"
 slug: "prompt-caching-implementation"
 description: "Implement prompt caching with stable prefixes, provider-specific usage accounting, realistic cost tests, tenant boundaries and safe content updates."
 category: "AI Infrastructure"
-targetKeyword: "prompt caching implementation"
-secondaryKeywords: "prompt cache hit rate, cached input tokens, LLM prefix caching"
-readTime: "5 min read"
+targetKeyword: "prompt caching costs"
+secondaryKeywords: "cached input tokens, prompt prefix, latency measurement"
+readTime: "6 min read"
 publishedAt: "2026-08-19"
-modifiedAt: "2026-10-14"
+modifiedAt: "2026-12-16"
 status: "published"
 cornerstone: true
 allowExcludedTerms: true
@@ -16,6 +16,12 @@ allowExcludedTerms: true
 **Prompt caching can reduce repeated input processing when requests reuse an eligible prompt prefix.** Implement it by separating stable context from changing inputs, using the selected provider's current cache controls and measuring total cost across real traffic. A high cache-hit rate is useful only if the system remains correct and the full workload becomes cheaper or faster.
 
 Consider a support assistant that includes a long product manual in each request. The manual changes weekly, but customer questions change every call. This is a plausible caching candidate. An assistant whose context consists mostly of a different private document on every request may have little reusable input, even if both applications use the same model.
+
+## How much of the input actually gets reused?
+
+Suppose 100 requests each contain 4,000 input tokens. The usage reports show 240,000 cached tokens across the run. The cached share is 60% of 400,000 inputs. A count of requests with at least one hit could look much higher. Report both measures.
+
+If the illustrative uncached rate is $2 per million and the cached rate is $0.50, input costs fall from $0.80 to $0.44 before any storage or write charges. Subtract those charges and compare the same output workload. Check the provider’s current rate card before using this example in a forecast.
 
 ## Distinguish prompt caching from answer caching
 

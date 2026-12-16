@@ -87,7 +87,7 @@ export default async function ServicesPage() {
           ? service.subServices.map((sub) => sub.name)
           : service.deliverables;
         return (
-          <section key={service.id} id={service.id} className="scroll-mt-24 border-t border-[var(--line)] py-20 md:py-28">
+          <section key={service.id} id={service.id} className="scroll-mt-24 border-t border-[var(--line)] py-10 md:py-14">
             <div className="n-wrap grid gap-10 md:grid-cols-12 md:gap-8">
               <Reveal className={`md:col-span-6 ${index % 2 ? "md:order-2 md:col-start-7" : ""}`}>
                 <MediaCard index={index + 1} label={service.title} caption={service.subServices?.length ? `${service.subServices.length} packages` : undefined} />
@@ -121,21 +121,21 @@ export default async function ServicesPage() {
         );
       })}
 
-      <section id="pricing" className="scroll-mt-24 border-t border-[var(--line)] py-20 md:py-32">
+      <section id="pricing" className="scroll-mt-24 border-t border-[var(--line)] py-10 md:py-14">
         <div className="n-wrap">
           <Reveal as="p" className="n-label mb-8" variant="fade">
             Pricing
           </Reveal>
-          <RevealLines as="h2" className="n-h2 mb-12 max-w-[14ch] md:mb-16" lines={["Packages with", "clear prices."]} />
+          <RevealLines as="h2" className="n-h2 mb-6 max-w-[16ch] md:mb-8" lines={["Packages with", "clear prices."]} />
           <Reveal>
             <ServicesToggle services={services.filter(s => s.subServices?.length)} whatsapp={settings.whatsapp} />
           </Reveal>
         </div>
       </section>
 
-      <section className="border-t border-[var(--line)] py-20 md:py-32">
+      <section className="border-t border-[var(--line)] py-10 md:py-14">
         <div className="n-wrap">
-          <RevealLines as="h2" className="n-h2 mb-16 max-w-[14ch] md:mb-24" lines={["A simple", "delivery rhythm."]} />
+          <RevealLines as="h2" className="n-h2 mb-6 max-w-[16ch] md:mb-8" lines={["A simple", "delivery rhythm."]} />
           <ProcessSteps steps={process} label="How a project runs" />
           <Reveal className="mt-16" delay={0.1}>
             <ULink href="/contact" accent>

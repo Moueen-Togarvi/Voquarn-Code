@@ -44,7 +44,7 @@ export default async function TeamPage() {
       />
 
       {members.length > 0 ? (
-        <section className="n-wrap pb-24 md:pb-32">
+        <section className="n-wrap pb-10 md:pb-14">
           <ul className="border-b border-[var(--line)]">
             {members.map((member, index) => (
               <li
@@ -79,7 +79,7 @@ export default async function TeamPage() {
         </section>
       ) : null}
 
-      <section className="border-t border-[var(--line)] py-20 md:py-28">
+      <section className="border-t border-[var(--line)] py-10 md:py-14">
         <div className="n-wrap grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <Reveal as="p" className="n-label mb-6" variant="fade">

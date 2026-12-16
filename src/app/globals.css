@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+.journal-pill {
+  display: inline-block;
+  border: 1px solid rgb(18 18 18 / 16%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 55%);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.n-page-title {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+
 /* next-themes drives the theme with a `.dark` class on <html>, but Tailwind v4
    defaults the `dark:` variant to the OS `prefers-color-scheme` media query.
    Without this the two disagree: colour tokens follow the site toggle while
@@ -519,7 +538,7 @@ button {
 }
 
 .n-h2 {
-  font-size: clamp(2.1rem, 4.6vw, 4.25rem);
+  font-size: clamp(1.8rem, 3.6vw, 3.25rem);
   font-weight: 520;
   letter-spacing: -0.05em;
   line-height: 0.96;

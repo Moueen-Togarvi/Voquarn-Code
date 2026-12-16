@@ -51,7 +51,7 @@ export default async function CeoPage() {
         intro="Founder and CEO. Moueen leads Voquarn Code with one focus: high-performance, AI-integrated digital systems that drive measurable business outcomes without corporate bloat."
       />
 
-      <section className="border-t border-[var(--line)] py-20 md:py-28">
+      <section className="border-t border-[var(--line)] py-10 md:py-14">
         <div className="n-wrap grid gap-12 md:grid-cols-12 md:gap-8">
           <Reveal className="md:col-span-4">
             <div className="relative flex aspect-square items-end overflow-hidden rounded-[4px] bg-[var(--night)] p-6 text-[var(--on-night)]">
@@ -112,7 +112,7 @@ export default async function CeoPage() {
         </div>
       </section>
 
-      <section className="border-t border-[var(--line)] py-20 md:py-28">
+      <section className="border-t border-[var(--line)] py-10 md:py-14">
         <div className="n-wrap grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <RevealLines as="h2" className="n-h2 max-w-[16ch]" lines={["Scope your project", "with the founder."]} />

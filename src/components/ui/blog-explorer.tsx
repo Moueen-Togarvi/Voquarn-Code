@@ -15,6 +15,8 @@ export type BlogExplorerPost = {
 export type BlogTopic = { label: string; value: string; terms: string[] };
 
 export const blogTopics: BlogTopic[] = [
+  { label: "Game Development", value: "game-dev", terms: ["game development"] },
+  { label: "Sport", value: "sport", terms: ["sport"] },
   { label: "Software Agency", value: "software-agency", terms: ["software agency", "software company"] },
   { label: "Web Development", value: "web-development", terms: ["web development", "website agency", "web agency"] },
   { label: "Digital marketing", value: "digital-marketing", terms: ["digital agency", "marketing", "seo", "aeo", "geo"] },
@@ -41,25 +43,25 @@ function BlogRow({ post, index }: { post: BlogExplorerPost; index: number }) {
       <Link
         href={`/blog/${post.slug}`}
         prefetch={false}
-        className="group relative grid gap-4 border-t border-[var(--line)] py-7 md:grid-cols-12 md:gap-8 md:py-8"
+        className="group relative grid grid-cols-[minmax(0,1fr)_clamp(7rem,26vw,13rem)] items-center gap-3 border-t border-black/20 py-4 md:gap-7"
       >
         <span
           aria-hidden="true"
           className="absolute inset-x-0 top-[-1px] h-px origin-left scale-x-0 bg-[image:var(--accent-gradient)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
         />
-        <div className="text-[13px] text-[var(--ink-2)] md:col-span-2 md:pt-1.5">
-          <p>{post.category}</p>
-          <p className="mt-0.5">{post.readTime}</p>
-        </div>
-        <div className="md:col-span-7">
-          <h3 className="n-h4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 md:text-[1.7rem] md:tracking-[-0.03em]">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-2)]">
+            <span className="journal-pill">{post.category}</span>
+            <span>{post.readTime}</span>
+          </div>
+          <h3 className="mt-2 text-[clamp(1rem,1.5vw,1.375rem)] font-bold leading-tight tracking-[-0.025em] group-hover:underline">
             {post.title}
           </h3>
-          <p className="n-body mt-3 line-clamp-2 max-w-2xl text-[var(--ink-2)]">{post.excerpt}</p>
+          <p className="n-body mt-1 hidden max-w-[84ch] text-[var(--ink-2)] sm:line-clamp-2">{post.excerpt}</p>
         </div>
-        <div className="relative hidden aspect-[4/3] overflow-hidden rounded-[4px] bg-[var(--ground-2)] md:col-span-3 md:block">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[var(--night)] sm:aspect-[16/9]">
           {post.coverImage ? (
-            <Image src={post.coverImage} alt={`${post.title} cover`} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw" className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
+            <Image src={post.coverImage} alt={`${post.title} cover`} fill sizes="(min-width: 800px) 208px, 28vw" className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
           ) : (
             <CoverFallback title={post.title} serial={String(index + 1).padStart(2, "0")} category={post.category} readTime={post.readTime} />
           )}
@@ -83,7 +85,7 @@ function paginationItems(currentPage: number, totalPages: number) {
 function BlogPagination({ currentPage, totalPages, query, topic }: { currentPage: number; totalPages: number; query: string; topic: string | null }) {
   if (totalPages <= 1) return null;
   return (
-    <nav className="mt-14 flex flex-wrap items-center justify-between gap-6 text-[14px]" aria-label="Blog pagination">
+    <nav className="mt-6 flex flex-wrap items-center justify-between gap-3 text-[14px]" aria-label="Blog pagination">
       <div className="min-w-24">
         {currentPage > 1 ? (
           <Link prefetch={false} href={blogHref(currentPage - 1, query, topic)} rel="prev" className="n-link">
@@ -131,42 +133,36 @@ export function BlogExplorer({ posts, totalPosts, currentPage, totalPages, query
 
   return (
     <div>
-      <section className="n-wrap pb-14 pt-36 md:pb-20 md:pt-48">
-        <p className="n-label mb-6">Blog</p>
-        <h1 className="n-h1 n-lines n-lines--load max-w-[13ch]">
-          <span style={{ "--i": 0 } as React.CSSProperties}>
-            <span>Ideas you can</span>
-          </span>
-          <span style={{ "--i": 1 } as React.CSSProperties}>
-            <span>put to work.</span>
-          </span>
-        </h1>
-        <div className="mt-12 grid gap-8 md:mt-16 md:grid-cols-12 md:items-end">
-          <p className="n-lead n-load max-w-xl text-[var(--ink-2)] md:col-span-6">
-            Practical guides on building faster products, improving search visibility, and using AI with purpose.
-          </p>
-          <form action="/blog" method="get" className="n-load md:col-span-6" style={{ "--load-delay": "0.65s" } as React.CSSProperties}>
+      <section className="n-wrap pt-[88px] md:pt-[104px]">
+        <div className="grid gap-4 md:grid-cols-[1fr_minmax(18rem,32%)] md:items-end">
+          <div>
+            <p className="n-label mb-2">Blog</p>
+            <h1 className="text-[clamp(2rem,4vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.045em]">
+              Ideas you can put to work.
+            </h1>
+          </div>
+          <form action="/blog" method="get">
             <label htmlFor="blog-search" className="sr-only">
               Search blog articles
             </label>
-            <div className="flex items-end gap-4 border-b border-[var(--ink)] pb-2">
+            <div className="flex items-center gap-2 rounded-full border border-black/25 bg-white/60 px-4 focus-within:border-black">
               <input
                 id="blog-search"
                 name="q"
                 type="search"
                 defaultValue={query}
-                placeholder="Search articles, topics or technologies"
+                placeholder="Search articles"
                 className="h-11 min-w-0 flex-1 bg-transparent text-[1.05rem] outline-none placeholder:text-[var(--ink-3)]"
               />
               {activeTopic ? <input type="hidden" name="topic" value={activeTopic} /> : null}
-              <button type="submit" className="n-link mb-2 shrink-0 text-[14px]">
+              <button type="submit" className="n-link shrink-0 text-[14px]">
                 Search <span aria-hidden="true" className="n-arrow">→</span>
               </button>
             </div>
           </form>
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px]" aria-label="Popular blog topics">
+        <div className="my-5 flex flex-wrap items-center gap-2 border-y border-black/20 py-3 text-[13px]" aria-label="Popular blog topics">
           {blogTopics.map((topic) => {
             const isActive = activeTopic === topic.value;
             return (
@@ -175,10 +171,9 @@ export function BlogExplorer({ posts, totalPosts, currentPage, totalPages, query
                 prefetch={false}
                 href={blogHref(1, query, isActive ? null : topic.value)}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative py-1 transition-colors ${isActive ? "text-[var(--ink)]" : "text-[var(--ink-2)] hover:text-[var(--ink)]"}`}
+                className={`rounded-full border px-3 py-2 transition-colors ${isActive ? "border-[var(--ink)] bg-[var(--ink)] text-white" : "border-black/20 bg-white/50 hover:border-black"}`}
               >
                 {topic.label}
-                {isActive ? <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2px] bg-[image:var(--accent-gradient)]" /> : null}
               </Link>
             );
           })}
@@ -194,28 +189,28 @@ export function BlogExplorer({ posts, totalPosts, currentPage, totalPages, query
       </section>
 
       {featured ? (
-        <section className="n-wrap pb-16 md:pb-24">
+        <section className="n-wrap pb-6">
           <article data-reveal="">
-            <Link prefetch={false} href={`/blog/${featured.slug}`} className="group grid gap-8 md:grid-cols-12 md:items-end">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-[var(--night)] md:col-span-7">
+            <Link prefetch={false} href={`/blog/${featured.slug}`} className="group grid items-center gap-4 md:grid-cols-[minmax(0,38%)_1fr] md:gap-7">
+              <div className="relative aspect-[2/1] max-h-[245px] overflow-hidden rounded-xl bg-[var(--night)]">
                 {featured.coverImage ? (
                   <Image
                     src={featured.coverImage}
                     alt=""
                     fill
                     priority
-                    sizes="(min-width: 768px) 58vw, 100vw"
+                    sizes="(min-width: 768px) 38vw, 100vw"
                     className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   />
                 ) : (
                   <CoverFallback title={featured.title} serial="Featured" category={featured.category} readTime={featured.readTime} />
                 )}
               </div>
-              <div className="md:col-span-5">
-                <p className="n-label">Featured / {featured.category}</p>
-                <h2 className="n-h3 mt-3">{featured.title}</h2>
-                <p className="n-body mt-4 line-clamp-3 text-[var(--ink-2)]">{featured.excerpt}</p>
-                <p className="mt-6 text-[14px]">
+              <div>
+                <p className="flex items-center gap-3 text-xs font-semibold">Featured <span className="journal-pill">{featured.category}</span></p>
+                <h2 className="mt-2 max-w-[36ch] text-[clamp(1.45rem,2.25vw,2.1rem)] font-semibold tracking-[-0.035em] leading-[1.12]">{featured.title}</h2>
+                <p className="n-body mt-2 max-w-[74ch] line-clamp-2 text-[var(--ink-2)]">{featured.excerpt}</p>
+                <p className="mt-3 text-[14px]">
                   <span className="n-link">
                     Read article <span aria-hidden="true" className="n-arrow">→</span>
                   </span>
@@ -227,11 +222,11 @@ export function BlogExplorer({ posts, totalPosts, currentPage, totalPages, query
         </section>
       ) : null}
 
-      <section className="n-wrap pb-24 md:pb-32">
+      <section className="n-wrap pb-10">
         {posts.length > 0 ? (
           <>
-            <div className="mb-6 flex items-baseline justify-between gap-4">
-              <h2 className="n-label">{isFiltering ? "Search results" : currentPage === 1 ? "Latest articles" : "Article archive"}</h2>
+            <div className="flex items-baseline justify-between gap-4 border-t-2 border-[var(--ink)] py-3">
+              <h2 className="text-base font-bold">{isFiltering ? "Search results" : currentPage === 1 ? "Latest articles" : "Article archive"}</h2>
               <span className="text-[13px] text-[var(--ink-2)]">
                 Page {currentPage} of {totalPages}
               </span>

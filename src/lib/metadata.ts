@@ -28,6 +28,8 @@ type BuildMetadataOptions = {
   keywords?: string[];
   noIndex?: boolean;
   type?: "website" | "article";
+  section?: string;
+  tags?: string[];
   publishedTime?: string;
   modifiedTime?: string;
   author?: { name: string; url: string };
@@ -75,6 +77,8 @@ export function buildMetadata(
           description,
           siteName: site.name,
           type: "article",
+          section: options.section,
+          tags: options.tags,
           url,
           locale: "en_PK",
           ...(images ? { images } : {}),

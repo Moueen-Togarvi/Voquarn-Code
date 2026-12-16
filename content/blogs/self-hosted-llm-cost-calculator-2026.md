@@ -1,13 +1,13 @@
 ---
-title: "Self-Hosted LLM Cost: Calculate a Workload-Specific Break-Even"
+title: "Self-Hosted LLM Cost Calculator and API Break-Even Guide"
 slug: "self-hosted-llm-cost-calculator-2026"
 description: "Compare self-hosted LLM and API costs with explicit token prices, measured capacity, accepted-task quality and a worked illustrative budget."
 category: "AI Infrastructure"
-targetKeyword: "self hosted llm"
-secondaryKeywords: "self hosted LLM cost calculator, API versus GPU cost, inference utilization, cost per accepted task"
-readTime: "6 min read"
+targetKeyword: "self-hosted LLM cost calculator"
+secondaryKeywords: "LLM inference cost, GPU utilisation, API break-even"
+readTime: "7 min read"
 publishedAt: "2026-08-31"
-modifiedAt: "2026-10-14"
+modifiedAt: "2026-12-16"
 status: "published"
 cornerstone: true
 allowExcludedTerms: true
@@ -16,6 +16,12 @@ allowExcludedTerms: true
 **A self-hosted LLM is cheaper only when its complete operating cost, measured capacity and task quality compare favorably with the API alternative for your workload.** There is no universal token-volume threshold or GPU configuration that establishes the answer. Start with observed traffic and a common acceptance test, then calculate both alternatives using dated prices.
 
 The numbers below are deliberately hypothetical teaching inputs. They are not current cloud quotes, model benchmarks, salary estimates or a recommendation to buy hardware. Replace every price, throughput and quality assumption with evidence before making a purchasing decision.
+
+## How do you date a self-hosting estimate?
+
+For a December 2026 comparison, keep a copy of the quote used for each input. Record region, accelerator type, reservation term, billing increment and whether idle time is charged. A quote for interruptible capacity cannot support a promise of uninterrupted service without a fallback budget.
+
+Run a second scenario with half the forecast traffic. A fixed $2,200 monthly deployment serving 500,000 accepted tasks costs $0.0044 per task. At 250,000 tasks it costs $0.0088. The hardware price has stayed constant. Demand uncertainty alone doubled the unit cost.
 
 ## Define the work before comparing token prices
 

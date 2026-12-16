@@ -9,6 +9,7 @@ export type Frontmatter = {
   slug: string;
   description: string;
   category: string;
+  byline?: "studio";
   targetKeyword?: string;
   secondaryKeywords?: string;
   publishedAt?: string;

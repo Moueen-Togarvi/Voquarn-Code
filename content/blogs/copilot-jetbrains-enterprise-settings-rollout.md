@@ -1,18 +1,23 @@
 ---
-title: "Copilot JetBrains Enterprise Settings Rollout Guide"
+title: "GitHub Copilot for JetBrains Enterprise Settings Guide"
 slug: "copilot-jetbrains-enterprise-settings-rollout"
 description: "Roll out GitHub Copilot enterprise settings across JetBrains IDEs with plugin governance, MCP allowlists, telemetry controls, permissions, and validation."
 category: "AI & Automation"
-targetKeyword: "Copilot JetBrains enterprise settings rollout"
-secondaryKeywords: "copilot jetbrains enterprise settings rollout guide, github copilot jetbrains governance, jetbrains mcp allowlist, managed copilot settings, enterprise developer ai controls"
+targetKeyword: "GitHub Copilot for JetBrains"
+secondaryKeywords: "enterprise settings, IDE policy, plugin rollout"
 readTime: "5 min read"
 publishedAt: "2026-08-22"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
-A **Copilot JetBrains enterprise settings rollout** gives administrators a centrally managed baseline for plugins, MCP servers, telemetry, and permission modes across supported JetBrains development environments. Success depends on policy design, representative testing, exception handling, observability, and developer communication—not merely committing one JSON file.
+**GitHub Copilot for JetBrains** can behave differently across IDE builds, plugin versions and enterprise policies. Start the rollout with a small group that represents the combinations in daily use.
 
 GitHub announced [enterprise managed settings for Copilot in JetBrains](https://github.blog/changelog/2026-08-18-enterprise-managed-settings-in-github-copilot-for-jetbrains/) on August 18, 2026. The available controls cover plugin marketplaces, enabled plugins, allowed or denied MCP servers, OpenTelemetry routing, and prevention of bypass or autopilot permission modes.
+
+## How do you verify a managed setting?
+
+Pick one policy with a visible result and record its expected behaviour. Compare a new workstation with a long-running developer installation after restart. Note the IDE build, Copilot plugin version, account and workspace type. If only the new installation behaves as expected, investigate local overrides before expanding the rollout. Compare your inventory with the [current IDE configuration guide](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/configure-in-ide?tool=jetbrains).
 
 ## Inventory users, IDEs, and existing customizations
 

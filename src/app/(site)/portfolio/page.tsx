@@ -64,11 +64,11 @@ export default async function PortfolioPage() {
         intro="Explore our published projects, from online stores to games. Filter by service, then open the live project."
       />
 
-      <section className="n-wrap pb-24 md:pb-32">
+      <section className="n-wrap pb-10 md:pb-14">
         <PortfolioGrid items={portfolioItems} />
       </section>
 
-      <section className="border-t border-[var(--line)] py-20 md:py-28">
+      <section className="border-t border-[var(--line)] py-10 md:py-14">
         <div className="n-wrap">
           <Reveal as="p" className="n-label mb-8" variant="fade">
             Case studies

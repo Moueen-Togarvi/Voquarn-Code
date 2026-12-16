@@ -1,18 +1,23 @@
 ---
-title: "OpenAI Zero Data Retention Architecture Consulting"
+title: "OpenAI Zero Data Retention and API Endpoint Eligibility"
 slug: "openai-zero-data-retention-architecture-consulting"
 description: "Design an OpenAI zero data retention architecture with stateless requests, customer-controlled state, privacy-safe monitoring, key ownership, and incident evidence."
 category: "AI Security"
-targetKeyword: "OpenAI zero data retention architecture consulting"
-secondaryKeywords: "openai zero data retention architecture consulting, openai zdr architecture, private ai api design, stateless agent architecture, ai data retention consulting"
-readTime: "5 min read"
+targetKeyword: "OpenAI Zero Data Retention"
+secondaryKeywords: "API data controls, retention policy, application state"
+readTime: "6 min read"
 publishedAt: "2026-08-22"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
-**OpenAI zero data retention architecture consulting** helps eligible API customers design an application where prompts and model responses are not retained by the provider after processing, while application state, safety, evaluation, monitoring, and incident responsibilities remain clear. The agreement changes a provider boundary; it does not eliminate data from the customer's own systems.
+**OpenAI Zero Data Retention** is a data control for eligible API customers. Verify the organisation or project setting, the endpoint and the exact features in use before promising customers a retention period.
 
-OpenAI's August 2026 announcement on [Zero Data Retention for frontier models](https://openai.com/index/our-commitment-to-zero-data-retention/) states that eligible customers can use supported deployments without provider retention of prompts or responses after a request. The publication also previews private safety processing intended to detect patterns while keeping underlying customer content inaccessible to provider personnel.
+Use the [API data controls table](https://developers.openai.com/api/docs/guides/your-data) to distinguish abuse monitoring logs from application state. The [original announcement](https://openai.com/index/our-commitment-to-zero-data-retention/) provides background. Your application can still store conversations, file copies or diagnostic records independently.
+
+## Does a new feature change the retention review?
+
+Consider a support assistant that initially accepts plain text. Adding an uploaded document introduces a separate lifecycle for the original, extracted text and any searchable index. Add a row for each operation with the feature, stored object, deletion owner and evidence of removal. Run a test with a synthetic file before enabling the feature for customers.
 
 ## Map every copy of customer content
 

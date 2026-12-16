@@ -10,10 +10,12 @@ import { buildMetadata, parseBlogPage } from "@/lib/metadata";
 import { blogJsonLd } from "@/lib/schema";
 import { getBlogPosts } from "@/lib/data";
 
-const pageTitle = "Voquarn Code Blog | Web Development, Apps & AI Automation";
+const pageTitle = "Voquarn Code Blog | Game Development, AI, Web & Sport";
 const pageDescription =
-  "Read practical articles from Voquarn Code on website strategy, client portals, AI workflows, and digital growth systems.";
+  "Explore practical game development tutorials, AI workflows and web engineering guides, plus Voquarn Code’s coverage of international sport.";
 const pageKeywords = [
+  "game development tutorials",
+  "international sport",
   "web development tutorials",
   "Next.js performance guides",
   "website conversion optimization",
@@ -56,7 +58,9 @@ async function getBlogPageData(searchParams: BlogPageProps["searchParams"]) {
     ? posts.filter((post) => {
         const text = blogSearchText(post);
         const matchesQuery = queryTokens.every((token) => text.includes(token));
-        const matchesTopic = !activeTopic || activeTopic.terms.some((term) => text.includes(term));
+        const matchesTopic = !activeTopic || (post.category === "Sport" || activeTopic.value === "sport"
+          ? post.category === activeTopic.label
+          : activeTopic.terms.some((term) => text.includes(term)));
         return matchesQuery && matchesTopic;
       })
     : posts;

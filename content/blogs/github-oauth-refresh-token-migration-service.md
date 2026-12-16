@@ -1,18 +1,23 @@
 ---
-title: "GitHub OAuth Refresh Token Migration Service"
+title: "GitHub OAuth Refresh Tokens and App Migration Planning"
 slug: "github-oauth-refresh-token-migration-service"
 description: "Migrate a GitHub OAuth app to expiring access tokens, safe refresh-token rotation, explicit callback URLs, and observable failure recovery."
 category: "Software Development"
-targetKeyword: "GitHub OAuth refresh token migration service"
-secondaryKeywords: "github oauth refresh token migration service, github oauth token rotation, expiring access token migration, oauth callback url review, github app authentication upgrade"
+targetKeyword: "GitHub OAuth refresh tokens"
+secondaryKeywords: "OAuth app migration, app compatibility, session continuity"
 readTime: "6 min read"
 publishedAt: "2026-08-22"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
-A **GitHub OAuth refresh token migration service** moves an integration from long-lived access credentials to expiring access tokens and controlled refresh-token rotation. The change affects storage, concurrency, retries, callback validation, user sessions, monitoring, and support—not only the authorization request.
+**GitHub OAuth refresh tokens** affect how an application maintains a user’s session when an access token expires. First identify whether the integration is an OAuth App or a GitHub App. Use the documentation for the actual registration type.
 
-GitHub's August 2026 platform update introduced [expiring access tokens, refresh tokens, multiple callback URLs, and explicit wildcard controls](https://github.blog/changelog/2026-08-14-multiple-redirect-uris-and-token-refresh-for-oauth-apps/). New applications receive short-lived behavior by default, while existing applications can test the flow before enforcing it for every client.
+The [August OAuth Apps announcement](https://github.blog/changelog/2026-08-14-multiple-redirect-uris-and-token-refresh-for-oauth-apps/) describes changes to expiry and callback options. Check the registration’s current settings and the user consent flow before planning a transition. Applications created at different times may have different defaults.
+
+## What should a returning user experience?
+
+Write three acceptance cases for a test account. A user who returns to a saved draft should keep the work. Someone who revoked the integration should see a clear reconnect prompt. A user who declines consent should be able to leave without being sent back into the same prompt. Measure interrupted sessions separately from successful sign-ins.
 
 ## Map the current authorization lifecycle
 

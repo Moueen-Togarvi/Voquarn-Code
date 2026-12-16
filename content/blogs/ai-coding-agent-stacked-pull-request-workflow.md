@@ -1,18 +1,23 @@
 ---
-title: "AI Coding Agent Stacked Pull Request Workflow"
+title: "Stacked Pull Requests for AI Coding Agents in GitHub"
 slug: "ai-coding-agent-stacked-pull-request-workflow"
 description: "Design an AI coding agent stacked pull request workflow that keeps changes reviewable, preserves dependency order, and protects release quality."
 category: "AI & Automation"
-targetKeyword: "AI coding agent stacked pull request workflow"
-secondaryKeywords: "ai coding agent stacked pull request workflow, coding agent pull request strategy, stacked code review workflow, agent generated pull requests, reviewable ai code changes"
+targetKeyword: "stacked pull requests"
+secondaryKeywords: "GitHub pull request workflow, AI coding agents, review order"
 readTime: "6 min read"
 publishedAt: "2026-08-22"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
-An **AI coding agent stacked pull request workflow** turns one large delegated change into a sequence of focused, dependency-ordered reviews. It solves a growing delivery problem: agents can produce changes faster than maintainers can understand them, so review capacity—not code generation—becomes the bottleneck.
+**Stacked pull requests** divide a change into dependent reviews. A practical stack puts a shared interface first, a working implementation second and the user-facing change last. Each reviewer should see only the difference introduced at their level.
 
-GitHub introduced [stacked pull requests in public preview](https://github.blog/changelog/2026-07-30-stacked-pull-requests-are-now-in-public-preview/) with support across the web interface, command line, mobile app, and coding-agent workflows. The feature allows each layer to target the branch below it, so reviewers can inspect a narrow diff while still seeing the larger stack.
+GitHub’s [stacked pull request announcement](https://github.blog/changelog/2026-07-30-stacked-pull-requests-are-now-in-public-preview/) describes the initial preview. Confirm which controls your repository exposes. The same review plan works with ordinary dependent branches when dedicated controls are unavailable.
+
+## What happens when the first change moves?
+
+Imagine that the first review renames a field used in the next two changes. Pause the agent, update the base change and replay each dependent branch in order. Inspect each new diff for unrelated files. If the final review now contains the whole feature, correct its comparison branch before asking for approval.
 
 ## When a stack is better than one pull request
 

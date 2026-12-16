@@ -1,18 +1,23 @@
 ---
-title: "npm Publish Pipeline Security Audit Guide"
+title: "npm Publishing Checklist for Reliable Package Releases"
 slug: "npm-publish-pipeline-security-audit"
 description: "Audit an npm publishing pipeline for provenance, staged approval, malware-scan delays, dual-use declarations, token scope, and release recovery."
 category: "Software Security"
-targetKeyword: "npm publish pipeline security audit"
-secondaryKeywords: "npm publish pipeline security audit guide, npm release pipeline audit, package publishing security, npm trusted publishing review, javascript supply chain audit"
-readTime: "5 min read"
+targetKeyword: "npm publishing checklist"
+secondaryKeywords: "staged publishing, package provenance, release automation"
+readTime: "6 min read"
 publishedAt: "2026-08-22"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
 An **npm publish pipeline security audit** verifies who can release a package, which source and workflow produced it, what enters the tarball, how credentials are constrained, and how the team responds when a version is delayed or blocked. Publishing is a production deployment: consumers may install the artifact within minutes and inherit every included file and lifecycle behavior.
 
-In July 2026, npm announced [automatic malware scanning before newly published packages become installable](https://github.blog/changelog/2026-07-28-npm-publish-time-malware-scanning-and-dual-use-metadata/). A version can proceed, wait for manual review, or be blocked. Release automation that assumes immediate availability must now tolerate a scanning window.
+Use [npm staged publishing](https://docs.npmjs.com/staged-publishing/) to understand the approval step for a staged release. Record separately when the team submits a version, when it is approved and when consumers can install it. The [July announcement](https://github.blog/changelog/2026-07-28-npm-publish-time-malware-scanning-and-dual-use-metadata/) provides historical context for delays.
+
+## When should downstream builds start?
+
+Treat publication and availability as distinct milestones. In a rehearsal, ask a clean consumer project to install the intended version through the registry it normally uses. If that version is still pending, keep the release note in draft and notify the owner. Avoid creating duplicate releases to resolve an uncertain status.
 
 ## Inventory every publishing path
 

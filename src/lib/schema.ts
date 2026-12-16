@@ -271,7 +271,7 @@ export function blogJsonLd(posts: BlogPost[]): Record<string, unknown> {
     "@type": "Blog",
     "@id": `${absoluteUrl("/blog")}#blog`,
     name: "Voquarn Code Blog",
-    description: "Web development articles, digital growth notes, and practical AI workflow guidance.",
+    description: "Game development tutorials, web engineering, AI workflows and international sports coverage.",
     url: absoluteUrl("/blog"),
     publisher: { "@id": organizationId() },
     blogPost: posts.map((post) => ({
@@ -298,7 +298,8 @@ export function blogPostJsonLd(post: BlogPost): Record<string, unknown> {
     ...(post.coverImage ? { image: absoluteUrl(post.coverImage) } : {}),
     datePublished: post.publishedAt,
     dateModified: post.modifiedAt || post.publishedAt,
-    author: {
+    articleSection: post.category,
+    author: post.studioByline ? { "@type": "Organization", "@id": organizationId(), name: "Voquarn Code", url: absoluteUrl("/") } : {
       "@type": "Person",
       "@id": `${absoluteUrl("/ceo")}#person`,
       name: "Moueen Togarvi",

@@ -51,7 +51,7 @@ export default async function ContactPage() {
         intro="Tell us what you are building. We reply within hours, with a clear next step and an honest view of scope."
       />
 
-      <section className="n-wrap grid gap-16 pb-24 md:grid-cols-12 md:gap-8 md:pb-32">
+      <section className="n-wrap grid gap-8 pb-12 md:grid-cols-12 md:pb-16">
         <Reveal className="md:col-span-7">
           <ContactPanel />
         </Reveal>

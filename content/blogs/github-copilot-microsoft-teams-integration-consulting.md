@@ -1,18 +1,23 @@
 ---
-title: "GitHub Copilot Microsoft Teams Integration Consulting"
+title: "GitHub Copilot in Microsoft Teams for Project Handoffs"
 slug: "github-copilot-microsoft-teams-integration-consulting"
 description: "Deploy GitHub Copilot in Microsoft Teams with meeting-to-task boundaries, repository selection, cloud sandbox policy, budgets, and human approvals."
 category: "AI & Automation"
-targetKeyword: "GitHub Copilot Microsoft Teams integration consulting"
-secondaryKeywords: "github copilot microsoft teams integration consulting, copilot teams integration, microsoft teams coding agent, meeting to pull request workflow, github teams automation"
-readTime: "5 min read"
+targetKeyword: "GitHub Copilot in Microsoft Teams"
+secondaryKeywords: "Teams integration, GitHub tasks, meeting follow-up"
+readTime: "6 min read"
 publishedAt: "2026-08-22"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
-**GitHub Copilot Microsoft Teams integration consulting** designs how meeting decisions and channel discussions become traceable engineering tasks while repository permissions, cost controls, and human review remain intact. The integration should reduce handoff delay without letting informal conversation silently redefine production requirements.
+**GitHub Copilot in Microsoft Teams** can turn a recorded decision into a task with an owner and a review trail. Agree on the scope before delegating work from a meeting thread.
 
-GitHub announced [shared agentic work in Microsoft Teams](https://github.blog/changelog/2026-08-21-shared-agentic-work-with-github-copilot-in-microsoft-teams/) in public preview on August 21, 2026. A participant can mention `@GitHub`, let the cloud agent investigate or implement in a sandbox, follow progress in the thread, and continue with the generated artifacts in another supported development surface.
+Check the [Teams integration documentation](https://docs.github.com/en/copilot/how-tos/copilot-integrations/integrate-cloud-agent-with-teams) for current setup and availability. The [GitHub app for Teams](https://docs.github.com/en/integrations/how-tos/teams/use-github-in-teams) also supports collaboration around existing work. Verify which actions the installed app and the signed-in user can perform.
+
+## Which meeting decision is ready for an issue?
+
+A request to make reporting easier is too open for implementation. A decision to add a monthly CSV export for account owners has a boundary. Include the reporting period, expected columns and access rules in the task. Have a meeting participant approve that summary before the assignee starts work. Link the resulting issue back to the discussion.
 
 ## Define the meeting-to-task boundary
 

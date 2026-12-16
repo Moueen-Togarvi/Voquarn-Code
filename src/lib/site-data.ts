@@ -83,6 +83,7 @@ export type BlogPost = {
   readTime: string;
   /** Deliberately written in-depth post; see BlogIndexEntry.cornerstone. */
   cornerstone?: boolean;
+  studioByline?: boolean;
   seoKeywords?: string[];
   sections: string[];
   content?: Record<string, unknown>[] | null;

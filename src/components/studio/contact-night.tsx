@@ -24,7 +24,7 @@ export function ContactNight({ settings, headline = ["So, what's", "the idea?"] 
   const tel = settings.phone.replace(/\s+/g, "");
   return (
     <footer data-nav-theme="dark" className="n-night relative overflow-hidden">
-      <div className="n-wrap relative z-10 pt-24 md:pt-36">
+      <div className="n-wrap relative z-10 pt-12 md:pt-16">
         <div className="grid gap-12 text-center md:grid-cols-12 md:gap-8 md:text-left">
           <div className="flex flex-col items-center gap-8 md:col-span-3 md:items-start">
             <p className="n-label">Contact</p>
@@ -37,7 +37,7 @@ export function ContactNight({ settings, headline = ["So, what's", "the idea?"] 
           <div className="md:col-span-9">
             <RevealLines as="h2" className="n-h2" lines={headline} />
 
-            <Reveal className="mt-12 grid gap-8 border-t border-[var(--night-line)] pt-6 sm:grid-cols-3 md:mt-16">
+            <Reveal className="mt-7 grid gap-6 border-t border-[var(--night-line)] pt-5 sm:grid-cols-3 md:mt-9">
               <div>
                 <p className="n-label">Write</p>
                 <a href={`mailto:${settings.email}`} className="n-link mt-2 text-[clamp(1.1rem,1.6vw,1.4rem)] tracking-[-0.02em]">

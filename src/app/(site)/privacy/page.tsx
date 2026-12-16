@@ -24,11 +24,11 @@ export default async function PrivacyPage() {
   return (
     <>
       <PageStructuredData path="/privacy" name={pageTitle} description={pageDescription} />
-      <section className="n-wrap pb-12 pt-36 md:pb-16 md:pt-48">
-        <Reveal as="p" className="n-label mb-6" variant="fade">
+      <section className="n-wrap pb-8 pt-[88px] md:pb-10 md:pt-[104px]">
+        <Reveal as="p" className="n-label mb-3" variant="fade">
           Legal
         </Reveal>
-        <RevealLines as="h1" className="n-h1" lines={["Privacy", "policy."]} />
+        <RevealLines as="h1" className="n-page-title max-w-[26ch]" lines={["Privacy", "policy."]} />
         <Reveal className="mt-12 flex flex-col gap-2 text-[var(--ink-2)] md:mt-16 md:flex-row md:justify-between" delay={0.2}>
           <p className="n-lead max-w-xl">We respect your privacy and are committed to protecting it.</p>
           <p className="text-[13px]">
@@ -38,7 +38,7 @@ export default async function PrivacyPage() {
         </Reveal>
       </section>
 
-      <section className="border-t border-[var(--line)] pb-24 pt-14 md:pb-32 md:pt-20">
+      <section className="border-t border-[var(--line)] py-10 md:py-14">
         <div className="n-wrap grid md:grid-cols-12">
           <div className="n-prose md:col-span-8 md:col-start-4 [&>div:first-child>h2]:mt-0">
         <div>

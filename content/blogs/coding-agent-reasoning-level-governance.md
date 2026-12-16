@@ -1,18 +1,23 @@
 ---
-title: "Coding Agent Reasoning Level Governance Guide"
+title: "How to Choose GitHub Copilot Reasoning Effort by Task"
 slug: "coding-agent-reasoning-level-governance"
 description: "Govern coding-agent reasoning levels with task tiers, cost budgets, evaluation evidence, escalation rules, reporting, and human review boundaries."
 category: "AI & Automation"
-targetKeyword: "coding agent reasoning level governance"
-secondaryKeywords: "coding agent reasoning level governance guide, coding agent cost governance, reasoning effort policy, ai engineering task routing, agent credit budget controls"
-readTime: "5 min read"
+targetKeyword: "Copilot reasoning effort"
+secondaryKeywords: "coding agent cost, model settings, task evaluation"
+readTime: "6 min read"
 publishedAt: "2026-08-22"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
-**Coding agent reasoning level governance** determines how much inference effort an agent may use for different engineering tasks, who can request higher effort, how cost is measured, and what evidence justifies the setting. The objective is not to minimize credits at any price. It is to reserve deeper reasoning for work where it improves accepted outcomes.
+**Choose Copilot reasoning effort** by measuring the cost of an accepted change. Include the time developers spend repairing generated work. An inexpensive first attempt can create an expensive review queue.
 
 GitHub added [configurable reasoning levels for Copilot cloud-agent tasks](https://github.blog/changelog/2026-08-03-customize-the-reasoning-level-for-copilot-cloud-agent/) in August 2026. GitHub notes that higher levels can help with complex work but consume more tokens and credits. That tradeoff needs an operating policy when many developers and automated workflows can delegate tasks.
+
+## When is extra reasoning worth the cost?
+
+Compare two settings on the same ten tasks with the same acceptance tests. Suppose one consumes 20 more minutes of waiting but saves 35 minutes of reviewer effort. For unattended work the saving may matter more. For a developer waiting on a single change, the delay may dominate. Track elapsed time and active reviewer time independently. Check the selected client and [model availability](https://docs.github.com/en/copilot/reference/ai-models/supported-models) before assuming a control exists.
 
 ## Classify tasks before selecting effort
 

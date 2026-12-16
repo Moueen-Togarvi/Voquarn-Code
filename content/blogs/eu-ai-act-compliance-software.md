@@ -1,19 +1,30 @@
 ---
-title: "EU AI Act for Software Teams: Roles, Dates and Delivery Evidence"
+title: "EU AI Act Timeline for Software Teams and Product Owners"
 slug: "eu-ai-act-compliance-software"
 description: "Review EU AI Act roles, application dates and engineering evidence for software teams using third-party models, with current Commission references."
 category: "AI Governance"
-targetKeyword: "EU AI Act compliance software"
-secondaryKeywords: "AI Act provider vs deployer, EU AI Act application dates, AI software documentation, third-party model responsibilities"
-readTime: "4 min read"
+targetKeyword: "EU AI Act timeline for software teams"
+secondaryKeywords: "Article 113 dates, AI system classification, compliance evidence"
+readTime: "5 min read"
 publishedAt: "2026-08-19"
-modifiedAt: "2026-10-14"
+modifiedAt: "2026-12-16"
 status: "published"
 ---
 
 **EU AI Act obligations for software teams depend on the system, intended use, your role and the applicable date.** Using a third-party model API does not automatically make a company only a deployer. A business that develops or commissions a system and supplies it under its own name may be a provider.
 
-This engineering overview was reviewed on 14 October 2026. It helps teams prepare evidence for qualified legal review; it does not classify a particular product or establish that it complies.
+This engineering guide was reviewed on 16 December 2026. Use it to organise evidence for qualified legal review. The examples do not determine whether your product complies.
+
+## How should a product team record the December review?
+
+Choose one deployed use case. Save its intended purpose, who uses it, the model provider and the version customers can access. Ask counsel which provisions apply to that specific use and record the reasoning next to the relevant date. A general procurement approval may describe a different use of the same model.
+
+For example, a team that starts with an internal writing assistant and later introduces candidate screening should open a separate review before expanding the product. Assign someone to check changes in purpose, audience and decision authority at each release. Record the next review date and who can pause the rollout when an assumption changes.
+
+- Attach the reviewed version of the guidance.
+- Record which deployment the assessment covers.
+- Give unresolved questions an owner and a due date.
+- Preserve the decision alongside the release notes.
 
 ## Identify the organization’s role for each system
 
@@ -27,7 +38,7 @@ Record who defines the intended purpose, whose name appears on the product, who 
 
 The Commission's [AI Act overview](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) states that the AI Omnibus entered into force on 27 July 2026. Its service desk presents consolidated text reflecting those amendments. This is different from relying on an earlier proposal or political announcement.
 
-The current [Article 113 schedule](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113), checked for this review, includes:
+The [consolidated Article 113 schedule](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113?full=1) distinguishes several application dates. The 2 December 2026 milestone has passed. It concerns the specified Article 5 provisions listed in Article 113(a). Teams reviewing December releases should check those provisions now, even if another part of the product has a later review date.
 
 - **Chapters I and II, subject to specified exceptions.** 2 February 2025.
 - **Listed governance and general-purpose model provisions.** 2 August 2025.

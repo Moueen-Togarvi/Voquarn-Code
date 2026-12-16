@@ -224,7 +224,7 @@ export function CareersClient({ jobs }: { jobs: JobOpening[] }) {
         intro="We look for practitioners who take pride in their craft. No endless meetings, no office politics, just disciplined execution and shipping."
       />
 
-      <section className="n-wrap pb-24 md:pb-32">
+      <section className="n-wrap pb-10 md:pb-14">
         <div className="flex flex-col gap-6 border-b border-[var(--line)] pb-5 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px]" role="group" aria-label="Filter by department">
             {departments.map((dept) => (
@@ -331,7 +331,7 @@ export function CareersClient({ jobs }: { jobs: JobOpening[] }) {
         )}
       </section>
 
-      <section className="border-t border-[var(--line)] py-20 md:py-28">
+      <section className="border-t border-[var(--line)] py-10 md:py-14">
         <div className="n-wrap grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <p className="n-label mb-6">Spontaneous application</p>

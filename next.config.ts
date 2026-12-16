@@ -79,6 +79,7 @@ const nextConfig: NextConfig = {
         // Next.js accepts `permanent` or `statusCode`, not both.
         permanent: true,
       },
+      { source: "/blogs/:path*", destination: "/blog/:path*", permanent: true },
       { source: "/services/game-development", destination: "/services/game-dev", permanent: true },
       { source: "/services/web-development", destination: "/services/web-dev", permanent: true },
       { source: "/services/app-development", destination: "/services/app-dev", permanent: true },
