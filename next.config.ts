@@ -66,7 +66,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [...imageHosts, "*.public.blob.vercel-storage.com"].map((hostname) => ({ protocol: "https" as const, hostname })),
   },
   experimental: {
-    optimizePackageImports: ["lucide-react", "@tabler/icons-react"],
+    optimizePackageImports: ["lucide-react"],
   },
   async redirects() {
     return [
