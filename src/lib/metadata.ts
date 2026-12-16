@@ -117,8 +117,10 @@ export function buildMetadata(
       canonical: normalisedPath,
     },
     ...(Object.keys(verification).length > 0 ? { verification } : {}),
-    category: "Technology",
-    classification: "Web development, mobile apps, SaaS, games, and AI automation",
+    category: options.section === "Sport" ? "Sport" : "Technology",
+    classification: options.section === "Sport"
+      ? "Sports articles and fixture guides"
+      : "Web development, mobile apps, SaaS, games, and AI automation",
     referrer: "origin-when-cross-origin",
     formatDetection: {
       email: false,

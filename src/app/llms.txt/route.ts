@@ -143,7 +143,7 @@ export async function GET() {
   lines.push(`- [Portfolio](${abs("/portfolio")}): Published projects and outcomes.`);
   lines.push(`- [About](${abs("/about")}): How the agency works and what it optimises for.`);
   lines.push(`- [Team](${abs("/team")}): The people delivering the work.`);
-  lines.push(`- [Blog](${abs("/blog")}): Articles on web development, performance, and AI workflows.`);
+  lines.push(`- [Blog](${abs("/blog")}): Articles on game development, web engineering, AI workflows, and sport.`);
   lines.push(`- [Full publication sitemap](${abs("/sitemap.xml")}): All published articles and public pages.`);
   lines.push(`- [Contact](${abs("/contact")}): Project enquiries and quotes.`);
   lines.push("");

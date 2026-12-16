@@ -28,6 +28,9 @@ async function main() {
   assert.ok(!(articleMetadata.keywords as string[]).includes("website design Pakistan"));
   const authored = buildMetadata("RAG", "Guide", "/blog/rag-vs-fine-tuning", { type: "article", author: { name: "Moueen Togarvi", url: "/ceo" } });
   assert.deepEqual(authored.authors, [{ name: "Moueen Togarvi", url: "https://www.voquarn.com/ceo" }]);
+  const sportsArticle = buildMetadata("FA Cup draw", "Fixture guide", "/blog/fa-cup-third-round-draw-january-2027", { type: "article", section: "Sport" });
+  assert.equal(sportsArticle.category, "Sport");
+  assert.equal(sportsArticle.classification, "Sports articles and fixture guides");
   const source = '---\ntitle: Test\nslug: test\ndescription: Test\ncategory: Test\nreadTime: 1 min\nstatus: published\npublishedAt: 2026-09-01\nmodifiedAt: 2026-09-02\n---\nText';
   assert.equal(parseFrontmatter(source, "test.md").frontmatter.modifiedAt, "2026-09-02");
   assert.throws(() => parseFrontmatter(source.replace("modifiedAt: 2026-09-02", "modifiedAt: invalid"), "test.md"));
