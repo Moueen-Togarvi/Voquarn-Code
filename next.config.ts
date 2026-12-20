@@ -6,6 +6,8 @@ const imageHosts = (process.env.IMAGE_REMOTE_HOSTS || "images.unsplash.com,api.d
   .map((host) => host.trim().toLowerCase())
   .filter((host) => /^[a-z0-9.-]+$/.test(host));
 
+const adsterraOrigin = "https://bauval.org";
+
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://connect.facebook.net https://analytics.tiktok.com https://www.googletagmanager.com https://va.vercel-scripts.com`,
@@ -23,6 +25,14 @@ const contentSecurityPolicy = [
   "object-src 'none'",
   "upgrade-insecure-requests",
 ].join("; ");
+const adsterraContentSecurityPolicy = contentSecurityPolicy
+  .split("; ")
+  .map((directive) =>
+    directive.startsWith("script-src ") || directive.startsWith("frame-src ")
+      ? directive + " " + adsterraOrigin
+      : directive,
+  )
+  .join("; ");
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -33,10 +43,6 @@ const securityHeaders = [
     value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
-  {
-    key: "Content-Security-Policy",
-    value: contentSecurityPolicy,
-  },
   ...(process.env.NODE_ENV === "production"
     ? [
         {
@@ -110,6 +116,35 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        source:
+          "/((?!blog(?:/|$)|tools(?:/|$)|tool-runtime(?:/|$)|image-inference\\.js(?:/|$)).*)",
+        headers: [
+          { key: "Content-Security-Policy", value: contentSecurityPolicy },
+        ],
+      },
+      {
+        source: "/blog/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: adsterraContentSecurityPolicy,
+          },
+        ],
+      },
+      {
+        source: "/tools/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: adsterraContentSecurityPolicy,
+          },
+        ],
+      },
+      {
+        source: "/:runtime(tool-runtime|image-inference.js)/:asset*",
+        headers: [{ key: "Content-Security-Policy", value: "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; frame-ancestors 'none'" }],
       },
       {
         source: "/robots.txt",

@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/public/tool-runtime/
 /.pnp
 .pnp.*
 .yarn/*

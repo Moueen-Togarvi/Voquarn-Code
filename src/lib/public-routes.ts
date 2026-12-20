@@ -1,5 +1,6 @@
 import { getServices, getBlogPosts, getPortfolioItems, getJobOpenings } from "@/lib/data";
 import { SUITES } from "@/lib/suites";
+import { groups, toolsCatalog } from "@/lib/tools-catalog";
 
 const staticRoutes = [
   { path: "", changeFrequency: "weekly", priority: 1 },
@@ -25,6 +26,9 @@ export async function publicRoutes() {
   const page = (path: string) => ({path, changeFrequency:"monthly" as const, priority:0.8});
   return [
     ...staticRoutes,
+    page("/tools"),
+    ...groups.map(group => page("/tools/" + group)),
+    ...toolsCatalog.map(tool => ({ ...page(tool.path), lastModified: new Date(tool.updated) })),
     ...services.map(s => page("/services/" + s.id)),
     ...SUITES.map(s => page("/solutions/" + s.slug)),
     ...projects.map(p => page("/portfolio/" + p.slug)),

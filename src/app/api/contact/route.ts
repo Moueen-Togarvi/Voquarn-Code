@@ -65,8 +65,8 @@ export async function POST(request: Request) {
 
     if (!resendApiKey) {
       return NextResponse.json(
-        { message: "Form received. Email delivery is temporarily unavailable." },
-        { status: 200 },
+        { message: "Email delivery is temporarily unavailable. Please try again later." },
+        { status: 503 },
       );
     }
 

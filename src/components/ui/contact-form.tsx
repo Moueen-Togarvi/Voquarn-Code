@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Clock3, LoaderCircle, MessageSquare, Send } from "lucide-react";
 import { trackLead } from "@/lib/pixels";
 import { Button } from "@/components/ui/button";
@@ -72,6 +72,14 @@ const srLabel = "sr-only";
 
 export function ContactForm() {
   const [form, setForm] = useState(initialState);
+  useEffect(() => {
+    if (location.hash !== "#inquiry") return;
+    try {
+      const message = sessionStorage.getItem("voquarn-estimate");
+      sessionStorage.removeItem("voquarn-estimate");
+      if (message) setForm(current => ({...current, subject:"Project estimate", message:message.slice(0, MESSAGE_LIMIT)}));
+    } catch { /* Storage can be blocked. The form still works manually. */ }
+  }, []);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");

@@ -1,0 +1,11 @@
+"use client";
+
+import { useState } from "react";
+import { FileText, Upload, X } from "lucide-react";
+
+const names: Record<string,string> = { "pdf-merger": "PDF Merger", "pdf-splitter": "PDF Splitter", "jpg-to-pdf": "JPG to PDF" };
+
+export function PdfToolClient({ slug }: { slug: string }) {
+  const [files, setFiles] = useState<File[]>([]); const title = names[slug] ?? "PDF Tool"; const isMerge = slug === "pdf-merger";
+  return <main className="min-h-screen bg-[var(--ground)] px-4 pb-10 pt-20 text-[var(--ink)]"><div className="mx-auto max-w-3xl"><p className="mb-4 text-xs text-[var(--ink-2)]"><a href="/tools">← Back to Tools</a> / {title}</p><h1 className="n-page-title text-4xl">{title}</h1><p className="mt-3 text-[var(--ink-2)]">Work with documents privately in your browser.</p><div className="mt-7 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4 md:p-6"><label className="flex h-36 cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[rgba(18,18,18,.25)] bg-[var(--ground)] text-center hover:border-[var(--accent-from)]"><input className="sr-only" type="file" multiple={isMerge || slug === "jpg-to-pdf"} accept={slug === "jpg-to-pdf" ? "image/*" : "application/pdf"} onChange={e=>setFiles(Array.from(e.target.files ?? []))}/><Upload size={20} className="mb-3 text-[var(--accent-from)]"/><span className="text-sm font-medium">Upload {slug === "jpg-to-pdf" ? "images" : "PDF files"}</span><span className="mt-1 text-xs text-[var(--ink-2)]">Files stay on your device</span></label>{files.length>0&&<div className="mt-4 space-y-2">{files.map((file,index)=><div key={`${file.name}-${index}`} className="flex items-center justify-between rounded-lg bg-[var(--ground)] px-3 py-2 text-sm"><span className="flex items-center gap-2 truncate"><FileText size={15} className="shrink-0 text-[var(--accent-from)]"/>{file.name}</span><button onClick={()=>setFiles(files.filter((_,i)=>i!==index))}><X size={15}/></button></div>)}</div>}<button disabled={!files.length} className="mt-5 h-11 w-full rounded-lg bg-[var(--accent-from)] text-sm font-medium text-white disabled:opacity-35">{isMerge?"Merge PDFs":slug === "jpg-to-pdf"?"Create PDF":"Split PDF"}</button><p className="mt-4 text-center text-[11px] text-[var(--ink-3)]">Browser-only workspace · No uploads</p></div></div></main>;
+}

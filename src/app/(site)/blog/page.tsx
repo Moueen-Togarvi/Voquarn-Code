@@ -9,6 +9,7 @@ import {
 import { buildMetadata, parseBlogPage } from "@/lib/metadata";
 import { blogJsonLd } from "@/lib/schema";
 import { getBlogPosts } from "@/lib/data";
+import { AdsterraNative } from "@/components/ui/adsterra-native";
 
 const pageTitle = "Voquarn Code Blog | Game Development, AI, Web & Sport";
 const pageDescription =
@@ -129,6 +130,10 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         totalPages={totalPages}
         query={query}
         activeTopic={activeTopic?.value ?? null}
+      />
+      <AdsterraNative
+        key={query + ":" + requestedTopic + ":" + currentPage}
+        placement="blog-index"
       />
     </>
   );

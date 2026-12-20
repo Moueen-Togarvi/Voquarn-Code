@@ -29,6 +29,7 @@ export function Navbar({ workCount, servicesCount }: NavbarProps) {
     { href: "/portfolio", label: "Work", count: workCount },
     { href: "/team", label: "Team" },
     { href: "/services", label: "Services", count: servicesCount },
+    { href: "/tools", label: "Tools" },
     { href: "/blog", label: "Blog" },
     { href: "/careers", label: "Careers" },
   ];

@@ -15,6 +15,7 @@ import { articleKeywordCluster } from "@/lib/seo-keywords";
 import { blogPostJsonLd } from "@/lib/schema";
 import { serviceForTopic } from "@/lib/discovery";
 import { getSiteUrl } from "@/lib/site-url";
+import { AdsterraNative } from "@/components/ui/adsterra-native";
 
 function byline(post: { studioByline?: boolean }) {
   return post.studioByline ? { name: "Voquarn Code", url: "/about" } : { name: "Moueen Togarvi", url: "/ceo" };
@@ -247,6 +248,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </aside>
         ) : null}
       </div>
+      <AdsterraNative key={post.slug} placement={"blog-" + post.slug} />
     </>
   );
 }
