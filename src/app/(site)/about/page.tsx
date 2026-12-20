@@ -1,113 +1,66 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import "./about.css";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
-import { PageIntro } from "@/components/studio/page-intro";
-import { Reveal, RevealLines } from "@/components/studio/reveal";
-import { ULink } from "@/components/studio/buttons";
+import { Reveal } from "@/components/studio/reveal";
 import { buildMetadata } from "@/lib/metadata";
 import { values } from "@/lib/site-data";
-import { AboutBento } from "@/components/studio/about-bento";
 import { getStats } from "@/lib/data";
 
 const pageTitle = "About Voquarn Code | Software Studio in Bahawalnagar, Pakistan";
-const pageDescription =
-  "Meet Voquarn Code, a software studio in Bahawalnagar, Pakistan. Explore our team, projects and process for building websites, apps, games and AI workflows.";
-
-export const metadata = buildMetadata(
-  pageTitle,
-  pageDescription,
-  "/about",
-  {
-    keywords: [
-      "about Voquarn Code",
-      "web development studio Pakistan",
-      "digital agency team",
-      "AI automation studio",
-      "website design company Pakistan",
-    ],
-  },
-);
-
-// Regenerated hourly so stat edits in the admin reach this page.
+const pageDescription = "Meet Voquarn Code, a software studio in Bahawalnagar, Pakistan. Explore our team, projects and process for building websites, apps, games and AI workflows.";
+export const metadata = buildMetadata(pageTitle, pageDescription, "/about", {
+  keywords: ["about Voquarn Code", "web development studio Pakistan", "digital agency team", "AI automation studio", "website design company Pakistan"],
+});
 export const revalidate = 3600;
+
+const stories = [
+  { tag: "Growth", title: "The real cost of unclear design.", text: "Clear experiences help people make confident decisions and help businesses move forward.", image: "/about-growth-texture.png" },
+  { tag: "Operations", title: "A thoughtful system behind every detail.", text: "We connect the product, the process and the technology so good work keeps working.", image: "/about-dark-device.png" },
+  { tag: "Workflow", title: "Better work happens together.", text: "Close collaboration turns early ideas into useful products teams can be proud to share.", image: "/about-collaboration-hands.png" },
+];
 
 export default async function AboutPage() {
   const stats = await getStats().catch(() => []);
-
   return (
     <>
-      <PageStructuredData path="/about" name={pageTitle} description={pageDescription} type="AboutPage" breadcrumbs={[{name:"Home",path:"/"},{name:"About",path:"/about"}]} />
-      <PageIntro
-        eyebrow="About"
-        title={["A studio for games", "and the web."]}
-        intro={<>Based in <ULink href="/locations/bahawalnagar">Bahawalnagar, Pakistan</ULink>, Voquarn Code builds websites, mobile apps, games and business software. Meet <ULink href="/ceo">Moueen Togarvi</ULink>, our founder, and explore <ULink href="/portfolio">our work</ULink>.</>}
-      />
+      <PageStructuredData path="/about" name={pageTitle} description={pageDescription} type="AboutPage" breadcrumbs={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]} />
+      <main className="about-editorial">
+        <header className="n-wrap about-intro">
+          <span className="about-pill">About Voquarn</span>
+          <h1 className="n-page-title">We make digital<br />feel <em>human.</em></h1>
+          <p className="n-lead">A creative software studio building websites, apps, games and thoughtful digital products from Pakistan for the world.</p>
+        </header>
 
-      <section className="n-wrap pb-10 md:pb-14">
-        <AboutBento stats={stats} />
-      </section>
-
-      <section className="border-t border-[var(--line)] py-10 md:py-14">
-        <div className="n-wrap grid gap-10 md:grid-cols-12 md:gap-8">
-          <Reveal as="p" className="n-label md:col-span-3" variant="fade">
-            Our story
-          </Reveal>
-          <div className="md:col-span-8">
-            <RevealLines as="h2" className="n-h3 max-w-[22ch]" lines={["Built around one frustration:", "websites that look busy", "and do very little."]} />
-            <Reveal className="n-lead mt-10 max-w-2xl space-y-5 text-[var(--ink-2)]" delay={0.1}>
-              <p>
-                Too many businesses were buying websites and digital services that looked busy but did very little to support trust, clarity, or lead flow.
-              </p>
-              <p>
-                We built the studio around tighter collaboration across design, development, analytics, and operations so each project behaves like a real business asset instead of a disconnected deliverable.
-              </p>
-              <p>
-                That means fewer handoff problems, faster decisions, and a stronger line between what we ship and the outcomes clients actually care about.
-              </p>
-            </Reveal>
+        <section className="n-wrap about-feature" aria-labelledby="about-feature-title">
+          <div className="about-feature-image">
+            <Image src="/about-featured-blur.png" alt="A softly motion-blurred figure in a dark editorial studio" fill priority sizes="(max-width: 760px) 100vw, 52vw" />
+            <div className="about-particles" aria-hidden="true">{Array.from({ length: 34 }, (_, i) => <i key={i} style={{ "--i": i } as CSSProperties} />)}</div>
           </div>
-        </div>
-      </section>
+          <div className="about-feature-copy">
+            <span className="about-pill">Our story</span>
+            <h2 id="about-feature-title">A studio built around better ideas.</h2>
+            <p>Too many digital projects looked busy but did little to support trust, clarity or growth. We created Voquarn Code to bring design, development and business thinking into one close, practical partnership.</p>
+            <p>Based in <Link href="/locations/bahawalnagar">Bahawalnagar, Pakistan</Link>, we work with ambitious teams everywhere.</p>
+            <div className="about-feature-foot"><span>● &nbsp;Design · Build · Grow</span><Link href="/ceo">by Moueen Togarvi ↗</Link></div>
+          </div>
+        </section>
 
-      <section className="border-t border-[var(--line)] py-10 md:py-14">
-        <div className="n-wrap grid gap-12 md:grid-cols-2 md:gap-8">
-          <Reveal>
-            <div className="n-rule mb-6" />
-            <p className="n-label">Mission</p>
-            <p className="n-h4 mt-4 max-w-md">
-              Build digital systems that make businesses easier to trust, easier to buy from, and easier to scale.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <div className="n-rule mb-6" />
-            <p className="n-label">Vision</p>
-            <p className="n-h4 mt-4 max-w-md">
-              Become a go-to execution partner for growth-minded brands across Pakistan and beyond.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+        <section className="n-wrap about-story-grid" aria-label="What makes Voquarn different">
+          {stories.map((story, i) => <Reveal key={story.tag} className="about-story-card" delay={i * 0.08}>
+            <div className="about-story-image"><Image src={story.image} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" /><span className="about-pill">{story.tag}</span></div>
+            <div className="about-story-copy"><h2>{story.title}</h2><p>{story.text}</p></div>
+          </Reveal>)}
+        </section>
 
-      <section className="border-t border-[var(--line)] py-10 md:py-14">
-        <div className="n-wrap">
-          <Reveal as="p" className="n-label mb-8" variant="fade">
-            Core values
-          </Reveal>
-          <RevealLines as="h2" className="n-h2 mb-14 max-w-[14ch] md:mb-20" lines={["How we like", "to work."]} />
-          <ol className="border-b border-[var(--line)]">
-            {values.map((value, i) => (
-              <li key={value} data-reveal="" className="grid grid-cols-[3.5rem_1fr] items-baseline border-t border-[var(--line)] py-6 md:grid-cols-12 md:py-8">
-                <span className="n-accent-text text-[13px] tabular-nums md:col-span-3">{String(i + 1).padStart(2, "0")}</span>
-                <span className="n-h3 md:col-span-9">{value}</span>
-              </li>
-            ))}
-          </ol>
-          <Reveal className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
-            <ULink href="/team" accent>
-              Meet the team
-            </ULink>
-            <ULink href="/contact">Start a project</ULink>
-          </Reveal>
-        </div>
-      </section>
+        <section className="n-wrap about-values">
+          <div><span className="about-pill">How we work</span><h2>Good work starts<br />with good <em>values.</em></h2></div>
+          <ol>{values.slice(0, 4).map((value, i) => <li key={value}><span>{String(i + 1).padStart(2, "0")}</span>{value}</li>)}</ol>
+        </section>
+        <section className="n-wrap about-stats" aria-label="Studio numbers">{stats.slice(0, 3).map(stat => <div key={stat.label}><strong>{stat.value}{stat.suffix}</strong><span>{stat.label}</span></div>)}</section>
+        <section className="n-wrap about-cta"><p>Have something good in mind?</p><Link href="/contact">Let’s build it together <span>↗</span></Link><Link className="about-team-link" href="/team">Meet the team</Link></section>
+      </main>
     </>
   );
 }
