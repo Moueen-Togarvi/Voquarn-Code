@@ -89,6 +89,10 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/blogs/:path*", destination: "/blog/:path*", permanent: true },
+      // The original tools directory used the singular `/tool/:slug` form.
+      // Keep those already-discovered URLs from becoming 404s after the
+      // directory moved to the canonical `/tools/:slug` routes.
+      { source: "/tool/:path*", destination: "/tools/:path*", permanent: true },
       { source: "/services/game-development", destination: "/services/game-dev", permanent: true },
       { source: "/services/web-development", destination: "/services/web-dev", permanent: true },
       { source: "/services/app-development", destination: "/services/app-dev", permanent: true },
