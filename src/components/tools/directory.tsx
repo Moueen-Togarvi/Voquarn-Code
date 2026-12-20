@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
@@ -88,6 +89,7 @@ export function writeList(key: string, ids: number[]) {
   } catch {}
 }
 export function Directory({ category }: { category?: Category }) {
+  const router = useRouter();
   const [query, setQuery] = useState(""),
     [saved, setSaved] = useState<number[]>([]),
     [recent, setRecent] = useState<number[]>([]),
@@ -128,7 +130,12 @@ export function Directory({ category }: { category?: Category }) {
       on = saved.includes(t.id);
     return (
       <article className="vt-card" key={t.id}>
-        <Link prefetch={false} href={t.path}>
+        <Link
+          href={t.path}
+          prefetch={false}
+          onMouseEnter={() => router.prefetch(t.path)}
+          onFocus={() => router.prefetch(t.path)}
+        >
           <span className="vt-row">
             <Icon size={20} strokeWidth={1.65} />
             <small>{categories[t.category]}</small>

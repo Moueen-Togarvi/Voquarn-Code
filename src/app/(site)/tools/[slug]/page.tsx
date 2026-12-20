@@ -91,7 +91,6 @@ export default async function ToolPage({ params }: Props) {
       </h1>
       <p>{t.description}</p>
       <Workspace key={slug} tool={t} />
-      <AdsterraNative key={slug} placement={"tool-" + slug} />
       <div className="vt-guide">
         <div>
           <h2>Using {t.name}</h2>
@@ -148,6 +147,7 @@ export default async function ToolPage({ params }: Props) {
             : "SaaS development"}{" "}
         services <ArrowUpRight />
       </Link>
+      <AdsterraNative key={slug} placement={"tool-" + slug} />
     </div>
   );
 }

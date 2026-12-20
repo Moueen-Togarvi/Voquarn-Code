@@ -173,6 +173,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               )}
             </div>
 
+            <AdsterraNative key={post.slug + "-middle"} placement={"blog-" + post.slug + "-middle"} />
+
             <div className="mt-8 grid gap-4 border-t border-[var(--line)] pt-6 sm:grid-cols-[1fr_auto] sm:items-end">
               <div>
                 <p className="n-label">Written by</p>
@@ -248,7 +250,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </aside>
         ) : null}
       </div>
-      <AdsterraNative key={post.slug} placement={"blog-" + post.slug} />
+      <AdsterraNative key={post.slug + "-end"} placement={"blog-" + post.slug + "-end"} />
     </>
   );
 }

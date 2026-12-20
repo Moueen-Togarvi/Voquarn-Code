@@ -7,6 +7,7 @@ const imageHosts = (process.env.IMAGE_REMOTE_HOSTS || "images.unsplash.com,api.d
   .filter((host) => /^[a-z0-9.-]+$/.test(host));
 
 const adsterraOrigin = "https://bauval.org";
+const adsterraFrameOrigin = "https://cdn.cloudvideosa.com";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -28,9 +29,11 @@ const contentSecurityPolicy = [
 const adsterraContentSecurityPolicy = contentSecurityPolicy
   .split("; ")
   .map((directive) =>
-    directive.startsWith("script-src ") || directive.startsWith("frame-src ")
+    directive.startsWith("script-src ") || directive.startsWith("connect-src ")
       ? directive + " " + adsterraOrigin
-      : directive,
+      : directive.startsWith("frame-src ")
+        ? directive + " " + adsterraOrigin + " " + adsterraFrameOrigin
+        : directive,
   )
   .join("; ");
 

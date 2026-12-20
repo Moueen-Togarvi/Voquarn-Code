@@ -18,7 +18,7 @@ export function AdsterraNative({ placement }: { placement: string }) {
     script.fetchPriority = "high";
     script.dataset.cfasync = "false";
     script.src = "https://bauval.org/21/813eb9f22efefbd7953cb13b652c335c";
-    host.append(container, script);
+    host.append(script, container);
 
     return () => {
       script.remove();
