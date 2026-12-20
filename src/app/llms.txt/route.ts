@@ -1,4 +1,5 @@
 import { SUITES } from "@/lib/suites";
+import { categories, groups, toolsCatalog } from "@/lib/tools-catalog";
 import { getSiteUrl } from "@/lib/site-url";
 import {
   getServices,
@@ -144,9 +145,22 @@ export async function GET() {
   lines.push(`- [About](${abs("/about")}): How the agency works and what it optimises for.`);
   lines.push(`- [Team](${abs("/team")}): The people delivering the work.`);
   lines.push(`- [Blog](${abs("/blog")}): Articles on game development, web engineering, AI workflows, and sport.`);
+  lines.push(`- [Free online tools](${abs("/tools")}): 100 browser-based tools for SEO, business planning, developers, design, image assets, and marketing.`);
   lines.push(`- [Full publication sitemap](${abs("/sitemap.xml")}): All published articles and public pages.`);
   lines.push(`- [Contact](${abs("/contact")}): Project enquiries and quotes.`);
   lines.push("");
+
+  lines.push("## Free online tools");
+  lines.push("");
+  for (const group of groups) {
+    const items = toolsCatalog.filter((tool) => tool.category === group);
+    lines.push(`### ${categories[group]}`);
+    lines.push("");
+    for (const tool of items) {
+      lines.push(`- [${tool.name}](${abs(tool.path)}): ${tool.description}`);
+    }
+    lines.push("");
+  }
 
   // ── Articles ──
   if (posts.length > 0) {
