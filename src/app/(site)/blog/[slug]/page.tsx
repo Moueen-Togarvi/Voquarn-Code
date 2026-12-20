@@ -165,15 +165,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
             <div className="mt-5">
               {hasRichContent ? (
-                <RichContent content={post.content!} />
+                <RichContent
+                  content={post.content!}
+                  middleSlot={
+                    <AdsterraNative
+                      key={post.slug + "-middle"}
+                      placement={"blog-" + post.slug + "-middle"}
+                    />
+                  }
+                />
               ) : post.sections?.length ? (
                 <div className="n-prose">{post.sections.map((section, index) => <p key={index}>{section}</p>)}</div>
               ) : (
                 <p className="n-prose">{post.excerpt}</p>
               )}
             </div>
-
-            <AdsterraNative key={post.slug + "-middle"} placement={"blog-" + post.slug + "-middle"} />
 
             <div className="mt-8 grid gap-4 border-t border-[var(--line)] pt-6 sm:grid-cols-[1fr_auto] sm:items-end">
               <div>
