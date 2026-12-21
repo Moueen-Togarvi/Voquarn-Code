@@ -149,6 +149,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </aside>
 
           <article className="min-w-0 lg:col-span-8 lg:col-start-5">
+            <AdsterraNative
+              key={post.slug + "-start"}
+              placement={"blog-" + post.slug + "-start"}
+            />
             <div className="border-l-2 border-[var(--accent-from)] pl-5">
               <p className="n-label">Quick overview</p>
               {post.modifiedAt ? (

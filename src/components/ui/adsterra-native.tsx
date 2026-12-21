@@ -18,7 +18,10 @@ export function AdsterraNative({ placement }: { placement: string }) {
     script.fetchPriority = "high";
     script.dataset.cfasync = "false";
     script.src = "https://bauval.org/21/813eb9f22efefbd7953cb13b652c335c";
-    host.append(script, container);
+    // Adsterra looks up its container while the zone script is initialising.
+    // Append the target first; appending the script first is a race and can
+    // leave an apparently healthy but permanently empty ad slot.
+    host.append(container, script);
 
     return () => {
       script.remove();
