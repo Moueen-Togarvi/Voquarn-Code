@@ -52,41 +52,14 @@ export function siteIdentityJsonLd(site: SiteSettings): JsonLdData {
         description: site.description,
         email: site.email,
         telephone: site.phone,
-        priceRange: "$$",
         currenciesAccepted: "PKR, USD",
-        paymentAccepted: "Cash, Credit Card, Bank Transfer",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Bahawalnagar",
           addressRegion: "Punjab",
           addressCountry: "PK",
         },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 29.9955,
-          longitude: 73.2713,
-        },
         areaServed: serviceAreas,
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-            ],
-            opens: "09:00",
-            closes: "18:00",
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: "Saturday",
-            opens: "10:00",
-            closes: "14:00",
-          },
-        ],
         contactPoint: [
           {
             "@type": "ContactPoint",
@@ -199,7 +172,6 @@ export function serviceJsonLd(service: Service): Record<string, unknown> {
       name: subService.name,
       description: subService.description,
       url,
-      availability: "https://schema.org/InStock",
       ...(priceSpecification.length > 0 ? { priceSpecification } : {}),
       itemOffered: {
         "@type": "Service",

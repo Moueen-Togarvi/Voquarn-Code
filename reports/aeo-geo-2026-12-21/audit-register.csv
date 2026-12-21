@@ -1,0 +1,15 @@
+URL_or_scope,evidence,severity,fix_location_or_owner,status,verification
+/,Homepage links use six suite IDs while routes require slugs,high,Homepage and next.config.ts,edited and locally tested,6 live 404s become local 308s and correct homepage links
+/solutions/clinic-management-software,General CRM startingPrice selects School Management System,high,Solution template and suites.ts,edited and locally tested,"Clinic package selected by clinic-management, no school offer"
+/solutions/hospital-management-software,General CRM startingPrice selects School Management System,high,Solution template and suites.ts,edited and locally tested,Hospital package selected by hospital-management
+/solutions/lab-management-software,No matching lab offer but school price displayed,high,Solution template,edited and locally tested,"Quote requested with equipment details, no inherited price"
+/contact?suite=clinic,Suite query ignored by contact form,high,ContactPanel and ContactForm,edited and locally tested,Selected suite remains in editable inquiry
+/contact,Mock ticket subjects and ages presented as real reserved tickets,medium,ContactForm,removed locally,Replaced with useful demo preparation guidance
+/*,"Hardcoded exact map coordinate, hours, payment types, price band and service stock unsupported by visible evidence",medium,schema.ts,removed locally,"Retained business identity, broad location and dynamic contact data"
+/api/contact and /api/meeting,Existing success event sent only to Meta and TikTok,medium,pixels.ts and form handlers,edited locally,"GA generate_lead uses only inquiry or meeting_request, gated on successful response"
+https://voquarn.com/,Hosting responds 307 before app-level 308,medium,Hosting owner,blocked,Configure permanent apex to www domain redirect in hosting then recheck
+/,Historical 923 GSC 404s lack affected URL export,high,Search Console owner,unresolved,Six confirmed current broken links fixed. No claim all historical 404s resolved
+/*,Fresh GSC/GA access and consumer AI baseline unavailable,high,Account owner,unmeasured,"No ranking, recommendation or conversion outcome claimed"
+/solutions/*,No approved client-specific evidence for healthcare workflow performance,medium,Business owner,unresolved,"Demonstration instructions labelled as tests, no invented outcomes"
+/contact,"Reply-time claims vary across contact, footer and CMS stats",medium,Business owner,unresolved,No invented replacement SLA. Confirm measured typical response and service hours
+repository,Full lint includes vendored runtime and existing tools errors,medium,Engineering,unresolved pre-existing,"15 errors and 781 warnings, changed-file lint passes"

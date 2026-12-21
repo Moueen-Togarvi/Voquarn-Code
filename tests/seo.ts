@@ -2,6 +2,7 @@ import { startingPrice, publicServices } from "../src/lib/discovery";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import blogRedirects from "../content/blog-redirects.json";
+import { SUITES } from "../src/lib/suites";
 import nextConfig from "../next.config";
 import { buildMetadata, parseBlogPage } from "../src/lib/metadata";
 import { parseFrontmatter } from "../src/lib/blog-frontmatter";
@@ -41,6 +42,12 @@ async function main() {
   assert.ok(reviewed.length > 0);
   const slugs = new Set(posts.map((post) => post.slug));
   const redirects = await nextConfig.redirects!();
+  for (const suite of SUITES) {
+    const destination = "/solutions/" + suite.slug;
+    assert.ok(redirects.some(rule => rule.source === "/solutions/" + suite.id &&
+      rule.destination === destination && rule.permanent), suite.slug);
+    assert.ok(!redirects.some(rule => rule.source === destination), "Canonical suite must not redirect");
+  }
   for (const [source, destination] of Object.entries(blogRedirects)) {
     assert.ok(!slugs.has(source), `Redirect must not hide a published article: ${source}`);
     assert.ok(slugs.has(destination), `Redirect must resolve to a published article: ${destination}`);

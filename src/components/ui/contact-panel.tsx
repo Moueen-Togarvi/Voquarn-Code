@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { SUITES } from "@/lib/suites";
 import { ContactForm } from "@/components/ui/contact-form";
 import { MeetingBookingForm } from "@/components/ui/meeting-booking-form";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -13,6 +15,27 @@ const tabClass =
   "contact-mode-tab relative h-11 flex-none gap-2 rounded-none border-0 px-0 text-[15px] font-normal tracking-[-0.01em] transition-colors duration-300 focus-visible:ring-[var(--accent-from)]/30";
 
 const tabValues = new Set(["inquiry", "meeting"]);
+
+function ProjectInquiry() {
+  const suiteId = useSearchParams().get("suite");
+  const suite = SUITES.find(item => item.id === suiteId);
+  // The calculator transfers its editable quote once, on a full page load.
+  const [estimate] = useState(() => {
+    if (suite || typeof window === "undefined" || window.location.hash !== "#inquiry") return null;
+    try {
+      return sessionStorage.getItem("voquarn-estimate");
+    } catch {
+      return null;
+    }
+  });
+  useEffect(() => {
+    if (!estimate) return;
+    try {
+      sessionStorage.removeItem("voquarn-estimate");
+    } catch { /* Storage may be blocked. */ }
+  }, [estimate]);
+  return <ContactForm key={suite?.id} suiteTitle={suite?.title} estimate={estimate} />;
+}
 
 export function ContactPanel() {
   const [tab, setTab] = useState("inquiry");
@@ -46,7 +69,9 @@ export function ContactPanel() {
       </TabsList>
 
       <TabsContent value="inquiry" forceMount className="data-[state=inactive]:hidden">
-        <ContactForm />
+        <Suspense fallback={<ContactForm />}>
+          <ProjectInquiry />
+        </Suspense>
       </TabsContent>
       <TabsContent value="meeting" forceMount className="data-[state=inactive]:hidden">
         <MeetingBookingForm />

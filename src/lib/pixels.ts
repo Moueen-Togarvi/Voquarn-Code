@@ -34,9 +34,15 @@ function track({ meta, tiktok }: EventNames, params?: PixelParams) {
   fireTikTok(tiktok, params);
 }
 
-/** Contact form submitted. */
-export function trackLead(params?: PixelParams) {
-  track({ meta: "Lead", tiktok: "SubmitForm" }, params);
+/** Called only after the server accepts a request. Never forward form fields. */
+export function trackLead(kind: "inquiry" | "meeting_request") {
+  track({ meta: "Lead", tiktok: "SubmitForm" });
+  try {
+    const ga = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+    ga?.("event", "generate_lead", { lead_source_form: kind });
+  } catch {
+    // Analytics must never turn a successful submission into an error.
+  }
 }
 
 /** Careers application submitted. */

@@ -1,0 +1,31 @@
+checkpoint,date,platform,surface,completed,planned,coverage,mention_rate,citation_rate,recommendation_rate,leads,status
+baseline,2026-12-21,ChatGPT,Search,0,25,0%,N/A,N/A,N/A,unmeasured,unmeasured
+baseline,2026-12-21,Claude,Web search,0,25,0%,N/A,N/A,N/A,unmeasured,unmeasured
+baseline,2026-12-21,Gemini,App,0,25,0%,N/A,N/A,N/A,unmeasured,unmeasured
+baseline,2026-12-21,Google,Organic,0,25,0%,N/A,N/A,N/A,unmeasured,unmeasured
+baseline,2026-12-21,Google,AI Overview,0,25,0%,N/A,N/A,N/A,unmeasured,unmeasured
+baseline,2026-12-21,Google,AI Mode,0,25,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day7,2026-12-28,ChatGPT,Search,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day7,2026-12-28,Claude,Web search,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day7,2026-12-28,Gemini,App,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day7,2026-12-28,Google,Organic,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day7,2026-12-28,Google,AI Overview,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day7,2026-12-28,Google,AI Mode,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day14,2027-01-04,ChatGPT,Search,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day14,2027-01-04,Claude,Web search,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day14,2027-01-04,Gemini,App,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day14,2027-01-04,Google,Organic,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day14,2027-01-04,Google,AI Overview,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day14,2027-01-04,Google,AI Mode,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day21,2027-01-11,ChatGPT,Search,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day21,2027-01-11,Claude,Web search,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day21,2027-01-11,Gemini,App,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day21,2027-01-11,Google,Organic,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day21,2027-01-11,Google,AI Overview,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day21,2027-01-11,Google,AI Mode,0,5,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day30,2027-01-20,ChatGPT,Search,0,25,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day30,2027-01-20,Claude,Web search,0,25,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day30,2027-01-20,Gemini,App,0,25,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day30,2027-01-20,Google,Organic,0,25,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day30,2027-01-20,Google,AI Overview,0,25,0%,N/A,N/A,N/A,unmeasured,unmeasured
+day30,2027-01-20,Google,AI Mode,0,25,0%,N/A,N/A,N/A,unmeasured,unmeasured

@@ -145,7 +145,7 @@ export default async function HomePage() {
             rows={SUITES.map((suite) => ({
               title: suite.title,
               description: suite.description,
-              href: `/solutions/${suite.id}`,
+              href: `/solutions/${suite.slug}`,
             }))}
           />
           <div className="mt-10">

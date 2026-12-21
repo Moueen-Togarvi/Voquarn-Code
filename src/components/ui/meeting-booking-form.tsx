@@ -237,7 +237,7 @@ export function MeetingBookingForm() {
 
       setStatus("success");
       setFeedback(payload.message || "Meeting request sent.");
-      trackLead();
+      trackLead("meeting_request");
       setForm(initialState);
     } catch (error) {
       setStatus("error");

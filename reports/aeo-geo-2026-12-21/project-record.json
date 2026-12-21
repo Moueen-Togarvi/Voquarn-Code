@@ -1,0 +1,30 @@
+{
+  "domain": "https://www.voquarn.com",
+  "kickoff": "2026-12-21",
+  "timezone": "Asia/Karachi",
+  "language": "English website / Roman Urdu summary",
+  "parent_commit": "28aac88",
+  "query_set": "query-map.csv",
+  "weekly_ids": [
+    "Q03",
+    "Q06",
+    "Q11",
+    "Q18",
+    "Q25"
+  ],
+  "next_checkpoint": "2026-12-28",
+  "deployment_date": null,
+  "visibility_status": "Unmeasured across six consumer surfaces",
+  "local_inventory_count": 296,
+  "production_inventory_count": 296,
+  "hosting_issue": "apex HTTP 307",
+  "fresh_gsc_access": false,
+  "ga_access": false,
+  "future_checks": "Not scheduled or run",
+  "changed_routes": [
+    "/",
+    "/contact",
+    "/solutions/*"
+  ],
+  "verification": "See checks and logs in report.md"
+}

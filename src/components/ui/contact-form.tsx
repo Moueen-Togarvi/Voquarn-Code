@@ -1,7 +1,7 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
-import { Clock3, LoaderCircle, MessageSquare, Send } from "lucide-react";
+import { FormEvent, useState } from "react";
+import { LoaderCircle, Send } from "lucide-react";
 import { trackLead } from "@/lib/pixels";
 import { Button } from "@/components/ui/button";
 import { ConfettiBurst } from "@/components/ui/confetti-burst";
@@ -31,13 +31,6 @@ const categoryOptions = [
 
 // Must stay in sync with the `priorities` allow-list in src/app/api/contact/route.ts.
 const priorityOptions = ["Normal", "High", "Urgent"];
-
-// Illustrative only — inquiries are emailed, not stored, so there is no real
-// queue to read from. Swap for live rows once inquiries are persisted.
-const reservedTickets = [
-  { id: "vq-1", label: "Ecommerce replatform — Shopify to Next.js", age: "2 hours ago" },
-  { id: "vq-2", label: "AI support agent for a logistics dashboard", age: "1 day ago" },
-];
 
 const MESSAGE_LIMIT = 5000;
 
@@ -70,16 +63,17 @@ const invalidClass = "border-red-500/70 focus-visible:border-red-500 focus-visib
 const errorClass = "mt-1 text-[11px] font-semibold text-red-500";
 const srLabel = "sr-only";
 
-export function ContactForm() {
-  const [form, setForm] = useState(initialState);
-  useEffect(() => {
-    if (location.hash !== "#inquiry") return;
-    try {
-      const message = sessionStorage.getItem("voquarn-estimate");
-      sessionStorage.removeItem("voquarn-estimate");
-      if (message) setForm(current => ({...current, subject:"Project estimate", message:message.slice(0, MESSAGE_LIMIT)}));
-    } catch { /* Storage can be blocked. The form still works manually. */ }
-  }, []);
+export function ContactForm({ suiteTitle, estimate }: { suiteTitle?: string; estimate?: string | null }) {
+  const [form, setForm] = useState(() => suiteTitle ? {
+    ...initialState,
+    service: "CRM & Management Systems",
+    subject: "Demo request for " + suiteTitle,
+    message: `Please show me ${suiteTitle} using sample records and send a quote including setup and ongoing support.`,
+  } : estimate ? {
+    ...initialState,
+    subject: "Project estimate",
+    message: estimate.slice(0, MESSAGE_LIMIT),
+  } : initialState);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
@@ -117,7 +111,7 @@ export function ContactForm() {
 
       setStatus("success");
       setFeedback(payload.message || "Inquiry sent.");
-      trackLead();
+      trackLead("inquiry");
       setForm(initialState);
     } catch (error) {
       setStatus("error");
@@ -296,30 +290,10 @@ export function ContactForm() {
         </form>
       )}
 
-      <section className="border-t border-[var(--border)] px-0 py-5">
-        <h3 className="flex items-center gap-2 text-[12px] text-[var(--ink-2)]">
-          <Clock3 className="size-3.5" aria-hidden="true" />
-          Reserved tickets
-        </h3>
-        <ul className="mt-3">
-          {reservedTickets.map((ticket) => (
-            <li
-              key={ticket.id}
-              className="flex items-center gap-3 border-t border-[var(--line)] py-2.5 last:border-b"
-            >
-              <MessageSquare className="size-3.5 shrink-0 text-[var(--muted)]" aria-hidden="true" />
-              {/* Subjects belong to other clients, so only the age is legible. */}
-              <span className="min-w-0 flex-1 select-none truncate text-sm text-[var(--ink)] blur-[5px]" aria-hidden="true">
-                {ticket.label}
-              </span>
-              <span className="shrink-0 text-[11px] font-medium text-[var(--muted)]">{ticket.age}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-2.5 text-[11px] text-[var(--muted)]">
-          Details are hidden — we never show one client&rsquo;s brief to another.
-        </p>
-      </section>
+      <p className="border-t border-[var(--border)] py-5 text-sm text-[var(--ink-2)]">
+        For a software demo, tell us which tasks you want to see, how many people will use the system
+        and what you use today. Leave out personal, patient and customer records.
+      </p>
     </div>
   );
 }

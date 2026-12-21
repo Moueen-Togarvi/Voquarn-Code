@@ -6,9 +6,9 @@ import { getSiteSettings } from "@/lib/data";
 import { Reveal } from "@/components/studio/reveal";
 import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 
-const pageTitle = "Contact Voquarn Code | Web, App & Game Development Studio";
+const pageTitle = "Contact Voquarn Code | Project Quotes and Software Demos";
 const pageDescription =
-  "Contact Voquarn Code or book a consultation for website development, app development, SaaS builds, games, and AI automation projects.";
+  "Request a software demo, ask for a project quote or book a meeting with Voquarn Code in Bahawalnagar, Pakistan.";
 const pageKeywords = [
   "hire web development agency Pakistan",
   "hire Next.js developer Pakistan",
@@ -48,7 +48,7 @@ export default async function ContactPage() {
       <PageIntro
         eyebrow="Contact"
         title={["Let’s talk about", "what’s next."]}
-        intro="Tell us what you are building. We reply within hours, with a clear next step and an honest view of scope."
+        intro="Request a software demo, ask for a quote or book a meeting. Tell us what your team needs to do and when you want to start."
       />
 
       <section className="n-wrap grid gap-8 pb-12 md:grid-cols-12 md:pb-16">

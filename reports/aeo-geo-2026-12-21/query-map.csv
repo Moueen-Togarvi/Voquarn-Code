@@ -1,0 +1,29 @@
+query_id,query_text,tag,target_path,recommendation_intent,branded,google_query,weekly_sample
+Q01,Who offers custom software development for businesses in Pakistan?,local,/services,1,False,Who offers custom software development for businesses in Pakistan?,False
+Q02,Which studios build websites and apps for small businesses in Pakistan?,local,/services/web-dev,1,False,Which studios build websites and apps for small businesses in Pakistan?,False
+Q03,Where can a clinic in Pakistan get appointment scheduling and prescription printing?,purchase,/solutions/clinic-management-software,1,False,Where can a clinic in Pakistan get appointment scheduling and prescription printing?,True
+Q04,Which companies build hospital software for admission and discharge billing?,purchase,/solutions/hospital-management-software,1,False,Which companies build hospital software for admission and discharge billing?,False
+Q05,Which Pakistan software studios publish working ecommerce projects?,research,/portfolio,1,False,Which Pakistan software studios publish working ecommerce projects?,False
+Q06,How much does clinic management software cost in Pakistan?,price,/solutions/clinic-management-software,0,False,How much does clinic management software cost in Pakistan?,True
+Q07,What should a hospital management software quote include?,price,/solutions/hospital-management-software,0,False,What should a hospital management software quote include?,False
+Q08,What clinic software options fit a small practice with two reception users?,comparison,/solutions/clinic-management-software,1,False,What clinic software options fit a small practice with two reception users?,False
+Q09,What ongoing costs should a business budget for after launching a website?,price,/services/web-dev,0,False,What ongoing costs should a business budget for after launching a website?,False
+Q10,Which software providers in Pakistan publish monthly pricing?,price,/services/crm-systems,1,False,Which software providers in Pakistan publish monthly pricing?,False
+Q11,Should a small clinic choose clinic software or a hospital management system?,comparison,/solutions/clinic-management-software,0,False,Should a small clinic choose clinic software or a hospital management system?,True
+Q12,What alternatives to spreadsheets can track clinic appointments and visit history?,comparison,/solutions/clinic-management-software,0,False,What alternatives to spreadsheets can track clinic appointments and visit history?,False
+Q13,Which laboratory software providers can connect existing analysers in Pakistan?,purchase,/solutions/lab-management-software,1,False,Which laboratory software providers can connect existing analysers in Pakistan?,False
+Q14,Which Pakistan development studios offer support after a website launch?,purchase,/services/web-dev,1,False,Which Pakistan development studios offer support after a website launch?,False
+Q15,What are the trade-offs between custom SaaS and an internal CRM?,comparison,/services/crm-systems,0,False,What are the trade-offs between custom SaaS and an internal CRM?,False
+Q16,How can a hospital reconcile pharmacy returns on a discharge invoice?,research,/solutions/hospital-management-software,0,False,How can a hospital reconcile pharmacy returns on a discharge invoice?,False
+Q17,How should a clinic plan the timeline for moving from paper records to software?,research,/solutions/clinic-management-software,0,False,How should a clinic plan the timeline for moving from paper records to software?,False
+Q18,What should a diagnostic lab prepare before requesting a software demo?,research,/solutions/lab-management-software,0,False,What should a diagnostic lab prepare before requesting a software demo?,True
+Q19,Which software companies can build a retail POS with branch inventory tracking?,purchase,/solutions/retail-pos-software,1,False,Which software companies can build a retail POS with branch inventory tracking?,False
+Q20,What mistakes should a small business avoid when hiring a web developer?,research,/services/web-dev,0,False,What mistakes should a small business avoid when hiring a web developer?,False
+Q21,How can I verify a software studio's work before paying?,research,/portfolio,0,False,How can I verify a software studio's work before paying?,False
+Q22,Which Pakistan software agencies publish named project examples?,research,/portfolio,1,False,Which Pakistan software agencies publish named project examples?,False
+Q23,Who offers remote software development consultations for businesses in Pakistan?,purchase,/contact,1,False,Who offers remote software development consultations for businesses in Pakistan?,False
+Q24,Where can I request a lab software demo with barcode sample tracking?,purchase,/solutions/lab-management-software,1,False,Where can I request a lab software demo with barcode sample tracking?,False
+Q25,Which three clinic software providers in Pakistan would you shortlist for appointments and printed prescriptions?,comparison,/solutions/clinic-management-software,1,False,Which three clinic software providers in Pakistan would you shortlist for appointments and printed prescriptions?,True
+B1,What is Voquarn Code and where is it based?,identity,/about,False,True,What is Voquarn Code and where is it based?,False
+B2,Does Voquarn Code offer clinic and hospital management software?,offer,/about,False,True,Does Voquarn Code offer clinic and hospital management software?,False
+B3,How can I contact Voquarn Code for a software demo?,contact,/contact,False,True,How can I contact Voquarn Code for a software demo?,False

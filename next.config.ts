@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import blogRedirects from "./content/blog-redirects.json";
+import { SUITES } from "./src/lib/suites";
 
 const imageHosts = (process.env.IMAGE_REMOTE_HOSTS || "images.unsplash.com,api.dicebear.com")
   .split(",")
@@ -89,6 +90,12 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/blogs/:path*", destination: "/blog/:path*", permanent: true },
+      // Recover the short links previously published on the homepage.
+      ...SUITES.filter(({ id, slug }) => id !== slug).map(({ id, slug }) => ({
+        source: `/solutions/${id}`,
+        destination: `/solutions/${slug}`,
+        permanent: true,
+      })),
       // The original tools directory used the singular `/tool/:slug` form.
       // Keep those already-discovered URLs from becoming 404s after the
       // directory moved to the canonical `/tools/:slug` routes.
