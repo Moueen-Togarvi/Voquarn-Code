@@ -8,7 +8,6 @@ import { getPortfolioItems } from "@/lib/data";
 import { serviceForTopic } from "@/lib/discovery";
 
 type Props = { params: Promise<{slug: string}> };
-export const revalidate = 3600;
 export async function generateStaticParams() {
   return (await getPortfolioItems()).map(({slug}) => ({slug}));
 }

@@ -6,7 +6,6 @@ import { PageIntro, Section } from "@/components/studio/page-intro";
 import { Btn, ULink } from "@/components/studio/buttons";
 
 type Props = { params: Promise<{id:string}> };
-export const revalidate = 3600;
 export async function generateStaticParams() {
   return (await getJobOpenings()).map(job => ({id:String(job.id)}));
 }

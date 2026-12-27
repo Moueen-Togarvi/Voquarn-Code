@@ -1,8 +1,8 @@
 import { publicRoutes } from "@/lib/public-routes";
 import { getSiteUrl } from "@/lib/site-url";
 
-// Regenerated hourly for CMS services. Markdown publication requires a deployment.
-export const revalidate = 3600;
+// Built once per deployment, like the Markdown content it lists.
+export const dynamic = "force-static";
 
 function escapeXml(value: string) {
   return value
@@ -35,7 +35,7 @@ export async function GET() {
     console.error("Sitemap sources unavailable:", error);
     return null;
   });
-  // Never cache a successful but incomplete sitemap during a database outage.
+  // Never cache a successful but incomplete sitemap when content cannot be read.
   if (!sources) return new Response("Sitemap temporarily unavailable", {
     status: 503,
     headers: { "Retry-After": "300", "Cache-Control": "no-store" },

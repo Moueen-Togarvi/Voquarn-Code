@@ -51,10 +51,6 @@ export const metadata = buildMetadata(
   },
 );
 
-// Regenerated hourly so admin content changes (services, portfolio,
-// testimonials, FAQ, blog) reach the live homepage without a redeploy.
-export const revalidate = 3600;
-
 /** Picks an icon for an industry suite from its title. */
 function suiteIcon(title: string) {
   if (/hospital|clinic/i.test(title)) return Stethoscope;

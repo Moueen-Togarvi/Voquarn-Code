@@ -11,7 +11,6 @@ import { getService } from "@/lib/data";
 import { startingPrice } from "@/lib/discovery";
 
 type Props = { params: Promise<{ slug: string }> };
-export const revalidate = 3600;
 export const dynamicParams = false;
 export const generateStaticParams = () => SUITES.map(({slug}) => ({slug}));
 

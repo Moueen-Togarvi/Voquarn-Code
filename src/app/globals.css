@@ -37,8 +37,7 @@
 }
 
 /* Palette shared with games.voquarn.com: warm near-black with off-white text.
-   Dark is the default; <html class="light"> switches to the paper palette.
-   The admin uses the same tokens. */
+   Dark is the default; <html class="light"> switches to the paper palette. */
 :root {
   color-scheme: dark;
   --ground: #0d0d0c;
@@ -236,15 +235,6 @@ button {
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1;
-}
-
-.admin-stat-number {
-  appearance: textfield;
-}
-.admin-stat-number::-webkit-inner-spin-button,
-.admin-stat-number::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
 }
 
 .n-h3 {

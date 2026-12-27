@@ -1,6 +1,5 @@
 import { getSiteUrl } from "@/lib/site-url";
 import type { SiteSettings } from "@/lib/data";
-import type { LoginRequestInfo } from "@/lib/login-request-info";
 
 const BRAND_COLOR = "#ff5400";
 const BRAND_DARK = "#151516";
@@ -66,23 +65,6 @@ function detailRow(label: string, value: string) {
       </td>
     </tr>
   `;
-}
-
-function loginRequestRows(info: LoginRequestInfo, attemptedEmail?: string) {
-  return [
-    attemptedEmail ? detailRow("Email entered", escapeHtml(attemptedEmail)) : "",
-    detailRow("Time (PKT)", escapeHtml(info.occurredAt)),
-    detailRow("IP address", escapeHtml(info.ipAddress)),
-    detailRow("Approx. location", escapeHtml(info.location)),
-    detailRow("Coordinates", escapeHtml(info.coordinates)),
-    detailRow("Location timezone", escapeHtml(info.timezone)),
-    detailRow("Device", escapeHtml(info.device)),
-    detailRow("Device type", escapeHtml(info.deviceType)),
-    detailRow("Operating system", escapeHtml(info.operatingSystem)),
-    detailRow("Browser", escapeHtml(info.browser)),
-    detailRow("Language", escapeHtml(info.language)),
-    detailRow("User agent", escapeHtml(info.userAgent)),
-  ].join("");
 }
 
 type EmailShellOptions = {
@@ -328,7 +310,6 @@ export function meetingUserEmail(site: SiteSettings, input: MeetingEmailInput) {
 export function applyAdminEmail(
   site: SiteSettings,
   input: {
-    applicationId: number;
     name: string;
     email: string;
     phone: string;
@@ -340,7 +321,6 @@ export function applyAdminEmail(
   },
 ) {
   const rows = [
-    detailRow("Application ID", `#${input.applicationId}`),
     detailRow("Role", escapeHtml(input.role)),
     detailRow("Name", escapeHtml(input.name)),
     detailRow("Email", `<a href="mailto:${escapeHtml(input.email)}" style="color:${BRAND_COLOR};text-decoration:none;">${escapeHtml(input.email)}</a>`),
@@ -380,127 +360,5 @@ export function applyUserEmail(site: SiteSettings, input: { name: string; role: 
     heading: `Thanks for applying, ${input.name.split(" ")[0]}`,
     intro: `We've received your application for the <strong style="color:#1a1a1a;">${escapeHtml(input.role)}</strong> role along with your CV. Our team reviews every submission personally — if there's a fit, we'll reach out to schedule a conversation.`,
     footerNote: "This is an automated confirmation. No need to reply to this email.",
-  });
-}
-
-export function applicationStatusEmail(
-  site: SiteSettings,
-  input: {
-    name: string;
-    role: string;
-    status: "shortlisted" | "interview" | "selected" | "rejected";
-    note?: string;
-    interviewDate?: string;
-    interviewTimezone?: string;
-    interviewLocation?: string;
-  },
-) {
-  const firstName = escapeHtml(input.name.split(" ")[0] || input.name);
-  const role = escapeHtml(input.role);
-  const note = input.note
-    ? `<br /><br /><strong>Additional note:</strong><br />${escapeHtml(input.note).replaceAll("\n", "<br />")}`
-    : "";
-
-  if (input.status === "shortlisted") {
-    return emailShell({
-      site,
-      preheader: `Your ${input.role} application has been shortlisted.`,
-      eyebrow: "Application Shortlisted",
-      heading: `Great news, ${firstName}`,
-      intro: `Your application for the <strong style="color:#1a1a1a;">${role}</strong> role has been shortlisted. Our hiring team was impressed by your profile and will contact you about the next step.${note}`,
-      footerNote: "You can reply directly to this email if your contact details or availability change.",
-    });
-  }
-
-  if (input.status === "interview") {
-    const rows = [
-      detailRow("Role", role),
-      detailRow("Interview", escapeHtml(input.interviewDate || "To be confirmed")),
-      detailRow("Timezone", escapeHtml(input.interviewTimezone || "Not specified")),
-      detailRow("Location / link", escapeHtml(input.interviewLocation || "To be confirmed")),
-    ].join("");
-
-    return emailShell({
-      site,
-      preheader: `Interview scheduled for your ${input.role} application.`,
-      eyebrow: "Interview Scheduled",
-      heading: `Your interview is scheduled, ${firstName}`,
-      intro: `We would like to interview you for the <strong style="color:#1a1a1a;">${role}</strong> role. Please review the schedule below and reply to this email if you need to request a change.${note}`,
-      detailRows: rows,
-      ctaLabel: "Confirm availability",
-      ctaUrl: `mailto:${site.email}?subject=${encodeURIComponent(`Interview confirmation — ${input.role}`)}`,
-      footerNote: "Please join a few minutes early and keep any relevant portfolio links ready.",
-    });
-  }
-
-  if (input.status === "selected") {
-    return emailShell({
-      site,
-      preheader: `You have been selected for the ${input.role} role.`,
-      eyebrow: "Application Successful",
-      heading: `Congratulations, ${firstName}!`,
-      intro: `We are pleased to let you know that you have been selected for the <strong style="color:#1a1a1a;">${role}</strong> role. Our team will contact you with the offer and onboarding details.${note}`,
-      ctaLabel: "Reply to our team",
-      ctaUrl: `mailto:${site.email}?subject=${encodeURIComponent(`Selected — ${input.role}`)}`,
-      footerNote: `Welcome to the next chapter with ${site.name}.`,
-    });
-  }
-
-  return emailShell({
-    site,
-    preheader: `An update about your ${input.role} application.`,
-    eyebrow: "Application Update",
-    heading: `Thank you for your time, ${firstName}`,
-    intro: `After careful review, we will not be moving forward with your application for the <strong style="color:#1a1a1a;">${role}</strong> role at this time. We appreciate the effort you put into applying and wish you success in your search.${note}`,
-    footerNote: "We will keep your details only as required by our recruitment and data-retention process.",
-  });
-}
-
-// ── Admin authentication: one-time verification code ──
-export function adminLoginCodeEmail(
-  site: SiteSettings,
-  code: string,
-  requestInfo: LoginRequestInfo,
-) {
-  return emailShell({
-    site,
-    preheader: `${code} is your ${site.name} admin verification code.`,
-    eyebrow: "Admin Security",
-    heading: "Verify your admin login",
-    intro:
-      "Use the verification code below to finish signing in. It expires in 5 minutes and can only be used once.",
-    detailRows: [
-      detailRow("Verification code", `<strong style="font-size:24px;letter-spacing:0.22em;color:${BRAND_DARK};">${escapeHtml(code)}</strong>`),
-      loginRequestRows(requestInfo),
-    ].join(""),
-    footerNote:
-      "Location is approximate and depends on hosting-provider headers. If this was not you, change the admin password immediately.",
-  });
-}
-
-export function adminLoginSecurityAlertEmail(
-  site: SiteSettings,
-  input: {
-    status: "failed" | "successful";
-    attemptedEmail: string;
-    requestInfo: LoginRequestInfo;
-  },
-) {
-  const isFailed = input.status === "failed";
-
-  return emailShell({
-    site,
-    preheader: isFailed
-      ? `A failed ${site.name} admin login was detected.`
-      : `A successful ${site.name} admin login was detected.`,
-    eyebrow: isFailed ? "Security Alert" : "Security Notice",
-    heading: isFailed ? "Failed admin login attempt" : "Successful admin login",
-    intro: isFailed
-      ? "Someone entered an incorrect admin email or password. Review the request details below. The password itself is never recorded or emailed."
-      : "An admin session was created after successful password and email-code verification. Confirm that the device and location below belong to you.",
-    detailRows: loginRequestRows(input.requestInfo, input.attemptedEmail),
-    footerNote: isFailed
-      ? "Login attempts are rate-limited. If you do not recognize this activity, use a new unique admin password. Location is approximate."
-      : "If this was not you, change the admin password and rotate AUTH_SECRET immediately. Location is approximate.",
   });
 }

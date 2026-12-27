@@ -27,7 +27,7 @@ export const metadata: Metadata = buildMetadata(
 );
 
 // True root: html/body + theming only. Site chrome (navbar, footer, etc.)
-// lives in app/(site)/layout.tsx so /admin doesn't inherit it.
+// lives in app/(site)/layout.tsx.
 export default function RootLayout({
   children,
 }: Readonly<{

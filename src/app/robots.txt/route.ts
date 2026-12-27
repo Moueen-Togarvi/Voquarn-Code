@@ -7,8 +7,6 @@ export const dynamic = "force-static";
 // `$` end-of-string marker in robots.txt.
 const disallowPaths = [
   "/api/",
-  "/admin$",
-  "/admin/",
   "/api$",
   "/sample$",
   "/sample-rocket$",
@@ -40,9 +38,6 @@ function group(userAgent: string) {
   return [
     `User-agent: ${userAgent}`,
     "Allow: /",
-    // Let crawlers see the login page noindex directive. Authentication still
-    // protects private pages; robots rules are not access control.
-    "Allow: /admin/login$",
     ...disallowPaths.map((path) => `Disallow: ${path}`),
     "",
   ].join("\n");

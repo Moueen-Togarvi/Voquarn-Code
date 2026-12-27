@@ -1,12 +1,5 @@
-import { createHmac } from "crypto";
-import { lt, sql } from "drizzle-orm";
-import { db } from "@/db";
-import { requestRateLimits } from "@/db/schema";
-import { getClientIp } from "@/lib/admin-otp";
-
 export class RequestBodyTooLargeError extends Error {}
 export class InvalidJsonError extends Error {}
-export class RateLimitUnavailableError extends Error {}
 
 export async function readJsonBody<T>(request: Request, maxBytes: number): Promise<T> {
   const declaredLength = Number(request.headers.get("content-length") || 0);
@@ -44,54 +37,60 @@ export async function readJsonBody<T>(request: Request, maxBytes: number): Promi
   }
 }
 
-function rateLimitSecret() {
-  const secret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET;
-  if (!secret || secret.length < 32) {
-    throw new Error("AUTH_SECRET must be configured for rate limiting");
+function getClientIp(headers: Headers) {
+  if (process.env.VERCEL === "1") {
+    return (
+      headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      headers.get("x-real-ip")?.trim() ||
+      "unknown"
+    );
   }
-  return secret;
+
+  if (process.env.CF_PAGES === "1" || process.env.CLOUDFLARE === "1") {
+    return headers.get("cf-connecting-ip")?.trim() || "unknown";
+  }
+
+  return (
+    headers.get("x-real-ip")?.trim() ||
+    headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    headers.get("cf-connecting-ip")?.trim() ||
+    "unknown"
+  );
 }
 
-function rateLimitKey(namespace: string, ip: string) {
-  return createHmac("sha256", rateLimitSecret())
-    .update(`public-rate-limit:${namespace}:${ip}`)
-    .digest("hex");
-}
+// Best-effort limiter held in memory: each serverless instance counts on its
+// own and starts from zero, so it slows down repeat submissions but is not a
+// global quota. The forms also carry a honeypot field.
+const MAX_RATE_LIMIT_BUCKETS = 10_000;
+const rateLimitBuckets = new Map<string, { count: number; windowEndsAt: number }>();
 
-export async function checkRateLimit(
+export function checkRateLimit(
   request: Request,
   options: { namespace: string; limit: number; windowMs: number },
 ) {
-  const now = new Date();
-  const nextWindow = new Date(now.getTime() + options.windowMs);
-  const key = rateLimitKey(options.namespace, getClientIp(request.headers));
+  const now = Date.now();
+  const key = `${options.namespace}:${getClientIp(request.headers)}`;
+  let bucket = rateLimitBuckets.get(key);
 
-  try {
-    const [bucket] = await db
-      .insert(requestRateLimits)
-      .values({ key, count: 1, windowEndsAt: nextWindow, updatedAt: now })
-      .onConflictDoUpdate({
-        target: requestRateLimits.key,
-        set: {
-          count: sql<number>`case when ${requestRateLimits.windowEndsAt} <= ${now} then 1 else ${requestRateLimits.count} + 1 end`,
-          windowEndsAt: sql<Date>`case when ${requestRateLimits.windowEndsAt} <= ${now} then ${nextWindow} else ${requestRateLimits.windowEndsAt} end`,
-          updatedAt: now,
-        },
-      })
-      .returning({ count: requestRateLimits.count, windowEndsAt: requestRateLimits.windowEndsAt });
-
-    // Bounded opportunistic cleanup without adding another write to every request.
-    if (Number.parseInt(key.slice(0, 2), 16) % 64 === 0) {
-      const staleBefore = new Date(now.getTime() - 24 * 60 * 60 * 1000);
-      await db.delete(requestRateLimits).where(lt(requestRateLimits.windowEndsAt, staleBefore));
+  if (!bucket || bucket.windowEndsAt <= now) {
+    if (rateLimitBuckets.size >= MAX_RATE_LIMIT_BUCKETS) {
+      for (const [storedKey, stored] of rateLimitBuckets) {
+        if (stored.windowEndsAt <= now) rateLimitBuckets.delete(storedKey);
+      }
+      // Still full of live windows: drop the oldest so memory stays bounded.
+      if (rateLimitBuckets.size >= MAX_RATE_LIMIT_BUCKETS) {
+        rateLimitBuckets.delete(rateLimitBuckets.keys().next().value!);
+      }
     }
-
-    const retryAfter = Math.max(1, Math.ceil((bucket.windowEndsAt.getTime() - now.getTime()) / 1000));
-    return { allowed: bucket.count <= options.limit, retryAfter };
-  } catch (error) {
-    console.error("Rate limit storage error:", error);
-    throw new RateLimitUnavailableError("Rate limit storage unavailable");
+    bucket = { count: 0, windowEndsAt: now + options.windowMs };
+    rateLimitBuckets.set(key, bucket);
   }
+
+  bucket.count += 1;
+  return {
+    allowed: bucket.count <= options.limit,
+    retryAfter: Math.max(1, Math.ceil((bucket.windowEndsAt - now) / 1000)),
+  };
 }
 
 export function cleanText(value: unknown, maxLength: number) {

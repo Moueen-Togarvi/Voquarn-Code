@@ -27,8 +27,6 @@ export const metadata = buildMetadata(
   },
 );
 
-export const revalidate = 3600;
-
 const teamArt = [
   "/images/team/engineering.webp",
   "/images/team/design.webp",

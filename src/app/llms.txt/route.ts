@@ -9,8 +9,8 @@ import {
   getSiteSettings,
 } from "@/lib/data";
 
-// Regenerated hourly so admin edits reach answer engines without a redeploy.
-export const revalidate = 3600;
+// Built once per deployment, like the Markdown content it summarises.
+export const dynamic = "force-static";
 
 function formatPrice(pkr: number, usd: number) {
   if (!pkr && !usd) return "";

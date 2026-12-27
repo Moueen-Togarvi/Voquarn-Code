@@ -122,9 +122,7 @@ async function main() {
   const groups = rules.split("User-agent: ").slice(1);
   for (const group of groups) {
     assert.ok(group.includes("Disallow: /api/"));
-    assert.ok(group.includes("Disallow: /admin/"));
     assert.ok(group.includes("Allow: /"));
-    assert.ok(group.includes("Allow: /admin/login$"));
   }
   assert.ok(rules.includes("Sitemap: https://www.voquarn.com/sitemap.xml"));
   console.log(`SEO checks passed: canonicals, noindex, article dates, entity schema, ${groups.length} crawler groups, ${reviewed.length} reviewed posts.`);
