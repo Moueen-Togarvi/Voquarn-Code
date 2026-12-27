@@ -23,6 +23,10 @@ async function checkContent() {
   assert.match(settings.email, /^[^\s@]+@[^\s@]+$/);
   assert.match(settings.whatsapp, /^\d+$/);
 
+  for (const { name, review, excerpt } of testimonials) {
+    if (excerpt) assert.ok(review.includes(excerpt), `${name}: excerpt must be quoted word for word from the review`);
+  }
+
   const images = [...portfolio.map((item) => item.imageUrl), ...testimonials.map((item) => item.mediaUrl), ...logos.map((logo) => logo.logoUrl)];
   for (const image of images) {
     if (image?.startsWith("/")) assert.ok(existsSync(path.join("public", image)), `Missing image public${image}`);

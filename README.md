@@ -52,7 +52,7 @@ Edit the Markdown files and deploy; the build fails if a file is malformed.
 | `content/site/services/*.md` | Services, deliverables, packages, and prices |
 | `content/site/portfolio/*.md` | Portfolio projects |
 | `content/site/team/*.md` | Team members |
-| `content/site/testimonials/*.md` | Client reviews |
+| `content/site/testimonials/*.md` | Client reviews. The homepage card shows up to 4 lines of `excerpt`, or of the full review when there is no `excerpt` |
 | `content/site/faq/*.md` | Questions and answers |
 | `content/site/careers/*.md` | Open roles (`id` is the number in the page URL) |
 | `content/site/stats.md` | Homepage numbers |

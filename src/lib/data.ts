@@ -77,6 +77,7 @@ export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
     name: entry.text("name"),
     company: entry.optionalText("company"),
     review: entry.requiredBody(),
+    excerpt: entry.optionalText("excerpt") || undefined,
     stars: entry.number("stars", 5),
     mediaUrl: entry.optionalText("mediaUrl") || null,
     mediaType: (entry.optionalText("mediaType") || null) as Testimonial["mediaType"],

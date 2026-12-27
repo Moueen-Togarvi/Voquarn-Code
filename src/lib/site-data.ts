@@ -55,6 +55,8 @@ export type Testimonial = {
   name: string;
   company: string;
   review: string;
+  /** Short passage quoted from the review, shown on the homepage card. */
+  excerpt?: string;
   stars: number;
   mediaUrl?: string | null;
   mediaType?: "image" | "video" | null;
