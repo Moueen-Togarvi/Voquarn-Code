@@ -269,7 +269,7 @@ export default async function HomePage() {
             <div className="ed-track">
               {[...testimonials, ...testimonials].map((review, index) => (
                 <figure key={index} className="ed-review" aria-hidden={index >= testimonials.length}>
-                  <blockquote className="text-[15px] leading-relaxed">{review.review}</blockquote>
+                  <blockquote className="line-clamp-4 text-[15px] leading-relaxed">{review.excerpt ?? review.review}</blockquote>
                   <figcaption className="leading-tight">
                     <b className="block text-[15px] font-semibold">{review.name}</b>
                     <small className="text-[var(--ink-2)]">{review.company}</small>
