@@ -1,11 +1,9 @@
 ---
 logos:
-  - name: Cents
+  - name: Shahzad Abayas
     logoUrl: /cents-marquee.png
   - name: Abayiza
-    logoUrl: /client-logo.png
-  - name: Al Farooq
     logoUrl: /client-logo-3.png
-  - name: Partner
+  - name: Zylowalls
     logoUrl: /client-logo-4.png
 ---

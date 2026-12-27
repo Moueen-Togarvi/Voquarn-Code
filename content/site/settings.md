@@ -5,8 +5,8 @@ phone: +92 324 1940988
 whatsapp: "923241940988"
 location: Bahawalnagar, Punjab, Pakistan
 linkedin: https://www.linkedin.com/company/voquarn-code
-instagram: https://www.instagram.com/voquarncode
+instagram: https://www.instagram.com/voquarn_code/
 facebook: https://www.facebook.com/voquarncode
 ---
 
-Voquarn Code designs growth-ready websites, apps, games, and AI workflows for businesses that want sharp execution and clear outcomes.
+Voquarn Code designs growth-ready websites, apps and AI workflows for businesses.

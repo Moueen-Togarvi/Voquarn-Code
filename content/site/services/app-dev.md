@@ -10,8 +10,8 @@ packages:
   - id: custom-mobile
     name: Custom Mobile App
     description: An app built to run smoothly on both Android and iPhone devices, utilizing mobile phone features.
-    pricePkr: 50000
-    priceUsd: 175
+    pricePkr: 20000
+    priceUsd: 70
     features:
       - Works on Android & iPhone
       - Publishes to Play Store & App Store
@@ -21,8 +21,8 @@ packages:
   - id: saas-app
     name: SaaS App
     description: A web-based software platform where users can log in, manage data, and pay monthly subscriptions.
-    pricePkr: 60000
-    priceUsd: 215
+    pricePkr: 0
+    priceUsd: 110
     features:
       - Secure login for users
       - Monthly subscription payments
@@ -32,8 +32,8 @@ packages:
   - id: ai-app
     name: AI Apps
     description: A mobile application with smart features like voice assistance, automatic tasks, and smart filters.
-    pricePkr: 65000
-    priceUsd: 230
+    pricePkr: 40000
+    priceUsd: 150
     features:
       - Built-in voice helper
       - Automates boring daily tasks
