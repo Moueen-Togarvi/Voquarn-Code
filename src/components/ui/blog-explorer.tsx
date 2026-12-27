@@ -1,7 +1,7 @@
-import { CoverFallback } from "@/components/studio/cover-fallback";
-import Image from "next/image";
+import { ArrowRight, Search } from "lucide-react";
+import { PageHead } from "@/components/studio/page-head";
+import { BlogCover } from "@/components/studio/blog-cover";
 import Link from "next/link";
-import type React from "react";
 
 export type BlogExplorerPost = {
   slug: string;
@@ -37,35 +37,17 @@ function blogHref(page: number, query: string, topic: string | null) {
   return suffix ? `/blog?${suffix}` : "/blog";
 }
 
-function BlogRow({ post, index }: { post: BlogExplorerPost; index: number }) {
+function BlogRow({ post }: { post: BlogExplorerPost }) {
   return (
-    <li data-reveal="" style={{ "--reveal-delay": `${Math.min(index, 6) * 0.04}s` } as React.CSSProperties}>
-      <Link
-        href={`/blog/${post.slug}`}
-        prefetch={false}
-        className="group relative grid grid-cols-[minmax(0,1fr)_clamp(7rem,26vw,13rem)] items-center gap-3 border-t border-black/20 py-4 md:gap-7"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 top-[-1px] h-px origin-left scale-x-0 bg-[image:var(--accent-gradient)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
-        />
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-2)]">
-            <span className="journal-pill">{post.category}</span>
-            <span>{post.readTime}</span>
-          </div>
-          <h3 className="mt-2 text-[clamp(1rem,1.5vw,1.375rem)] font-bold leading-tight tracking-[-0.025em] group-hover:underline">
-            {post.title}
-          </h3>
-          <p className="n-body mt-1 hidden max-w-[84ch] text-[var(--ink-2)] sm:line-clamp-2">{post.excerpt}</p>
-        </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[var(--night)] sm:aspect-[16/9]">
-          {post.coverImage ? (
-            <Image src={post.coverImage} alt={`${post.title} cover`} fill sizes="(min-width: 800px) 208px, 28vw" className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
-          ) : (
-            <CoverFallback title={post.title} serial={String(index + 1).padStart(2, "0")} category={post.category} readTime={post.readTime} />
-          )}
-        </div>
+    <li>
+      <Link href={`/blog/${post.slug}`} prefetch={false} className="ed-post" aria-label={post.title}>
+        <BlogCover title={post.title} category={post.category} slug={post.slug} className="blog-cover--thumb" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium">{post.title}</span>
+          <span className="mt-0.5 line-clamp-1 text-[13px] text-[var(--ink-2)]">{post.excerpt}</span>
+          <span className="mt-1 block text-xs text-[var(--ink-2)]">{post.category} · {post.readTime}</span>
+        </span>
+        <ArrowRight size={16} className="ed-go" aria-hidden="true" />
       </Link>
     </li>
   );
@@ -128,128 +110,52 @@ type BlogExplorerProps = { posts: BlogExplorerPost[]; totalPosts: number; curren
 
 export function BlogExplorer({ posts, totalPosts, currentPage, totalPages, query, activeTopic }: BlogExplorerProps) {
   const isFiltering = Boolean(query || activeTopic);
-  const featured = !isFiltering && currentPage === 1 ? posts[0] : undefined;
-  const listPosts = featured ? posts.slice(1) : posts;
 
   return (
-    <div>
-      <section className="n-wrap pt-[88px] md:pt-[104px]">
-        <div className="grid gap-4 md:grid-cols-[1fr_minmax(18rem,32%)] md:items-end">
-          <div>
-            <p className="n-label mb-2">Blog</p>
-            <h1 className="text-[clamp(2rem,4vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.045em]">
-              Ideas you can put to work.
-            </h1>
-          </div>
-          <form action="/blog" method="get">
-            <label htmlFor="blog-search" className="sr-only">
-              Search blog articles
-            </label>
-            <div className="flex items-center gap-2 rounded-full border border-black/25 bg-white/60 px-4 focus-within:border-black">
-              <input
-                id="blog-search"
-                name="q"
-                type="search"
-                defaultValue={query}
-                placeholder="Search articles"
-                className="h-11 min-w-0 flex-1 bg-transparent text-[1.05rem] outline-none placeholder:text-[var(--ink-3)]"
-              />
-              {activeTopic ? <input type="hidden" name="topic" value={activeTopic} /> : null}
-              <button type="submit" className="n-link shrink-0 text-[14px]">
-                Search <span aria-hidden="true" className="n-arrow">→</span>
-              </button>
-            </div>
-          </form>
-        </div>
+    <div className="n-wrap pb-10">
+      <PageHead title="Blog" intro="Short, practical guides on games, AI, web and sport.">
+        <form action="/blog" method="get" className="relative mx-auto mt-6 max-w-md">
+          <input
+            name="q"
+            type="search"
+            aria-label="Search articles"
+            defaultValue={query}
+            placeholder={`Search ${isFiltering ? "" : `${totalPosts} `}articles`}
+            className="ed-input !pr-11"
+          />
+          {activeTopic ? <input type="hidden" name="topic" value={activeTopic} /> : null}
+          <button type="submit" aria-label="Search" className="absolute inset-y-0 right-0 grid w-11 place-items-center text-[var(--ink-2)] hover:text-[var(--ink)]">
+            <Search size={16} />
+          </button>
+        </form>
+      </PageHead>
 
-        <div className="my-5 flex flex-wrap items-center gap-2 border-y border-black/20 py-3 text-[13px]" aria-label="Popular blog topics">
-          {blogTopics.map((topic) => {
-            const isActive = activeTopic === topic.value;
-            return (
-              <Link
-                key={topic.value}
-                prefetch={false}
-                href={blogHref(1, query, isActive ? null : topic.value)}
-                aria-current={isActive ? "true" : undefined}
-                className={`rounded-full border px-3 py-2 transition-colors ${isActive ? "border-[var(--ink)] bg-[var(--ink)] text-white" : "border-black/20 bg-white/50 hover:border-black"}`}
-              >
-                {topic.label}
-              </Link>
-            );
-          })}
-          {isFiltering ? (
-            <Link href="/blog" className="n-link n-link--accent">
-              Clear filters
-            </Link>
-          ) : null}
-          <span className="ml-auto text-[13px] text-[var(--ink-2)]" aria-live="polite">
-            {isFiltering ? `${totalPosts} matching article${totalPosts === 1 ? "" : "s"}` : `${totalPosts} articles`}
-          </span>
-        </div>
-      </section>
+      <nav className="ed-pills mt-6" aria-label="Blog topics">
+        <Link href={blogHref(1, query, null)} prefetch={false} aria-current={activeTopic ? undefined : "true"}>All</Link>
+        {blogTopics.map((topic) => (
+          <Link
+            key={topic.value}
+            prefetch={false}
+            href={blogHref(1, query, topic.value)}
+            aria-current={activeTopic === topic.value ? "true" : undefined}
+          >
+            {topic.label}
+          </Link>
+        ))}
+      </nav>
 
-      {featured ? (
-        <section className="n-wrap pb-6">
-          <article data-reveal="">
-            <Link prefetch={false} href={`/blog/${featured.slug}`} className="group grid items-center gap-4 md:grid-cols-[minmax(0,38%)_1fr] md:gap-7">
-              <div className="relative aspect-[2/1] max-h-[245px] overflow-hidden rounded-xl bg-[var(--night)]">
-                {featured.coverImage ? (
-                  <Image
-                    src={featured.coverImage}
-                    alt=""
-                    fill
-                    priority
-                    sizes="(min-width: 768px) 38vw, 100vw"
-                    className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <CoverFallback title={featured.title} serial="Featured" category={featured.category} readTime={featured.readTime} />
-                )}
-              </div>
-              <div>
-                <p className="flex items-center gap-3 text-xs font-semibold">Featured <span className="journal-pill">{featured.category}</span></p>
-                <h2 className="mt-2 max-w-[36ch] text-[clamp(1.45rem,2.25vw,2.1rem)] font-semibold tracking-[-0.035em] leading-[1.12]">{featured.title}</h2>
-                <p className="n-body mt-2 max-w-[74ch] line-clamp-2 text-[var(--ink-2)]">{featured.excerpt}</p>
-                <p className="mt-3 text-[14px]">
-                  <span className="n-link">
-                    Read article <span aria-hidden="true" className="n-arrow">→</span>
-                  </span>
-                  <span className="ml-4 text-[13px] text-[var(--ink-2)]">{featured.readTime}</span>
-                </p>
-              </div>
-            </Link>
-          </article>
-        </section>
+      {isFiltering ? (
+        <p className="mt-6 text-sm text-[var(--ink-2)]">
+          {totalPosts} matching article{totalPosts === 1 ? "" : "s"}. <Link href="/blog" className="n-link text-[var(--ink)]">Clear</Link>
+        </p>
       ) : null}
 
-      <section className="n-wrap pb-10">
-        {posts.length > 0 ? (
-          <>
-            <div className="flex items-baseline justify-between gap-4 border-t-2 border-[var(--ink)] py-3">
-              <h2 className="text-base font-bold">{isFiltering ? "Search results" : currentPage === 1 ? "Latest articles" : "Article archive"}</h2>
-              <span className="text-[13px] text-[var(--ink-2)]">
-                Page {currentPage} of {totalPages}
-              </span>
-            </div>
-            <ul className="border-b border-[var(--line)]">
-              {listPosts.map((post, index) => (
-                <BlogRow key={post.slug} post={post} index={index} />
-              ))}
-            </ul>
-            <BlogPagination currentPage={currentPage} totalPages={totalPages} query={query} topic={activeTopic} />
-          </>
-        ) : (
-          <div className="border-t border-[var(--line)] py-16">
-            <h2 className="n-h3">No matching articles</h2>
-            <p className="n-body mt-3 max-w-md text-[var(--ink-2)]">Try a broader phrase or clear the topic filter to explore the full library.</p>
-            <div className="mt-8">
-              <Link href="/blog" className="n-link n-link--accent">
-                Show all articles
-              </Link>
-            </div>
-          </div>
-        )}
-      </section>
+      <ul className="ed-posts !mt-6">
+        {posts.map((post) => (
+          <BlogRow key={post.slug} post={post} />
+        ))}
+      </ul>
+      <BlogPagination currentPage={currentPage} totalPages={totalPages} query={query} topic={activeTopic} />
     </div>
   );
 }

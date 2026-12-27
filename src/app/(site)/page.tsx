@@ -1,13 +1,11 @@
-import { HomeHero } from "@/components/studio/home-hero";
-import { StickyWordmark } from "@/components/studio/sticky-wordmark";
-import { ProcessSteps } from "@/components/studio/process-steps";
-import { ListRows } from "@/components/studio/list-rows";
-import { ClientLogos } from "@/components/studio/client-logos";
-import { PinnedWork } from "@/components/studio/pinned-work";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, BadgeCheck, Briefcase, CalendarDays, Code2, Compass, FlaskConical, Hotel, PenTool, Rocket, Sprout, Stethoscope, Store } from "lucide-react";
+import { SocialIcon } from "@/components/studio/social-icon";
+import { BlogCover } from "@/components/studio/blog-cover";
 import { FaqRows } from "@/components/studio/faq-rows";
-import { ReviewRows } from "@/components/studio/review-rows";
-import { Reveal, RevealLines } from "@/components/studio/reveal";
-import { ULink } from "@/components/studio/buttons";
+import { HomeServices } from "@/components/studio/home-services";
+import { GamesSpotlight } from "@/components/studio/games-spotlight";
 import { SUITES } from "@/lib/suites";
 import { gamesFirst } from "@/lib/service-priority";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
@@ -19,9 +17,10 @@ import {
   getPortfolioItems,
   getServices,
   getTestimonials,
-  getStats,
   getClientLogos,
-  getClientCategories,
+  getBlogPosts,
+  getSiteSettings,
+  getStats,
 } from "@/lib/data";
 
 const pageTitle = "Web Development, Apps, Games & AI in Pakistan | Voquarn Code";
@@ -56,6 +55,18 @@ export const metadata = buildMetadata(
 // testimonials, FAQ, blog) reach the live homepage without a redeploy.
 export const revalidate = 3600;
 
+/** Picks an icon for an industry suite from its title. */
+function suiteIcon(title: string) {
+  if (/hospital|clinic/i.test(title)) return Stethoscope;
+  if (/retail|pos|store/i.test(title)) return Store;
+  if (/lab/i.test(title)) return FlaskConical;
+  if (/hotel/i.test(title)) return Hotel;
+  if (/dairy|farm/i.test(title)) return Sprout;
+  return Briefcase;
+}
+
+const stepIcons = [Compass, PenTool, Code2, Rocket];
+
 const processSteps = [
   { title: "Discover", body: "A short call about your goals, then a written scope and a clear price." },
   { title: "Design", body: "Real screens with your content and brand, signed off before any code." },
@@ -64,18 +75,30 @@ const processSteps = [
 ];
 
 export default async function HomePage() {
-  const [services, portfolioItems, testimonials, faqItems, stats, clientLogos, clientCategories] = await Promise.all([
-    getServices(),
-    getPortfolioItems(),
-    getTestimonials(),
-    getFaqItems(),
-    getStats(),
-    getClientLogos(),
-    getClientCategories(),
-  ]);
+  const [services, portfolioItems, testimonials, faqItems, clientLogos, posts, settings, stats] =
+    await Promise.all([
+      getServices(),
+      getPortfolioItems(),
+      getTestimonials(),
+      getFaqItems(),
+      getClientLogos(),
+      getBlogPosts(),
+      getSiteSettings(),
+      getStats(),
+    ]);
+  const work = portfolioItems.filter((item) => item.imageUrl).slice(0, 10);
+  const socials = [
+    { label: "LinkedIn", icon: "linkedin" as const, href: settings.socials.linkedin },
+    { label: "Instagram", icon: "instagram" as const, href: settings.socials.instagram },
+    { label: "Facebook", icon: "facebook" as const, href: settings.socials.facebook },
+    { label: "Pinterest", icon: "pinterest" as const, href: "" },
+    { label: "itch.io", icon: "itch" as const, href: "https://voquarn.itch.io" },
+    { label: "CrazyGames", icon: "crazygames" as const, href: "https://www.crazygames.com" },
+    { label: "Email", icon: "email" as const, href: `mailto:${settings.email}` },
+  ].filter((social) => social.href);
 
   return (
-    <div className="relative">
+    <div className="n-wrap">
       <PageStructuredData
         path="/"
         name={pageTitle}
@@ -85,104 +108,186 @@ export default async function HomePage() {
       />
       <JsonLd data={faqJsonLd(faqItems)} />
 
-      <div className="relative -mb-[90svh]">
-        <HomeHero />
-        <StickyWordmark
-          stats={stats}
-          leftLabel="Voquarn Code is a studio in Pakistan"
-          rightLabel="Games, engineering and AI"
-        />
-      </div>
-
-      <section className="relative overflow-hidden bg-[var(--ground)] py-10 md:py-14">
-        <div className="n-wrap">
-          <Reveal as="p" className="n-label mb-8" variant="fade">
-            The studio
-          </Reveal>
-          <RevealLines as="h2" className="n-h2 max-w-[16ch] !text-[clamp(1.8rem,3.9vw,3.6rem)]" lines={["One studio for games,", "web, apps and AI."]} />
-          <Reveal className="n-lead mt-8 max-w-xl text-[var(--ink-2)]" delay={0.15}>
-            A senior team that stays with you from the first call to long after launch.
-          </Reveal>
-          <div className="mt-[5px]">
-            <ProcessSteps steps={processSteps} />
+      <section className="ed-hero">
+        <span className="ed-mascot-ring">
+          <Image src="/voquarn-mark.svg" alt="Voquarn logo" width={128} height={143} className="ed-mascot ed-logo" priority />
+        </span>
+        <div className="min-w-0">
+          <h1 className="n-h1">
+            Voquarn Code
+            <BadgeCheck className="size-6 fill-[#3b82f6] text-white" aria-hidden="true" />
+            <span className="ed-meta">Est. 2026, Pakistan</span>
+          </h1>
+          <p className="mt-3 text-[1.375rem] font-medium text-[var(--ink-2)]">Software &amp; Game Studio</p>
+          <p className="mt-6 max-w-[38rem] text-[clamp(1.4rem,2.6vw,1.875rem)] leading-[1.45] tracking-[-0.035em] text-[var(--ink-2)]" data-speakable>
+            Voquarn Code is a Pakistan-based studio for{" "}
+            <span className="inline-flex max-w-full items-center gap-2 align-middle">
+              <strong className="whitespace-nowrap font-medium text-[var(--ink)]">game development,</strong>
+              <GamesSpotlight />
+            </span>{" "}
+            <strong className="font-medium text-[var(--ink)]">websites, mobile apps, SaaS and AI automation</strong>
+            {", serving businesses locally and worldwide."}
+          </p>
+          <div className="ed-cta mt-6 flex flex-wrap gap-4 text-sm text-[var(--ink-2)]">
+            {socials.map((social) => (
+              <a key={social.label} href={social.href} aria-label={social.label} title={social.label} target={social.icon === "email" ? undefined : "_blank"} rel="noreferrer" className="ed-social">
+                <SocialIcon name={social.icon} />
+              </a>
+            ))}
+          </div>
+          <div className="ed-cta mt-5 flex flex-wrap gap-2.5">
+            <Link href="/contact#meeting" className="ed-btn ed-btn--primary">
+              <CalendarDays size={16} /> Book a call
+            </Link>
+            <a href="#work" className="ed-btn">
+              See our work <ArrowRight size={16} />
+            </a>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-[var(--line)] py-14 md:py-20">
-        <div className="n-wrap">
-          <ListRows
-            label="What we do"
-            size="lg"
-            rows={gamesFirst(services).map((service) => ({
-              title: service.title,
-              description: <span className="line-clamp-3">{service.description}</span>,
-              href: `/services/${service.id}`,
-            }))}
-          />
-          <div className="mt-10 md:grid md:grid-cols-12">
-            <div className="md:col-span-9 md:col-start-4">
-              <ULink href="/services" accent>
-                All services and pricing
-              </ULink>
+      <HomeServices services={gamesFirst(services)} />
+
+      {stats.length > 0 && (
+        <section className="ed-section" aria-label="Studio in numbers">
+          <div className="ed-numbers-row">
+            <h2 className="n-h2">By the numbers</h2>
+            <dl>
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <dt>{stat.label}</dt>
+                  <dd>{stat.value}{stat.suffix}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      <section id="process" className="ed-section">
+        <h2 className="n-h2">How a project runs</h2>
+        <ol className="ed-timeline">
+          {processSteps.map((step, index) => {
+            const Icon = stepIcons[index] ?? Briefcase;
+            return (
+            <li key={step.title} className="ed-step">
+              <span className="ed-step-icon" aria-hidden="true">
+                <Icon size={14} strokeWidth={2} />
+              </span>
+              <h3 className="font-medium">{step.title}</h3>
+              <p className="mt-1 max-w-md text-sm text-[var(--ink-2)]">{step.body}</p>
+            </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      {clientLogos.length ? (
+        <section id="trusted" className="ed-section">
+          <h2 className="n-h2">Teams we’ve worked with</h2>
+          <div className="client-logo-marquee">
+            <div className="client-logo-track" style={{ animationDuration: `${Math.max(28, clientLogos.length * 9)}s` }}>
+              {Array.from({ length: 6 }, (_, copy) => (
+                <ul key={copy} className="client-logo-set" aria-hidden={copy > 0}>
+                  {clientLogos.map((logo, index) => (
+                    <li key={`${logo.name}-${index}`} className="client-logo-item" title={logo.name}>
+                      <span className="client-logo-mark">
+                        <Image src={logo.logoUrl} alt={copy === 0 ? logo.name : ""} fill sizes="38px" unoptimized={!logo.logoUrl.startsWith("/")} />
+                      </span>
+                      <span className="client-logo-name" aria-hidden="true">{logo.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
             </div>
           </div>
+        </section>
+      ) : null}
+
+      <section id="work" className="ed-section">
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="n-h2">Work</h2>
+          <Link href="/portfolio" className="n-link text-sm">All work →</Link>
         </div>
-      </section>
-
-      <ClientLogos logos={clientLogos} categories={clientCategories} />
-
-      <PinnedWork id="portfolio" items={portfolioItems} />
-
-      <section className="py-10 md:py-14">
-        <div className="n-wrap">
-          <Reveal as="p" className="n-label mb-8" variant="fade">
-            Industry suites
-          </Reveal>
-          <RevealLines as="h2" className="n-h2 mb-14 max-w-[14ch] md:mb-20" lines={["Six systems we", "build and run."]} />
-          <ListRows
-            size="lg"
-            rows={SUITES.map((suite) => ({
-              title: suite.title,
-              description: suite.description,
-              href: `/solutions/${suite.slug}`,
-            }))}
-          />
-          <div className="mt-10">
-            <ULink href="/contact" accent>
-              Request a demo
-            </ULink>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-[var(--line)] py-14 md:py-20">
-        <div className="n-wrap grid gap-10 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-4">
-            <Reveal as="p" className="n-label mb-6" variant="fade">
-              FAQ
-            </Reveal>
-            <RevealLines as="h2" className="n-h3" lines={["Common", "questions"]} />
-            <Reveal as="p" className="n-body mt-6 max-w-xs text-[var(--ink-2)]" delay={0.1}>
-              <span data-speakable>
-                Clear answers about our web development, app development, SaaS, game development, and AI automation services.
+        <div className="ed-rail">
+          {work.map((item) => (
+            <a
+              key={item.slug}
+              className="ed-hl"
+              href={item.liveUrl || "/portfolio"}
+              {...(item.liveUrl ? { target: "_blank", rel: "noreferrer" } : {})}
+            >
+              <span className="ed-shot">
+                <Image src={item.imageUrl} alt={`${item.title} preview`} fill sizes="360px" className="object-cover" />
               </span>
-            </Reveal>
-          </div>
-          <div className="md:col-span-8">
-            <FaqRows items={faqItems} />
-          </div>
+              <span className="truncate font-medium">{item.title}</span>
+              <span className="text-xs text-[var(--ink-2)]">{item.category}</span>
+            </a>
+          ))}
         </div>
       </section>
 
-      <section id="reviews" className="border-t border-[var(--line)] py-14 md:py-20">
-        <div className="n-wrap">
-          <Reveal as="p" className="n-label mb-8" variant="fade">
-            Client words
-          </Reveal>
-          <RevealLines as="h2" className="n-h2 mb-10 max-w-[14ch] !text-[clamp(1.8rem,3.4vw,3.1rem)] md:mb-12" lines={["What it’s like", "to work with us."]} />
-          <ReviewRows reviews={testimonials} />
+      <section className="ed-section">
+        <h2 className="n-h2">Industry suites</h2>
+        <div className="ed-groups">
+          {SUITES.map((suite) => (
+            <Link key={suite.slug} href={`/solutions/${suite.slug}`} className="ed-group ed-group--link">
+              {(() => {
+                const Icon = suiteIcon(suite.title);
+                return (
+                  <span className="ed-svc-icon">
+                    <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                );
+              })()}
+              <h3 className="font-medium">{suite.title}</h3>
+              <p className="text-sm text-[var(--ink-2)]">{suite.description}</p>
+            </Link>
+          ))}
         </div>
+      </section>
+
+      <section id="blog" className="ed-section">
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="n-h2">Blog</h2>
+          <Link href="/blog" className="n-link text-sm">All posts →</Link>
+        </div>
+        <div className="ed-posts">
+          {posts.slice(0, 4).map((post) => (
+            <Link key={post.slug} href={`/blog/${post.slug}`} className="ed-post" aria-label={post.title}>
+              <BlogCover title={post.title} category={post.category} slug={post.slug} className="blog-cover--thumb" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium">{post.title}</span>
+                <span className="line-clamp-2 text-[13px] text-[var(--ink-2)]">{post.excerpt}</span>
+              </span>
+              <ArrowRight size={16} className="ed-go" aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {testimonials.length ? (
+        <section id="reviews" className="ed-section">
+          <h2 className="n-h2">Client words</h2>
+          <div className="ed-reviews">
+            <div className="ed-track">
+              {[...testimonials, ...testimonials].map((review, index) => (
+                <figure key={index} className="ed-review" aria-hidden={index >= testimonials.length}>
+                  <blockquote className="text-[15px] leading-relaxed">{review.review}</blockquote>
+                  <figcaption className="leading-tight">
+                    <b className="block text-[15px] font-semibold">{review.name}</b>
+                    <small className="text-[var(--ink-2)]">{review.company}</small>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="ed-section">
+        <h2 className="n-h2 mb-5">Common questions</h2>
+        <FaqRows items={faqItems} />
       </section>
     </div>
   );

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { SERVICES_CACHE_TAG } from "@/lib/data";
 import { db } from "@/db";
 import { services, subServices } from "@/db/schema";
@@ -39,7 +39,7 @@ export async function GET() {
       return NextResponse.json(withSubs);
     } catch (err) {
       console.error("Fallback error:", err);
-      return NextResponse.json([]);
+      return NextResponse.json({ error: "Failed to fetch services" }, { status: 503 });
     }
   }
 }
@@ -69,7 +69,8 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    revalidateTag(SERVICES_CACHE_TAG, "max");
+    revalidateTag(SERVICES_CACHE_TAG, { expire: 0 });
+    revalidatePath("/", "layout");
     return NextResponse.json(service, { status: 201 });
   } catch (error) {
     if (error instanceof AdminValidationError) return NextResponse.json({ error: error.message }, { status: 400 });

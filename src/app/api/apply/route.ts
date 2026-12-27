@@ -9,6 +9,7 @@ import {
   checkRateLimit,
   cleanText,
   InvalidJsonError,
+  RateLimitUnavailableError,
   isSafeHttpUrl,
   isValidEmail,
   readJsonBody,
@@ -135,6 +136,7 @@ export async function POST(request: Request) {
       return NextResponse.json({
         message: "Your application has been saved successfully. Email notifications are currently unavailable.",
         applicationId: application.id,
+        emailSent: false,
       });
     }
 
@@ -174,19 +176,24 @@ export async function POST(request: Request) {
       if (!userResult.ok) console.error("Application confirmation email error:", userResult.status);
 
       return NextResponse.json({
-        message: "Your application and CV have been successfully submitted!",
+        message: adminResult.ok && userResult.ok
+          ? "Your application and CV have been successfully submitted. Email notifications were sent."
+          : "Your application and CV have been saved. Email notifications could not be fully delivered.",
         applicationId: application.id,
         emailSent: adminResult.ok && userResult.ok,
       });
     } catch (emailError) {
       console.error("Application saved, but email notification failed:", emailError);
       return NextResponse.json({
-        message: "Your application and CV have been successfully submitted!",
+        message: "Your application and CV have been saved. Email notifications could not be delivered.",
         applicationId: application.id,
         emailSent: false,
       });
     }
   } catch (error) {
+    if (error instanceof RateLimitUnavailableError) {
+      return NextResponse.json({ message: "The service is temporarily unavailable. Please try again later." }, { status: 503 });
+    }
     if (error instanceof RequestBodyTooLargeError) {
       return NextResponse.json({ message: "Application payload is too large." }, { status: 413 });
     }

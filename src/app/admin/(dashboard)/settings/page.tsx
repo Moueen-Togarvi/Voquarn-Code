@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Loader2, Save } from "lucide-react";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
@@ -21,22 +21,22 @@ export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<Record<string, string>>(defaultSettings);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
-  const fetchSettings = useCallback(async () => {
-    try {
-      const res = await fetch("/api/admin/settings");
-      if (res.ok) {
+  useEffect(() => {
+    fetch("/api/admin/settings")
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Failed to load settings");
         const data = await res.json();
         setSettings({ ...defaultSettings, ...data });
-      }
-    } finally {
-      setLoading(false);
-    }
+        setLoadError(false);
+      })
+      .catch(() => setLoadError(true))
+      .finally(() => setLoading(false));
   }, []);
 
-  useEffect(() => { fetchSettings(); }, [fetchSettings]);
-
   const handleSave = async () => {
+    if (loadError) return;
     setSaving(true);
     try {
       const res = await fetch("/api/admin/settings", {
@@ -79,10 +79,16 @@ export default function AdminSettingsPage() {
   return (
     <div>
       <AdminPageHeader title="Settings" description="Manage your site information and social links" backHref="/admin" action={
-        <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] disabled:opacity-50 transition-colors">
+        <button onClick={handleSave} disabled={saving || loadError} className="inline-flex items-center gap-2 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] disabled:opacity-50 transition-colors">
           {saving ? <><Loader2 size={16} className="animate-spin" /> Saving...</> : <><Save size={16} /> Save Changes</>}
         </button>
       } />
+
+      {loadError && (
+        <p role="alert" className="mb-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-700 dark:text-red-300">
+          Settings could not be loaded from the database. Saving is disabled until you refresh and the connection works.
+        </p>
+      )}
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Site Info */}
@@ -96,14 +102,14 @@ export default function AdminSettingsPage() {
                   value={settings[field.key] || ""}
                   onChange={(e) => setSettings({ ...settings, [field.key]: e.target.value })}
                   rows={3}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none resize-none"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none resize-none"
                 />
               ) : (
                 <input
                   type="text"
                   value={settings[field.key] || ""}
                   onChange={(e) => setSettings({ ...settings, [field.key]: e.target.value })}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
                 />
               )}
             </div>
@@ -120,7 +126,7 @@ export default function AdminSettingsPage() {
                 type="url"
                 value={settings[field.key] || ""}
                 onChange={(e) => setSettings({ ...settings, [field.key]: e.target.value })}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
               />
             </div>
           ))}

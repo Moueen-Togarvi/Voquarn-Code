@@ -1,12 +1,13 @@
-import type React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { JsonLd } from "@/components/seo/json-ld";
-import { PageIntro } from "@/components/studio/page-intro";
-import { Reveal, RevealLines } from "@/components/studio/reveal";
-import { Btn } from "@/components/studio/buttons";
+import { PageHead } from "@/components/studio/page-head";
+import { SocialIcon } from "@/components/studio/social-icon";
 import { buildMetadata } from "@/lib/metadata";
-import { teamMemberJsonLd } from "@/lib/schema";
-import { getTeamMembers, getSiteSettings } from "@/lib/data";
+import { personJsonLd, teamMemberJsonLd } from "@/lib/schema";
+import { getTeamMembers, getSiteSettings, localPreview } from "@/lib/data";
 
 const pageTitle = "Voquarn Code Team | Engineering, Design & Growth Leadership";
 const pageDescription =
@@ -26,51 +27,96 @@ export const metadata = buildMetadata(
   },
 );
 
-// Regenerated hourly so admin edits to team members reach the live site
-// without a redeploy.
 export const revalidate = 3600;
+
+const teamArt = [
+  "/images/team/engineering.webp",
+  "/images/team/design.webp",
+  "/images/team/client.webp",
+];
 
 export default async function TeamPage() {
   const [members, site] = await Promise.all([getTeamMembers(), getSiteSettings()]);
+  const otherMembers = members.filter((member) => !/^moueen\s+togarvi$/i.test(member.name.trim()));
 
   return (
-    <>
+    <div className="n-wrap team-page">
       <PageStructuredData path="/team" name={pageTitle} description={pageDescription} type="AboutPage" />
-      {members.length > 0 && <JsonLd data={members.map(teamMemberJsonLd)} />}
-      <PageIntro
-        eyebrow="Team"
-        title={["Small team,", "senior hands."]}
-        intro="No layers of managers. The people you talk to are the people who design, architect and ship your system."
+      <JsonLd data={[
+        personJsonLd({
+          name: "Moueen Togarvi",
+          jobTitle: "Founder and Chief Executive Officer",
+          description: "Leading the thinking, engineering and delivery behind Voquarn Code.",
+          path: "/ceo",
+        }),
+        ...otherMembers.map(teamMemberJsonLd),
+      ]} />
+      <PageHead
+        title="Team"
+        intro={localPreview
+          ? "Meet the founder and explore sample team roles in this local preview."
+          : "Small team, senior hands. The people you talk to are the people who build it."}
       />
 
-      {members.length > 0 ? (
-        <section className="n-wrap pb-10 md:pb-14">
-          <ul className="border-b border-[var(--line)]">
-            {members.map((member, index) => (
-              <li
-                key={member.name}
-                data-reveal=""
-                style={{ "--reveal-delay": `${Math.min(index, 5) * 0.05}s` } as React.CSSProperties}
-                className="grid gap-4 border-t border-[var(--line)] py-8 md:grid-cols-12 md:gap-8 md:py-10"
-              >
-                <div className="md:col-span-5">
-                  <h2 className="n-h3">{member.name}</h2>
-                  <p className="mt-2 text-[14px] text-[var(--ink-2)]">{member.role}</p>
+      <article className="team-founder" aria-labelledby="team-founder-title">
+        <div className="team-founder__main">
+          <span className="team-founder__portrait" role="img" aria-label="Portrait of Moueen Togarvi" tabIndex={0}>
+            <Image
+              src="/images/team/moueen-togarvi.png"
+              alt=""
+              fill
+              priority
+              sizes="116px"
+            />
+            <span className="team-founder__tooltip" aria-hidden="true">Founder &amp; CEO</span>
+          </span>
+          <div className="team-founder__copy">
+            <h2 id="team-founder-title">Moueen Togarvi.</h2>
+            <p className="team-founder__description">Leading the thinking, engineering and delivery behind Voquarn Code.</p>
+            <div className="team-founder__actions">
+              <Link href="/ceo" className="team-founder__link">
+                Meet the founder <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+              <nav className="team-founder__socials" aria-label="Moueen Togarvi social links">
+                <a href={`mailto:${site.email}`} aria-label="Email Moueen Togarvi" title="Email"><SocialIcon name="email" size={16} /></a>
+                <a href={site.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><SocialIcon name="facebook" size={16} /></a>
+                <a href="https://x.com/Moueen_togarvi" target="_blank" rel="noopener noreferrer" aria-label="X" title="X"><SocialIcon name="x" size={16} /></a>
+                <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><SocialIcon name="instagram" size={16} /></a>
+                <a href="https://github.com/Moueen-Togarvi" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><SocialIcon name="github" size={16} /></a>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      {otherMembers.length > 0 ? (
+        <section className="team-list-section" aria-labelledby="team-list-title">
+          <div className="team-list-heading">
+            <h2 id="team-list-title">People behind the work</h2>
+            <span>{localPreview ? "SAMPLE ROLES" : `${otherMembers.length} TEAM MEMBERS`}</span>
+          </div>
+          <ul className="ed-groups team-list">
+            {otherMembers.map((member, index) => (
+              <li key={member.name} className="ed-person team-person">
+                <span className="team-person__visual" aria-hidden="true">
+                  <Image src={teamArt[index % teamArt.length]} alt="" fill sizes="80px" />
+                </span>
+                <div className="team-person__copy">
+                  <h3>{member.name}</h3>
+                  <span>{member.role}</span>
+                  {member.bio ? <p>{member.bio}</p> : null}
                 </div>
-                <div className="md:col-span-5">
-                  {member.bio ? <p className="n-body text-[var(--ink-2)]">{member.bio}</p> : null}
-                </div>
-                <div className="flex flex-wrap gap-x-5 gap-y-1 text-[14px] md:col-span-2 md:flex-col md:items-end">
-                  <a href={member.linkedinUrl || site.socials.linkedin} target="_blank" rel="noreferrer" className="n-link">
-                    LinkedIn
+                <div className="team-person__links">
+                  <a href={member.linkedinUrl || site.socials.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} on LinkedIn`} className="ed-social">
+                    <SocialIcon name="linkedin" />
                   </a>
                   {member.facebookUrl ? (
-                    <a href={member.facebookUrl} target="_blank" rel="noreferrer" className="n-link">
-                      Facebook
+                    <a href={member.facebookUrl} target="_blank" rel="noreferrer" aria-label={`${member.name} on Facebook`} className="ed-social">
+                      <SocialIcon name="facebook" />
                     </a>
                   ) : null}
-                  <a href={`mailto:${member.email || site.email}`} className="n-link">
-                    Email
+                  <a href={`mailto:${member.email || site.email}`} aria-label={`Email ${member.name}`} className="ed-social">
+                    <SocialIcon name="email" />
                   </a>
                 </div>
               </li>
@@ -79,22 +125,9 @@ export default async function TeamPage() {
         </section>
       ) : null}
 
-      <section className="border-t border-[var(--line)] py-10 md:py-14">
-        <div className="n-wrap grid gap-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-8">
-            <Reveal as="p" className="n-label mb-6" variant="fade">
-              Open positions
-            </Reveal>
-            <RevealLines as="h2" className="n-h2 max-w-[14ch]" lines={["Want to build", "with us?"]} />
-            <Reveal as="p" className="n-lead mt-6 max-w-xl text-[var(--ink-2)]" delay={0.1}>
-              Browse open roles or send a spontaneous application. We make decisions within 48 hours.
-            </Reveal>
-          </div>
-          <Reveal className="md:col-span-4 md:text-right" delay={0.2}>
-            <Btn href="/careers">View open roles</Btn>
-          </Reveal>
-        </div>
-      </section>
-    </>
+      <p className="team-careers-link">
+        Want to build with us? <Link href="/careers" className="n-link text-[var(--ink)]">{localPreview ? "Explore sample roles" : "See open roles"} →</Link>
+      </p>
+    </div>
   );
 }

@@ -24,13 +24,11 @@ const categoryOptions = [
   "Web Development",
   "App Development",
   "SaaS Applications",
+  "AI & Automation",
   "CRM & Management Systems",
   "Graphic Design",
   "Something else",
 ];
-
-// Must stay in sync with the `priorities` allow-list in src/app/api/contact/route.ts.
-const priorityOptions = ["Normal", "High", "Urgent"];
 
 const MESSAGE_LIMIT = 5000;
 
@@ -58,10 +56,10 @@ function validate(form: typeof initialState): FieldErrors {
 }
 
 const fieldClass =
-  "h-12 rounded-none border-0 border-b border-[var(--line)] bg-transparent px-0 text-[15px] text-[var(--ink)] shadow-none placeholder:text-[var(--ink-3)] focus-visible:border-[var(--ink)] focus-visible:ring-0";
+  "h-10 rounded-[8px] border border-[var(--line)] bg-[var(--card-bg)] px-3 text-[13px] text-[var(--ink)] shadow-none placeholder:text-[var(--ink-3)] focus-visible:border-[var(--ink)] focus-visible:ring-0";
 const invalidClass = "border-red-500/70 focus-visible:border-red-500 focus-visible:ring-red-500/20";
 const errorClass = "mt-1 text-[11px] font-semibold text-red-500";
-const srLabel = "sr-only";
+const srLabel = "mb-1.5 block text-[11px] font-medium text-[var(--ink-2)]";
 
 export function ContactForm({ suiteTitle, estimate }: { suiteTitle?: string; estimate?: string | null }) {
   const [form, setForm] = useState(() => suiteTitle ? {
@@ -120,15 +118,7 @@ export function ContactForm({ suiteTitle, estimate }: { suiteTitle?: string; est
   }
 
   return (
-    <div className="overflow-hidden border-t border-[var(--ink)]">
-      <header className="flex items-end justify-between gap-6 py-6">
-        <div>
-          <p className="n-label">Project inquiry</p>
-          <h2 className="mt-1 text-[1.6rem] font-medium leading-tight tracking-[-0.035em]">Tell us about your project</h2>
-        </div>
-        <p className="hidden shrink-0 text-[12px] text-[var(--ink-2)] sm:block">Reply within 24 hours</p>
-      </header>
-
+    <div className="overflow-hidden">
       {status === "success" ? (
         <div className="py-12">
           {/* Mounted only by this branch, so it fires once per accepted inquiry. */}
@@ -150,7 +140,7 @@ export function ContactForm({ suiteTitle, estimate }: { suiteTitle?: string; est
           </Button>
         </div>
       ) : (
-        <form className="space-y-3 py-5" onSubmit={handleSubmit} noValidate>
+        <form className="space-y-2.5 pt-3" onSubmit={handleSubmit} noValidate>
           <div className="sr-only" aria-hidden="true">
             <Label htmlFor="contact-company-website">Company website</Label>
             <Input
@@ -199,7 +189,7 @@ export function ContactForm({ suiteTitle, estimate }: { suiteTitle?: string; est
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-[1fr_9rem]">
+          <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <Label htmlFor="contact-service" className={srLabel}>Category</Label>
               <Select value={form.service} onValueChange={(service) => update("service", service)}>
@@ -221,34 +211,20 @@ export function ContactForm({ suiteTitle, estimate }: { suiteTitle?: string; est
               {errors.service ? <p id="contact-service-error" className={errorClass}>{errors.service}</p> : null}
             </div>
             <div>
-              <Label htmlFor="contact-priority" className={srLabel}>Priority</Label>
-              <Select value={form.priority} onValueChange={(priority) => update("priority", priority)}>
-                <SelectTrigger id="contact-priority" className={`w-full ${fieldClass}`}>
-                  <SelectValue placeholder="Priority" />
-                </SelectTrigger>
-                <SelectContent position="popper">
-                  {priorityOptions.map((priority) => (
-                    <SelectItem key={priority} value={priority}>{priority}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Label htmlFor="contact-subject" className={srLabel}>Subject</Label>
+              <Input
+                id="contact-subject"
+                name="subject"
+                maxLength={150}
+                value={form.subject}
+                onChange={(event) => update("subject", event.target.value)}
+                aria-invalid={Boolean(errors.subject)}
+                aria-describedby={errors.subject ? "contact-subject-error" : undefined}
+                className={`${fieldClass} ${errors.subject ? invalidClass : ""}`}
+                placeholder="What do you need?"
+              />
+              {errors.subject ? <p id="contact-subject-error" className={errorClass}>{errors.subject}</p> : null}
             </div>
-          </div>
-
-          <div>
-            <Label htmlFor="contact-subject" className={srLabel}>Subject</Label>
-            <Input
-              id="contact-subject"
-              name="subject"
-              maxLength={150}
-              value={form.subject}
-              onChange={(event) => update("subject", event.target.value)}
-              aria-invalid={Boolean(errors.subject)}
-              aria-describedby={errors.subject ? "contact-subject-error" : undefined}
-              className={`${fieldClass} ${errors.subject ? invalidClass : ""}`}
-              placeholder="Subject"
-            />
-            {errors.subject ? <p id="contact-subject-error" className={errorClass}>{errors.subject}</p> : null}
           </div>
 
           <div>
@@ -256,13 +232,13 @@ export function ContactForm({ suiteTitle, estimate }: { suiteTitle?: string; est
             <Textarea
               id="contact-message"
               name="message"
-              rows={6}
+              rows={3}
               maxLength={MESSAGE_LIMIT}
               value={form.message}
               onChange={(event) => update("message", event.target.value)}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? "contact-message-error" : undefined}
-              className={`min-h-[150px] resize-y rounded-none border-0 border-b border-[var(--line)] bg-transparent px-0 py-3 text-[15px] text-[var(--ink)] shadow-none placeholder:text-[var(--ink-3)] focus-visible:border-[var(--ink)] focus-visible:ring-0 ${errors.message ? invalidClass : ""}`}
+              className={`min-h-[72px] resize-y rounded-[8px] border border-[var(--line)] bg-[var(--card-bg)] px-3 py-2.5 text-[13px] text-[var(--ink)] shadow-none placeholder:text-[var(--ink-3)] focus-visible:border-[var(--ink)] focus-visible:ring-0 ${errors.message ? invalidClass : ""}`}
               placeholder="Describe your project — goals, timeline, and budget range."
             />
             {errors.message ? <p id="contact-message-error" className={errorClass}>{errors.message}</p> : null}
@@ -271,7 +247,7 @@ export function ContactForm({ suiteTitle, estimate }: { suiteTitle?: string; est
           <Button
             type="submit"
             disabled={status === "loading"}
-            className="h-12 w-full rounded-[3px] bg-[var(--ink)] text-[15px] font-medium text-[var(--ground)] transition-colors duration-500 hover:bg-[var(--accent-from)]"
+            className="h-10 w-full rounded-[8px] bg-[var(--ink)] text-[13px] font-medium text-[var(--ground)] transition-colors duration-500 hover:bg-[var(--accent-from)]"
           >
             {status === "loading" ? (
               <LoaderCircle className="animate-spin" aria-hidden="true" />
@@ -281,19 +257,14 @@ export function ContactForm({ suiteTitle, estimate }: { suiteTitle?: string; est
             {status === "loading" ? "Sending..." : "Send Message"}
           </Button>
 
-          <p
-            aria-live="polite"
-            className={`text-center text-[12px] ${status === "error" ? "text-red-600" : "text-[var(--ink-2)]"}`}
-          >
-            {feedback || "No spam — your details are only used to reply to this inquiry."}
-          </p>
+          {feedback ? (
+            <p aria-live="polite" className={`text-center text-[12px] ${status === "error" ? "text-red-600" : "text-[var(--ink-2)]"}`}>
+              {feedback}
+            </p>
+          ) : null}
         </form>
       )}
 
-      <p className="border-t border-[var(--border)] py-5 text-sm text-[var(--ink-2)]">
-        For a software demo, tell us which tasks you want to see, how many people will use the system
-        and what you use today. Leave out personal, patient and customer records.
-      </p>
     </div>
   );
 }

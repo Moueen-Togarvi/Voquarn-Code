@@ -41,7 +41,7 @@ export default function AdminPortfolioPage() {
         description={`${items.length} item${items.length !== 1 ? "s" : ""} total`}
         backHref="/admin"
         action={
-          <Link href="/admin/portfolio/new" className="inline-flex items-center gap-2 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] transition-colors">
+          <Link href="/admin/portfolio/new" className="inline-flex items-center gap-2 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] transition-colors">
             <Plus size={16} /> Add Item
           </Link>
         }
@@ -49,7 +49,7 @@ export default function AdminPortfolioPage() {
 
       <div className="relative mb-6 max-w-sm">
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted)]" />
-        <input type="text" placeholder="Search portfolio..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] py-2.5 pl-10 pr-4 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+        <input type="text" placeholder="Search portfolio..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] py-2.5 pl-10 pr-4 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
       </div>
 
       {loading ? (
@@ -58,7 +58,7 @@ export default function AdminPortfolioPage() {
         <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--panel)] py-20 text-center">
           <Briefcase size={40} className="text-[var(--muted)] mb-3" />
           <p className="text-[var(--foreground)] font-medium">{search ? "No items found" : "No portfolio items yet"}</p>
-          {!search && <Link href="/admin/portfolio/new" className="mt-3 text-sm text-[#ff5400] hover:underline">Add your first item</Link>}
+          {!search && <Link href="/admin/portfolio/new" className="mt-3 text-sm text-[#3b82f6] hover:underline">Add your first item</Link>}
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

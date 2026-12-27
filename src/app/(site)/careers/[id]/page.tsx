@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getJobOpenings } from "@/lib/data";
+import { getJobOpenings, localPreview } from "@/lib/data";
 import { buildMetadata } from "@/lib/metadata";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { PageIntro, Section } from "@/components/studio/page-intro";
@@ -28,7 +28,11 @@ export default async function Job(props:Props) {
     <Section label="About the role">
       <p className="n-body max-w-3xl whitespace-pre-line">{j.description}</p>
       <p className="my-8">{j.tags.join(" · ")}</p>
-      <div className="flex flex-wrap items-center gap-6"><Btn href={"/careers#job-" + j.id}>View application form</Btn><ULink href="/careers">All openings</ULink></div>
+      {localPreview ? (
+        <p className="text-sm text-[var(--ink-2)]">Sample role for local preview. Applications are disabled. <ULink href="/careers">All sample roles</ULink></p>
+      ) : (
+        <div className="flex flex-wrap items-center gap-6"><Btn href={"/careers#job-" + j.id}>View application form</Btn><ULink href="/careers">All openings</ULink></div>
+      )}
     </Section>
   </>;
 }

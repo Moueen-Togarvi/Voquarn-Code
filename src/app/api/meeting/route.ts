@@ -6,6 +6,7 @@ import {
   checkRateLimit,
   cleanText,
   InvalidJsonError,
+  RateLimitUnavailableError,
   isValidEmail,
   readJsonBody,
   RequestBodyTooLargeError,
@@ -157,9 +158,10 @@ export async function POST(request: Request) {
     };
 
     if (!resendApiKey) {
-      return NextResponse.json({
-        message: "Request received. Email delivery is temporarily unavailable.",
-      });
+      return NextResponse.json(
+        { message: "Email delivery is temporarily unavailable. Please try again later." },
+        { status: 503 },
+      );
     }
 
     const adminResult = await sendResendEmail(resendApiKey, {
@@ -191,6 +193,9 @@ export async function POST(request: Request) {
       message: "We received your preferred slot and will confirm it by email shortly.",
     });
   } catch (error) {
+    if (error instanceof RateLimitUnavailableError) {
+      return NextResponse.json({ message: "The service is temporarily unavailable. Please try again later." }, { status: 503 });
+    }
     if (error instanceof RequestBodyTooLargeError) {
       return NextResponse.json({ message: "Meeting request is too large." }, { status: 413 });
     }

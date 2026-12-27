@@ -29,8 +29,7 @@ const pageKeywords = [
 // Regenerated hourly so new/edited posts reach the live site without a redeploy.
 export const revalidate = 3600;
 
-// Kept a multiple of 3 so the card grid always fills complete rows.
-const GRID_PAGE_SIZE = 12;
+const PAGE_SIZE = 12;
 
 type BlogPageProps = {
   searchParams: Promise<{
@@ -65,24 +64,9 @@ async function getBlogPageData(searchParams: BlogPageProps["searchParams"]) {
         return matchesQuery && matchesTopic;
       })
     : posts;
-  // BlogExplorer pulls post 0 out as a large "featured" card on page 1 (but
-  // only when nothing is filtered — see its own isFiltering check), which
-  // otherwise leaves 11 posts for a 3-column grid and a half-empty last row.
-  // Give that page one extra post so the remaining grid count stays a
-  // multiple of 3; every other page keeps the plain 12-per-page split.
-  const firstPageSize = isFiltering ? GRID_PAGE_SIZE : GRID_PAGE_SIZE + 1;
-  const totalPages =
-    filteredPosts.length <= firstPageSize
-      ? 1
-      : 1 + Math.ceil((filteredPosts.length - firstPageSize) / GRID_PAGE_SIZE);
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE));
   if (currentPage > totalPages) notFound();
-  const pagePosts =
-    currentPage === 1
-      ? filteredPosts.slice(0, firstPageSize)
-      : filteredPosts.slice(
-          firstPageSize + (currentPage - 2) * GRID_PAGE_SIZE,
-          firstPageSize + (currentPage - 1) * GRID_PAGE_SIZE,
-        );
+  const pagePosts = filteredPosts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   return { query, requestedTopic, activeTopic, currentPage, totalPages, pagePosts, totalPosts: filteredPosts.length };
 }
 

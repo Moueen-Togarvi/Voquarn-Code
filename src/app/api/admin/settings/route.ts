@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { db } from "@/db";
 import { siteSettings } from "@/db/schema";
 import { auth, isAdminSession } from "@/lib/auth";
@@ -37,7 +37,7 @@ export async function GET() {
     return NextResponse.json(result);
   } catch (error) {
     console.error("GET /api/admin/settings error:", error);
-    return NextResponse.json({}, { status: 200 });
+    return NextResponse.json({ error: "Settings are temporarily unavailable" }, { status: 503 });
   }
 }
 
@@ -73,7 +73,8 @@ export async function PUT(req: NextRequest) {
 
     // The public layout reads these through a tagged cache, so drop it here
     // instead of leaving the old values up for the rest of the hour.
-    revalidateTag(SITE_SETTINGS_CACHE_TAG, "max");
+    revalidateTag(SITE_SETTINGS_CACHE_TAG, { expire: 0 });
+    revalidatePath("/", "layout");
 
     return NextResponse.json({ success: true });
   } catch (error) {

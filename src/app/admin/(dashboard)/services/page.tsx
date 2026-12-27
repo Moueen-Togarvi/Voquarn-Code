@@ -48,7 +48,7 @@ export default function AdminServicesPage() {
         action={
           <Link
             href="/admin/services/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] transition-colors"
           >
             <Plus size={16} />
             Add Service
@@ -63,7 +63,7 @@ export default function AdminServicesPage() {
           placeholder="Search services..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] py-2.5 pl-10 pr-4 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+          className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] py-2.5 pl-10 pr-4 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
         />
       </div>
 
@@ -76,7 +76,7 @@ export default function AdminServicesPage() {
             {search ? "No services found" : "No services yet"}
           </p>
           {!search && (
-            <Link href="/admin/services/new" className="mt-3 text-sm text-[#ff5400] hover:underline">
+            <Link href="/admin/services/new" className="mt-3 text-sm text-[#3b82f6] hover:underline">
               Add your first service
             </Link>
           )}
@@ -89,7 +89,7 @@ export default function AdminServicesPage() {
               className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-5"
             >
               <div className="flex items-start justify-between">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff5400]/10 text-[#ff5400]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3b82f6]/10 text-[#3b82f6]">
                   <Globe size={20} />
                 </div>
                 <div className="flex items-center gap-1">

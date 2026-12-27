@@ -6,6 +6,7 @@ import {
   checkRateLimit,
   cleanText,
   InvalidJsonError,
+  RateLimitUnavailableError,
   isValidEmail,
   readJsonBody,
   RequestBodyTooLargeError,
@@ -102,6 +103,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ message: "Inquiry sent successfully. We will get back to you shortly." });
   } catch (error) {
+    if (error instanceof RateLimitUnavailableError) {
+      return NextResponse.json({ message: "The service is temporarily unavailable. Please try again later." }, { status: 503 });
+    }
     if (error instanceof RequestBodyTooLargeError) {
       return NextResponse.json({ message: "Inquiry is too large." }, { status: 413 });
     }

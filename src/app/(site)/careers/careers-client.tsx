@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { PageIntro } from "@/components/studio/page-intro";
+import { PageHead } from "@/components/studio/page-head";
 import { X, Upload, Loader2 } from "lucide-react";
 import type { JobOpening } from "@/lib/site-data";
 import { trackSubmitApplication } from "@/lib/pixels";
 import { ConfettiBurst } from "@/components/ui/confetti-burst";
 
-export function CareersClient({ jobs }: { jobs: JobOpening[] }) {
+export function CareersClient({ jobs, preview = false }: { jobs: JobOpening[]; preview?: boolean }) {
   const departments = ["All", ...Array.from(new Set(jobs.map((r) => r.department)))];
   const [search, setSearch] = useState("");
   const [activeTag, setActiveTag] = useState("All");
@@ -202,7 +202,7 @@ export function CareersClient({ jobs }: { jobs: JobOpening[] }) {
 
       if (response.ok) {
         setSubmitStatus("success");
-        setSubmitMsg("Application and CV successfully submitted!");
+        setSubmitMsg(data.message || "Application and CV successfully submitted!");
         trackSubmitApplication({ content_name: "career_application" });
       } else {
         setSubmitStatus("error");
@@ -218,145 +218,87 @@ export function CareersClient({ jobs }: { jobs: JobOpening[] }) {
 
   return (
     <>
-      <PageIntro
-        eyebrow="Careers"
-        title={["Do your best work,", "minus the bureaucracy."]}
-        intro="We look for practitioners who take pride in their craft. No endless meetings, no office politics, just disciplined execution and shipping."
-      />
+      <div className="n-wrap">
+        <PageHead title="Careers" intro={preview ? "Example roles for layout preview. These are not active openings." : "Do your best work, minus the bureaucracy. We decide within 48 hours."} />
 
-      <section className="n-wrap pb-10 md:pb-14">
-        <div className="flex flex-col gap-6 border-b border-[var(--line)] pb-5 md:flex-row md:items-end md:justify-between">
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[14px]" role="group" aria-label="Filter by department">
-            {departments.map((dept) => (
-              <button
-                key={dept}
-                type="button"
-                aria-pressed={activeTag === dept}
-                onClick={() => setActiveTag(dept)}
-                className={`relative py-1 transition-colors ${activeTag === dept ? "text-[var(--ink)]" : "text-[var(--ink-2)] hover:text-[var(--ink)]"}`}
-              >
-                {dept}
-                {activeTag === dept ? <span aria-hidden="true" className="absolute inset-x-0 -bottom-[21px] h-[2px] bg-[image:var(--accent-gradient)]" /> : null}
-              </button>
-            ))}
-          </div>
-          <div className="relative w-full md:max-w-xs">
-            <label htmlFor="careers-search" className="sr-only">
-              Search roles
-            </label>
+        {jobs.length > 0 ? (
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+            <div className="ed-seg flex flex-wrap gap-1" role="group" aria-label="Filter by department">
+              {departments.map((dept) => (
+                <button key={dept} type="button" aria-pressed={activeTag === dept} onClick={() => setActiveTag(dept)}>
+                  {dept}
+                </button>
+              ))}
+            </div>
             <input
-              id="careers-search"
-              type="text"
-              placeholder="Search roles, skills, departments"
+              type="search"
+              aria-label="Search roles"
+              placeholder="Search roles"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="h-10 w-full border-0 border-b border-[var(--ink)] bg-transparent pr-8 text-[15px] outline-none placeholder:text-[var(--ink-3)]"
+              className="ed-input sm:!w-56"
             />
-            {search ? (
-              <button
-                type="button"
-                onClick={() => setSearch("")}
-                aria-label="Clear search"
-                className="absolute right-0 top-1/2 -translate-y-1/2 text-[var(--ink-2)] hover:text-[var(--ink)]"
-              >
-                <X className="size-4" />
-              </button>
-            ) : null}
           </div>
-        </div>
+        ) : null}
 
-        <div className="mt-10 flex items-baseline justify-between gap-4">
-          <h2 className="n-label">
-            Open positions ({filtered.length})
-          </h2>
-          <p className="text-[13px] text-[var(--ink-2)]">48-hour interview process</p>
-        </div>
-
-        {filtered.length === 0 ? (
-          <div className="border-t border-[var(--line)] py-16 mt-4">
-            <p className="n-h4">No roles found</p>
-            <p className="n-body mt-2 text-[var(--ink-2)]">Try a different search or filter.</p>
-          </div>
-        ) : (
-          <ul className="mt-4 border-b border-[var(--line)]">
+        {filtered.length > 0 ? (
+          <ul className="ed-groups !mt-4">
             {filtered.map((role) => (
               <li
                 key={role.id}
                 id={`job-${role.id}`}
-                className={`grid scroll-mt-32 gap-6 border-t border-[var(--line)] py-8 transition-colors duration-700 md:grid-cols-12 md:gap-8 md:py-10 ${highlightedRoleId === role.id ? "bg-[var(--ground-2)]" : ""}`}
+                className={`ed-person scroll-mt-32 transition-colors duration-700 ${highlightedRoleId === role.id ? "bg-[var(--ground-2)]" : ""}`}
               >
-                <div className="md:col-span-7">
-                  <p className="n-label">
-                    {role.department} / {role.location} / {role.type}
+                <div className="min-w-0 flex-1">
+                  <h2 className="font-medium"><Link href={`/careers/${role.id}`} className="hover:underline">{role.title}</Link></h2>
+                  <p className="mt-0.5 text-sm text-[var(--ink-2)]">
+                    {[role.department, role.location, role.type, role.salary].filter(Boolean).join(" · ")}
                   </p>
-                  <h3 className="n-h3 mt-3"><Link href={`/careers/${role.id}`}>{role.title}</Link></h3>
-                  <p className="n-body mt-4 max-w-2xl text-[var(--ink-2)]">{role.description}</p>
-                  {role.tags.length ? (
-                    <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-[var(--ink-2)]">
-                      {role.tags.map((t) => (
-                        <span key={t}>{t}</span>
-                      ))}
-                    </p>
-                  ) : null}
                 </div>
-                <div className="flex flex-col gap-5 md:col-span-4 md:col-start-9 md:items-end md:text-right">
-                  <p className="text-[1.15rem] tracking-[-0.02em]">{role.salary}</p>
-                  <div className="flex items-center gap-6">
+                {preview ? (
+                  <span className="text-xs text-[var(--ink-2)]">Sample role · applications disabled</span>
+                ) : (
+                  <>
+                    <button type="button" onClick={() => handleShareRole(role)} aria-label={`Share ${role.title} role`} className="n-link text-sm">
+                      {copiedRoleId === role.id ? "Link copied" : "Share"}
+                    </button>
                     <button
                       type="button"
                       onClick={() => {
                         setSelectedRole(role.title);
                         resetForm();
                       }}
-                      className="n-btn"
+                      className="ed-btn ed-btn--primary"
                     >
-                      <span className="n-btn__roll">
-                        <span>Apply for role</span>
-                        <span aria-hidden="true">Apply for role</span>
-                      </span>
+                      Apply
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => handleShareRole(role)}
-                      aria-label={`Share ${role.title} role`}
-                      className="n-link text-[14px]"
-                    >
-                      {copiedRoleId === role.id ? "Link copied" : "Share"}
-                    </button>
-                  </div>
-                </div>
+                  </>
+                )}
               </li>
             ))}
           </ul>
+        ) : (
+          <p className="mt-9 border-t border-[var(--line)] pt-6 font-medium">
+            {jobs.length ? "No roles match that search." : "No open roles right now."}
+          </p>
         )}
-      </section>
 
-      <section className="border-t border-[var(--line)] py-10 md:py-14">
-        <div className="n-wrap grid gap-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-8">
-            <p className="n-label mb-6">Spontaneous application</p>
-            <h2 className="n-h2 max-w-[16ch]">Don&rsquo;t see your role listed?</h2>
-            <p className="n-lead mt-6 max-w-xl text-[var(--ink-2)]">
-              Send your GitHub, Figma portfolio or past project links. If your work is exceptional, we will make room for you.
-            </p>
-          </div>
-          <div className="md:col-span-4 md:text-right">
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedRole("Spontaneous Application / General Talent");
-                resetForm();
-              }}
-              className="n-btn"
-            >
-              <span className="n-btn__roll">
-                <span>Send your portfolio</span>
-                <span aria-hidden="true">Send your portfolio</span>
-              </span>
-            </button>
-          </div>
-        </div>
-      </section>
+        {!preview ? <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <p className="max-w-md text-[15px] text-[var(--ink-2)]">
+            Nothing that fits? Send your GitHub, Figma or past work. If it is exceptional, we will make room.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedRole("Spontaneous Application / General Talent");
+              resetForm();
+            }}
+            className="ed-btn"
+          >
+            Send your portfolio
+          </button>
+        </div> : null}
+      </div>
 
       {/* Apply modal: portalled to <body> so it always sits above the header. */}
       {selectedRole
@@ -405,6 +347,7 @@ export function CareersClient({ jobs }: { jobs: JobOpening[] }) {
                       <p className="n-body mt-5 max-w-sm text-[var(--ink-2)]">
                         We have your CV for the <span className="text-[var(--ink)]">{selectedRole}</span> role. Interview decisions are made within 48 hours.
                       </p>
+                      <p role="status" className="n-body mt-3 max-w-sm text-[var(--ink-2)]">{submitMsg}</p>
                       <button
                         type="button"
                         onClick={() => {
@@ -435,26 +378,26 @@ export function CareersClient({ jobs }: { jobs: JobOpening[] }) {
                       <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
                         <div>
                           <label htmlFor="apply-name" className="mb-1 block text-[12px] font-semibold text-[var(--ink)]">Full name *</label>
-                          <input id="apply-name" type="text" required autoComplete="name" placeholder="Your name" value={applicantName} onChange={(e) => setApplicantName(e.target.value)} className="h-10 w-full rounded-[4px] border border-[rgba(18,18,18,0.22)] bg-white px-3 text-[14px] text-[var(--ink)] outline-none transition-colors placeholder:text-[rgba(18,18,18,0.55)] focus:border-[var(--ink)]" />
+                          <input id="apply-name" type="text" required autoComplete="name" placeholder="Your name" value={applicantName} onChange={(e) => setApplicantName(e.target.value)} className="h-10 w-full rounded-[4px] border border-[color-mix(in_srgb,var(--ink)_22%,transparent)] bg-[var(--card-bg)] px-3 text-[14px] text-[var(--ink)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--ink)_55%,transparent)] focus:border-[var(--ink)]" />
                         </div>
                         <div>
                           <label htmlFor="apply-email" className="mb-1 block text-[12px] font-semibold text-[var(--ink)]">Email *</label>
-                          <input id="apply-email" type="email" required autoComplete="email" placeholder="you@example.com" value={applicantEmail} onChange={(e) => setApplicantEmail(e.target.value)} className="h-10 w-full rounded-[4px] border border-[rgba(18,18,18,0.22)] bg-white px-3 text-[14px] text-[var(--ink)] outline-none transition-colors placeholder:text-[rgba(18,18,18,0.55)] focus:border-[var(--ink)]" />
+                          <input id="apply-email" type="email" required autoComplete="email" placeholder="you@example.com" value={applicantEmail} onChange={(e) => setApplicantEmail(e.target.value)} className="h-10 w-full rounded-[4px] border border-[color-mix(in_srgb,var(--ink)_22%,transparent)] bg-[var(--card-bg)] px-3 text-[14px] text-[var(--ink)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--ink)_55%,transparent)] focus:border-[var(--ink)]" />
                         </div>
                         <div className="sm:col-span-2">
                           <label htmlFor="apply-phone" className="mb-1 block text-[12px] font-semibold text-[var(--ink)]">WhatsApp number *</label>
-                          <input id="apply-phone" type="tel" required autoComplete="tel" placeholder="+92 3xx xxxxxxx" value={applicantPhone} onChange={(e) => setApplicantPhone(e.target.value)} className="h-10 w-full rounded-[4px] border border-[rgba(18,18,18,0.22)] bg-white px-3 text-[14px] text-[var(--ink)] outline-none transition-colors placeholder:text-[rgba(18,18,18,0.55)] focus:border-[var(--ink)]" />
+                          <input id="apply-phone" type="tel" required autoComplete="tel" placeholder="+92 3xx xxxxxxx" value={applicantPhone} onChange={(e) => setApplicantPhone(e.target.value)} className="h-10 w-full rounded-[4px] border border-[color-mix(in_srgb,var(--ink)_22%,transparent)] bg-[var(--card-bg)] px-3 text-[14px] text-[var(--ink)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--ink)_55%,transparent)] focus:border-[var(--ink)]" />
                         </div>
                         <div>
-                          <label htmlFor="apply-github" className="mb-1 block text-[12px] font-semibold text-[var(--ink)]">GitHub URL <span className="font-normal text-[rgba(18,18,18,0.75)]">(optional)</span></label>
-                          <input id="apply-github" type="url" placeholder="https://github.com/…" value={githubUrl} onChange={(e) => setGithubUrl(e.target.value)} className="h-10 w-full rounded-[4px] border border-[rgba(18,18,18,0.22)] bg-white px-3 text-[14px] text-[var(--ink)] outline-none transition-colors placeholder:text-[rgba(18,18,18,0.55)] focus:border-[var(--ink)]" />
+                          <label htmlFor="apply-github" className="mb-1 block text-[12px] font-semibold text-[var(--ink)]">GitHub URL <span className="font-normal text-[color-mix(in_srgb,var(--ink)_75%,transparent)]">(optional)</span></label>
+                          <input id="apply-github" type="url" placeholder="https://github.com/…" value={githubUrl} onChange={(e) => setGithubUrl(e.target.value)} className="h-10 w-full rounded-[4px] border border-[color-mix(in_srgb,var(--ink)_22%,transparent)] bg-[var(--card-bg)] px-3 text-[14px] text-[var(--ink)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--ink)_55%,transparent)] focus:border-[var(--ink)]" />
                         </div>
                         <div>
-                          <label htmlFor="apply-site" className="mb-1 block text-[12px] font-semibold text-[var(--ink)]">Website <span className="font-normal text-[rgba(18,18,18,0.75)]">(optional)</span></label>
-                          <input id="apply-site" type="url" placeholder="https://…" value={portfolioUrl} onChange={(e) => setPortfolioUrl(e.target.value)} className="h-10 w-full rounded-[4px] border border-[rgba(18,18,18,0.22)] bg-white px-3 text-[14px] text-[var(--ink)] outline-none transition-colors placeholder:text-[rgba(18,18,18,0.55)] focus:border-[var(--ink)]" />
+                          <label htmlFor="apply-site" className="mb-1 block text-[12px] font-semibold text-[var(--ink)]">Website <span className="font-normal text-[color-mix(in_srgb,var(--ink)_75%,transparent)]">(optional)</span></label>
+                          <input id="apply-site" type="url" placeholder="https://…" value={portfolioUrl} onChange={(e) => setPortfolioUrl(e.target.value)} className="h-10 w-full rounded-[4px] border border-[color-mix(in_srgb,var(--ink)_22%,transparent)] bg-[var(--card-bg)] px-3 text-[14px] text-[var(--ink)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--ink)_55%,transparent)] focus:border-[var(--ink)]" />
                         </div>
                         <div className="sm:col-span-2">
-                          <label htmlFor="apply-message" className="mb-1 block text-[12px] font-semibold text-[var(--ink)]">Message <span className="font-normal text-[rgba(18,18,18,0.75)]">(optional)</span></label>
+                          <label htmlFor="apply-message" className="mb-1 block text-[12px] font-semibold text-[var(--ink)]">Message <span className="font-normal text-[color-mix(in_srgb,var(--ink)_75%,transparent)]">(optional)</span></label>
                           <textarea
                             id="apply-message"
                             value={applicationMessage}
@@ -462,14 +405,14 @@ export function CareersClient({ jobs }: { jobs: JobOpening[] }) {
                             maxLength={3000}
                             rows={2}
                             placeholder="Why does this role interest you?"
-                            className="w-full resize-none rounded-[4px] border border-[rgba(18,18,18,0.22)] bg-white px-3 py-2 text-[14px] text-[var(--ink)] outline-none transition-colors placeholder:text-[rgba(18,18,18,0.55)] focus:border-[var(--ink)]"
+                            className="w-full resize-none rounded-[4px] border border-[color-mix(in_srgb,var(--ink)_22%,transparent)] bg-[var(--card-bg)] px-3 py-2 text-[14px] text-[var(--ink)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--ink)_55%,transparent)] focus:border-[var(--ink)]"
                           />
                         </div>
                         <div className="sm:col-span-2">
                           <p className="mb-1 block text-[12px] font-semibold text-[var(--ink)]">CV / resume *</p>
                           <div
                             className={`relative flex items-center gap-4 rounded-[4px] border border-dashed px-4 py-3 transition-colors ${
-                              isReadingFile ? "cursor-wait border-[var(--ink-3)]" : "cursor-pointer border-[var(--ink-3)] hover:border-[var(--ink)] hover:bg-[#f7f6f3]"
+                              isReadingFile ? "cursor-wait border-[var(--ink-3)]" : "cursor-pointer border-[var(--ink-3)] hover:border-[var(--ink)] hover:bg-[var(--ground-2)]"
                             }`}
                           >
                             <input
@@ -492,7 +435,7 @@ export function CareersClient({ jobs }: { jobs: JobOpening[] }) {
                                     ? selectedFile.name
                                     : "Choose a PDF or Word file"}
                               </span>
-                              <span className="block text-[12px] text-[rgba(18,18,18,0.85)]">Max size 5MB</span>
+                              <span className="block text-[12px] text-[color-mix(in_srgb,var(--ink)_85%,transparent)]">Max size 5MB</span>
                             </span>
                           </div>
                         </div>

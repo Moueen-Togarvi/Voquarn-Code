@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { portfolioItems } from "@/db/schema";
 import { auth, isAdminSession } from "@/lib/auth";
@@ -14,7 +15,7 @@ import {
 } from "@/lib/admin-validation";
 
 export async function GET(
-  req: NextRequest,
+  _req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const session = await auth();
@@ -87,6 +88,7 @@ export async function PUT(
       );
     }
 
+    revalidatePath("/", "layout");
     return NextResponse.json(updated);
   } catch (error) {
     if (error instanceof AdminValidationError) return NextResponse.json({ error: error.message }, { status: 400 });
@@ -99,7 +101,7 @@ export async function PUT(
 }
 
 export async function DELETE(
-  req: NextRequest,
+  _req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const session = await auth();
@@ -123,6 +125,7 @@ export async function DELETE(
       );
     }
 
+    revalidatePath("/", "layout");
     return NextResponse.json({ success: true });
   } catch (error) {
     if (error instanceof AdminValidationError) return NextResponse.json({ error: error.message }, { status: 400 });

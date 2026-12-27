@@ -196,7 +196,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
               onChange={(e) => setForm({ ...form, title: e.target.value, ...(!slugEdited ? { slug: slugify(e.target.value) } : {}) })}
               placeholder="Web Development"
               required
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-3 text-base font-medium text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none focus:ring-2 focus:ring-[#ff5400]/20"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-3 text-base font-medium text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none focus:ring-2 focus:ring-[#3b82f6]/20"
             />
           </div>
 
@@ -212,7 +212,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
               placeholder="Service description..."
               rows={3}
               required
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-3 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none focus:ring-2 focus:ring-[#ff5400]/20 resize-none"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-3 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none focus:ring-2 focus:ring-[#3b82f6]/20 resize-none"
             />
           </div>
 
@@ -225,7 +225,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
               <button
                 type="button"
                 onClick={addSubService}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#ff5400]/10 px-3 py-1.5 text-xs font-medium text-[#ff5400] hover:bg-[#ff5400]/20 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#3b82f6]/10 px-3 py-1.5 text-xs font-medium text-[#3b82f6] hover:bg-[#3b82f6]/20 transition-colors"
               >
                 <Plus size={14} />
                 Add
@@ -280,7 +280,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
                         updateSubService(index, "name", e.target.value)
                       }
                       placeholder="Sub-service name (e.g. Basic Website)"
-                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
                     />
                     <textarea
                       value={ss.description}
@@ -289,7 +289,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
                       }
                       placeholder="Description..."
                       rows={2}
-                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none resize-none"
+                      className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none resize-none"
                     />
                     <div className="grid grid-cols-2 gap-3">
                       <div>
@@ -301,7 +301,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
                             updateSubService(index, "pricePkr", e.target.value)
                           }
                           placeholder="10000"
-                          className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                          className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
                         />
                       </div>
                       <div>
@@ -313,7 +313,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
                             updateSubService(index, "priceUsd", e.target.value)
                           }
                           placeholder="35"
-                          className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                          className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -328,7 +328,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
                         }
                         placeholder={"Up to 5 Pages\nSimple animations\nMobile responsive"}
                         rows={3}
-                        className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none resize-none"
+                        className="w-full rounded-lg border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none resize-none"
                       />
                     </div>
                   </div>
@@ -347,7 +347,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -383,7 +383,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
                   setSlugEdited(true);
                 }}
                 placeholder="web-dev"
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
               />
             </div>
             <div className="space-y-2">
@@ -393,7 +393,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
                 value={form.icon}
                 onChange={(e) => setForm({ ...form, icon: e.target.value })}
                 placeholder="globe"
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
               />
             </div>
           </div>
@@ -420,7 +420,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
                   }
                 }}
                 placeholder="Add deliverable..."
-                className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
               />
               <button
                 type="button"
@@ -433,7 +433,7 @@ export function ServiceForm({ serviceId }: { serviceId?: number }) {
                     setDeliverableInput("");
                   }
                 }}
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#ff5400]/10 text-[#ff5400] hover:bg-[#ff5400]/20"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#3b82f6]/10 text-[#3b82f6] hover:bg-[#3b82f6]/20"
               >
                 <Plus size={16} />
               </button>

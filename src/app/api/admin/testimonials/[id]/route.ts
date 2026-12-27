@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { db } from "@/db";
 import { testimonials } from "@/db/schema";
 import { auth, isAdminSession } from "@/lib/auth";
@@ -16,7 +16,8 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     const body = await req.json();
     const [updated] = await db.update(testimonials).set(parseTestimonial(body)).where(eq(testimonials.id, id)).returning();
     if (!updated) return NextResponse.json({ error: "Not found" }, { status: 404 });
-    revalidateTag(TESTIMONIALS_CACHE_TAG, "max");
+    revalidateTag(TESTIMONIALS_CACHE_TAG, { expire: 0 });
+    revalidatePath("/", "layout");
     return NextResponse.json(updated);
   } catch (error) {
     if (error instanceof AdminValidationError) return NextResponse.json({ error: error.message }, { status: 400 });
@@ -25,7 +26,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
   }
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await auth();
   if (!isAdminSession(session)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { id: rawId } = await params;
@@ -33,7 +34,8 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ i
     const id = parsePositiveId(rawId);
     const [deleted] = await db.delete(testimonials).where(eq(testimonials.id, id)).returning();
     if (!deleted) return NextResponse.json({ error: "Not found" }, { status: 404 });
-    revalidateTag(TESTIMONIALS_CACHE_TAG, "max");
+    revalidateTag(TESTIMONIALS_CACHE_TAG, { expire: 0 });
+    revalidatePath("/", "layout");
     return NextResponse.json({ success: true });
   } catch (error) {
     if (error instanceof AdminValidationError) return NextResponse.json({ error: error.message }, { status: 400 });

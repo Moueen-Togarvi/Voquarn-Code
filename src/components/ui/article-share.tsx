@@ -25,22 +25,12 @@ export function ArticleShare({ title, url }: { title: string; url: string }) {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-2">
-      <button
-        type="button"
-        onClick={copyLink}
-        className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-[var(--line)] px-3 text-[13px] text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
-      >
-        {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-        {copied ? "Copied" : "Copy"}
+    <div className="flex gap-2">
+      <button type="button" onClick={copyLink} aria-label="Copy article link" title="Copy link" className="ed-social cursor-pointer">
+        {copied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
       </button>
-      <button
-        type="button"
-        onClick={shareArticle}
-        className="inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[3px] bg-[var(--ink)] px-3 text-[13px] text-[var(--ground)] transition-colors duration-500 hover:bg-[var(--accent-from)]"
-      >
-        <Share2 className="h-4 w-4" aria-hidden="true" />
-        Share
+      <button type="button" onClick={shareArticle} aria-label="Share article" title="Share" className="ed-social cursor-pointer">
+        <Share2 className="size-4" aria-hidden="true" />
       </button>
       <span className="sr-only" aria-live="polite">{copied ? "Article link copied" : ""}</span>
     </div>

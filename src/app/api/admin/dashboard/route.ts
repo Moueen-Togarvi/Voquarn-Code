@@ -38,17 +38,6 @@ export async function GET() {
     });
   } catch (error) {
     console.error("Dashboard count error:", error);
-    return NextResponse.json(
-      {
-        services: 0,
-        portfolio: 0,
-        team: 0,
-        testimonials: 0,
-        faq: 0,
-        careers: 0,
-        applications: 0,
-      },
-      { status: 200 },
-    );
+    return NextResponse.json({ error: "Dashboard data is temporarily unavailable" }, { status: 503 });
   }
 }

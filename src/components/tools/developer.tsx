@@ -52,12 +52,14 @@ function Editor({
         EditorView.theme({
           "&": {
             height: "280px",
-            background: "#fff",
-            border: "1px solid #ddd",
+            background: "var(--card-bg)",
+            border: "1px solid var(--dash)",
             borderRadius: "8px",
             overflow: "hidden",
           },
           ".cm-scroller": { overflow: "auto", fontSize: "14px" },
+          ".cm-gutters": { background: "transparent", color: "var(--ink-2)", borderRight: "1px solid var(--line)" },
+          "&.cm-focused .cm-selectionBackground, .cm-selectionBackground": { background: "rgba(59, 130, 246, 0.3) !important" },
         }),
         EditorView.updateListener.of((u) => {
           if (u.docChanged) change(u.state.doc.toString());

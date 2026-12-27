@@ -46,7 +46,7 @@ export function ImageUpload({
       <div
         onClick={() => inputRef.current?.click()}
         className={cn(
-          "relative cursor-pointer overflow-hidden rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-[#ff5400]",
+          "relative cursor-pointer overflow-hidden rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-[#3b82f6]",
           aspect,
         )}
       >
@@ -103,7 +103,7 @@ export function ImageUpload({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Or paste image URL"
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+          className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
         />
       )}
     </div>

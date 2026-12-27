@@ -45,7 +45,7 @@ export default function AdminStatsPage() {
   return (
     <div>
       <AdminPageHeader title="Stats" description={`${items.length} stat${items.length !== 1 ? "s" : ""} shown on the homepage`} backHref="/admin" action={
-        <button onClick={() => setEditing({ ...empty, isNew: true })} className="inline-flex items-center gap-2 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] transition-colors">
+        <button onClick={() => setEditing({ ...empty, isNew: true })} className="inline-flex items-center gap-2 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] transition-colors">
           <Plus size={16} /> Add Stat
         </button>
       } />
@@ -55,13 +55,13 @@ export default function AdminStatsPage() {
         <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--panel)] py-20 text-center">
           <BarChart3 size={40} className="text-[var(--muted)] mb-3" />
           <p className="text-[var(--foreground)] font-medium">No stats yet</p>
-          <button onClick={() => setEditing({ ...empty, isNew: true })} className="mt-3 text-sm text-[#ff5400] hover:underline">Add first stat</button>
+          <button onClick={() => setEditing({ ...empty, isNew: true })} className="mt-3 text-sm text-[#3b82f6] hover:underline">Add first stat</button>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((s) => (
             <div key={s.id} className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-5 text-center">
-              <p className="text-3xl font-black text-[#ff5400]">{s.value}{s.suffix}</p>
+              <p className="text-3xl font-black text-[#3b82f6]">{s.value}{s.suffix}</p>
               <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{s.label}</p>
               <div className="mt-3 flex justify-center gap-1">
                 <button onClick={() => setEditing(s)} className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)] transition-colors"><Pencil size={15} /></button>
@@ -82,36 +82,36 @@ export default function AdminStatsPage() {
             <div className="space-y-4">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)]">Label *</label>
-                <input value={editing.label} onChange={(e) => setEditing({ ...editing, label: e.target.value })} placeholder="Projects launched" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                <input value={editing.label} onChange={(e) => setEditing({ ...editing, label: e.target.value })} placeholder="Projects launched" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-[var(--foreground)]">Value *</label>
                   <input
                     type="number"
+                    className="admin-stat-number w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
                     value={editing.value}
                     onChange={(e) => setEditing({ ...editing, value: Number(e.target.value) })}
                     placeholder="48"
-                    className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
                   />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-[var(--foreground)]">Suffix</label>
-                  <input value={editing.suffix} onChange={(e) => setEditing({ ...editing, suffix: e.target.value })} placeholder="h, %, +" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                  <input value={editing.suffix} onChange={(e) => setEditing({ ...editing, suffix: e.target.value })} placeholder="h, %, +" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)]">Order</label>
                 <input
                   type="number"
+                  className="admin-stat-number w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
                   value={editing.order}
                   onChange={(e) => setEditing({ ...editing, order: Number(e.target.value) })}
                   placeholder="0"
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
                 />
               </div>
               <div className="flex gap-3 pt-2">
-                <button onClick={handleSave} disabled={saving} className="flex-1 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] disabled:opacity-50 flex items-center justify-center gap-2">
+                <button onClick={handleSave} disabled={saving} className="flex-1 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] disabled:opacity-50 flex items-center justify-center gap-2">
                   {saving ? <><Loader2 size={16} className="animate-spin" /> Saving...</> : "Save"}
                 </button>
                 <button onClick={() => setEditing(null)} className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface)]">Cancel</button>

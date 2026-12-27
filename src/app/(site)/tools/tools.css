@@ -2,7 +2,7 @@
   padding-block: 110px 88px;
   color: var(--ink);
   --edge: 1px solid var(--line);
-  --orange: #b63c00;
+  --orange: var(--blog-accent);
   font-size: 15px;
   line-height: 1.5;
 }
@@ -55,7 +55,6 @@
   outline: 2px solid var(--accent-to);
   outline-offset: 3px;
 }
-.vt-hero,
 .vt-guide {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -63,19 +62,7 @@
   gap: 5%;
   padding: 18px 0 32px;
 }
-.vt-hero h1 {
-  font-size: clamp(44px, 5.35vw, 86px);
-  line-height: 0.97;
-  letter-spacing: -0.06em;
-  margin: 22px 0 0;
-}
-.vt-hero > div + div {
-  max-width: 510px;
-  font-size: 17px;
-}
 .vt-row,
-.vt-search,
-.vt-kicker,
 .vt-tabs,
 .vt-tabs > *,
 .vt-crumb,
@@ -87,33 +74,6 @@
   align-items: center;
   gap: 9px;
   flex-wrap: wrap;
-}
-.vt-kicker {
-  font-size: 13px;
-  font-weight: 700;
-}
-.vt-kicker i {
-  width: 10px;
-  height: 10px;
-  background: var(--accent-gradient);
-}
-.vt-search {
-  margin-top: 22px;
-  border: 1px solid #12121240;
-  background: var(--panel);
-  padding: 0 17px;
-  border-radius: 10px;
-  flex-wrap: nowrap;
-}
-.vt-search input {
-  flex: 1;
-  min-width: 0;
-  padding: 14px 0;
-  font-size: 16px;
-  outline: 0 !important;
-}
-.vt-search:focus-within {
-  border-color: var(--accent-to);
 }
 .vt-tabs {
   padding: 14px 0;
@@ -138,51 +98,10 @@
 .vt-tabs [aria-current],
 .vt-tabs [aria-pressed="true"] {
   background: var(--ink);
-  color: white;
+  color: var(--ground);
 }
-.vt-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: 12px;
-}
-.vt-card {
-  position: relative;
-  background: var(--panel);
-  border: var(--edge);
-  border-radius: 12px;
-}
-.vt-card a {
-  display: block;
-  height: 100%;
-  padding: 19px;
-}
-.vt-card button {
-  position: absolute;
-  top: 7px;
-  right: 7px;
-  padding: 13px;
-  color: var(--ink-2);
-}
-.vt-card button:hover,
-.vt-card button[aria-pressed="true"],
 .vt-crumb a:hover {
   color: var(--orange);
-}
-.vt-card:hover {
-  border-color: var(--accent-from);
-}
-.vt-card .vt-row svg {
-  color: var(--orange);
-}
-.vt-card h3 {
-  margin: 24px 0 8px;
-}
-.vt-card h3 svg {
-  display: inline;
-  vertical-align: middle;
-}
-.vt-card p {
-  font-size: 14px;
 }
 .vt-cta {
   margin: 42px 0 0;
@@ -213,10 +132,10 @@
   ) {
   width: 100%;
   min-width: 0;
-  border: 1px solid #15151536;
+  border: 1px solid var(--dash);
   padding: 10px 12px;
   border-radius: 7px;
-  background: #fff;
+  background: var(--card-bg);
   color: var(--ink);
   font: inherit;
   font-weight: 400;
@@ -251,13 +170,13 @@
   margin-right: 7px;
 }
 .vt-work :where(button:not(.cm-editor *), .vt-btn) {
-  border: 1px solid #12121232;
+  border: 1px solid var(--dash);
   padding: 9px 14px;
   min-height: 40px;
   font-size: 14px;
   font-weight: 700;
   border-radius: 8px;
-  background: #fff;
+  background: var(--card-bg);
   color: var(--ink);
   text-align: center;
 }
@@ -267,16 +186,16 @@
 }
 .vt-work .primary,
 .vt-work button[aria-pressed="true"] {
-  color: white;
+  color: var(--ground);
   background: var(--ink);
 }
 .vt-work .primary {
   border-color: transparent;
   background: var(--accent-from);
-  color: #190e06;
+  color: white;
 }
 .vt-work .primary:hover {
-  background: #ff742e;
+  background: #2563eb;
 }
 .vt-actions {
   margin-top: 14px;
@@ -311,7 +230,7 @@
   max-height: 380px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  background: var(--ink);
+  background: var(--night);
   color: var(--on-night);
   padding: 18px;
   border-radius: 10px;
@@ -332,7 +251,7 @@
   gap: 6px;
   cursor: pointer;
   height: 180px;
-  border: 1px dashed #12121263;
+  border: 1px dashed var(--dash);
   text-align: center;
   font-size: 16px;
 }
@@ -344,8 +263,8 @@
   color: var(--orange);
 }
 .vt-work [role="alert"] {
-  color: #982403;
-  background: #ffebe2;
+  color: var(--ink);
+  background: rgba(59, 130, 246, 0.14);
   border-radius: 7px;
   padding: 10px;
   margin-top: 12px;
@@ -391,7 +310,7 @@
   width: 100%;
   min-height: 260px;
   border-radius: 9px;
-  background: white;
+  background: var(--card-bg);
   border: var(--edge);
   overflow: auto;
   display: grid;
@@ -401,7 +320,6 @@
   .vt {
     padding-block: 86px 60px;
   }
-  .vt-hero,
   .vt-guide,
   .vt-half,
   .vt-split {
@@ -414,12 +332,6 @@
   }
   .vt-work {
     margin-top: 15px;
-  }
-  .vt-grid {
-    gap: 9px;
-  }
-  .vt-card h3 {
-    margin-top: 14px;
   }
   .vt-work :where(input, textarea, select) {
     font-size: 16px;
@@ -459,5 +371,83 @@
       [data-nav-theme]
     ) {
     display: none !important;
+  }
+}
+
+/* the editor ships light syntax colours; flip them, keeping hues, in dark mode */
+:root:not(.light) .vt .cm-content {
+  color: #111;
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* directory: same rows as the home page */
+.vt:has(.vt-dir) {
+  padding-top: 0;
+}
+.vt-dir {
+  max-width: 768px;
+  margin-inline: auto;
+}
+.vt .vt-dir h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.vt .vt-dir h2 {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 2.25rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+.vt-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  margin-top: 14px;
+  border-top: 1px dashed var(--dash);
+}
+.vt-tool {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px dashed var(--dash);
+}
+.vt-tool a {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+.vt-tool b {
+  display: block;
+  font-weight: 500;
+}
+.vt-tool a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vt .vt-tool small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+.vt-tool button {
+  padding: 10px;
+  margin-right: -10px;
+  color: var(--ink-3);
+}
+.vt-tool button:hover,
+.vt-tool button[aria-pressed="true"] {
+  color: var(--accent-from);
+}
+@media (max-width: 620px) {
+  .vt-tools {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

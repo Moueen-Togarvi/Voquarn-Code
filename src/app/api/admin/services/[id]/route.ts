@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { SERVICES_CACHE_TAG } from "@/lib/data";
 import { db } from "@/db";
 import { services, subServices } from "@/db/schema";
@@ -8,7 +8,7 @@ import { eq } from "drizzle-orm";
 import { AdminValidationError, parsePositiveId, parseService } from "@/lib/admin-validation";
 
 export async function GET(
-  req: NextRequest,
+  _req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const session = await auth();
@@ -89,7 +89,8 @@ export async function PUT(
       }
     }
 
-    revalidateTag(SERVICES_CACHE_TAG, "max");
+    revalidateTag(SERVICES_CACHE_TAG, { expire: 0 });
+    revalidatePath("/", "layout");
     return NextResponse.json(updated);
   } catch (error) {
     if (error instanceof AdminValidationError) return NextResponse.json({ error: error.message }, { status: 400 });
@@ -102,7 +103,7 @@ export async function PUT(
 }
 
 export async function DELETE(
-  req: NextRequest,
+  _req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const session = await auth();
@@ -124,7 +125,8 @@ export async function DELETE(
       return NextResponse.json({ error: "Service not found" }, { status: 404 });
     }
 
-    revalidateTag(SERVICES_CACHE_TAG, "max");
+    revalidateTag(SERVICES_CACHE_TAG, { expire: 0 });
+    revalidatePath("/", "layout");
     return NextResponse.json({ success: true });
   } catch (error) {
     if (error instanceof AdminValidationError) return NextResponse.json({ error: error.message }, { status: 400 });

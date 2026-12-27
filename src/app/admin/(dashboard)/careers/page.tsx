@@ -80,7 +80,7 @@ export default function AdminCareersPage() {
         description={activeView === "applications" ? "Review candidates and manage hiring updates" : `${jobs.length} open role${jobs.length !== 1 ? "s" : ""}`}
         backHref="/admin"
         action={activeView === "roles" ? (
-          <button onClick={() => setEditing({ ...emptyJob, isNew: true })} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#e04800]">
+          <button onClick={() => setEditing({ ...emptyJob, isNew: true })} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2563eb]">
             <Plus size={16} /> Post Role
           </button>
         ) : undefined}
@@ -92,7 +92,7 @@ export default function AdminCareersPage() {
           role="tab"
           aria-selected={activeView === "applications"}
           onClick={() => setActiveView("applications")}
-          className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors ${activeView === "applications" ? "bg-[#ff5400] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"}`}
+          className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors ${activeView === "applications" ? "bg-[#3b82f6] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"}`}
         >
           <Inbox size={16} /> Applications
         </button>
@@ -101,7 +101,7 @@ export default function AdminCareersPage() {
           role="tab"
           aria-selected={activeView === "roles"}
           onClick={() => setActiveView("roles")}
-          className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors ${activeView === "roles" ? "bg-[#ff5400] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"}`}
+          className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors ${activeView === "roles" ? "bg-[#3b82f6] text-white" : "text-[var(--muted)] hover:text-[var(--foreground)]"}`}
         >
           <Briefcase size={16} /> Open Roles
         </button>
@@ -115,7 +115,7 @@ export default function AdminCareersPage() {
         <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--panel)] py-20 text-center">
           <Briefcase size={40} className="text-[var(--muted)] mb-3" />
           <p className="text-[var(--foreground)] font-medium">No open roles yet</p>
-          <button onClick={() => setEditing({ ...emptyJob, isNew: true })} className="mt-3 text-sm text-[#ff5400] hover:underline">Post the first role</button>
+          <button onClick={() => setEditing({ ...emptyJob, isNew: true })} className="mt-3 text-sm text-[#3b82f6] hover:underline">Post the first role</button>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
@@ -125,7 +125,7 @@ export default function AdminCareersPage() {
                 <div>
                   <h3 className="font-medium text-[var(--foreground)]">{job.title}</h3>
                   <p className="mt-1 text-xs text-[var(--muted)]">{job.department} • {job.location} • {job.type}</p>
-                  {job.salary && <p className="mt-1 text-xs font-medium text-[#ff5400]">{job.salary}</p>}
+                  {job.salary && <p className="mt-1 text-xs font-medium text-[#3b82f6]">{job.salary}</p>}
                 </div>
                 <div className="flex gap-1 flex-shrink-0">
                   <button onClick={() => setEditing(job)} className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--foreground)] transition-colors" title="Edit"><Pencil size={15} /></button>
@@ -154,38 +154,38 @@ export default function AdminCareersPage() {
             <div className="space-y-4">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)]">Title *</label>
-                <input value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="Senior Next.js Engineer" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                <input value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="Senior Next.js Engineer" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-[var(--foreground)]">Department *</label>
-                  <input value={editing.department} onChange={(e) => setEditing({ ...editing, department: e.target.value })} placeholder="Engineering" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                  <input value={editing.department} onChange={(e) => setEditing({ ...editing, department: e.target.value })} placeholder="Engineering" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-[var(--foreground)]">Type *</label>
-                  <input value={editing.type} onChange={(e) => setEditing({ ...editing, type: e.target.value })} placeholder="Full-time" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                  <input value={editing.type} onChange={(e) => setEditing({ ...editing, type: e.target.value })} placeholder="Full-time" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-[var(--foreground)]">Location *</label>
-                  <input value={editing.location} onChange={(e) => setEditing({ ...editing, location: e.target.value })} placeholder="Remote / Lahore" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                  <input value={editing.location} onChange={(e) => setEditing({ ...editing, location: e.target.value })} placeholder="Remote / Lahore" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-[var(--foreground)]">Salary</label>
-                  <input value={editing.salary} onChange={(e) => setEditing({ ...editing, salary: e.target.value })} placeholder="$80k - $120k" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                  <input value={editing.salary} onChange={(e) => setEditing({ ...editing, salary: e.target.value })} placeholder="$80k - $120k" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
                 </div>
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)]">Description *</label>
-                <textarea value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} rows={3} placeholder="Role description..." className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none resize-none" />
+                <textarea value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} rows={3} placeholder="Role description..." className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none resize-none" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)]">Tags (one per line)</label>
-                <textarea value={editing.tags.join("\n")} onChange={(e) => setEditing({ ...editing, tags: e.target.value.split("\n").filter(Boolean) })} rows={3} placeholder={"Next.js\nTypeScript\nAI LLMs"} className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none resize-none" />
+                <textarea value={editing.tags.join("\n")} onChange={(e) => setEditing({ ...editing, tags: e.target.value.split("\n").filter(Boolean) })} rows={3} placeholder={"Next.js\nTypeScript\nAI LLMs"} className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none resize-none" />
               </div>
               <div className="flex gap-3 pt-2">
-                <button onClick={handleSave} disabled={saving} className="flex-1 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] disabled:opacity-50 flex items-center justify-center gap-2">
+                <button onClick={handleSave} disabled={saving} className="flex-1 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] disabled:opacity-50 flex items-center justify-center gap-2">
                   {saving ? <><Loader2 size={16} className="animate-spin" /> Saving...</> : "Save"}
                 </button>
                 <button onClick={() => setEditing(null)} className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface)]">Cancel</button>

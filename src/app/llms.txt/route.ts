@@ -136,6 +136,8 @@ export async function GET() {
   for (const suite of SUITES) lines.push(`- [${suite.title}](${abs("/solutions/" + suite.slug)}): ${suite.description}`);
   lines.push("");
   lines.push("## Key pages");
+  lines.push(`- [Home](${abs("/")}): Studio overview and capabilities.`);
+  lines.push("- [Voquarn Games](https://games.voquarn.com): The Voquarn game studio.");
   lines.push(`- [Founder and CEO, Moueen Togarvi](${abs("/ceo")})`);
   lines.push(`- [Bahawalnagar studio](${abs("/locations/bahawalnagar")})`);
   lines.push(`- [Questions and starting prices](${abs("/faq")})`);
@@ -144,10 +146,13 @@ export async function GET() {
   lines.push(`- [Portfolio](${abs("/portfolio")}): Published projects and outcomes.`);
   lines.push(`- [About](${abs("/about")}): How the agency works and what it optimises for.`);
   lines.push(`- [Team](${abs("/team")}): The people delivering the work.`);
+  lines.push(`- [Careers](${abs("/careers")}): Current openings and application details.`);
   lines.push(`- [Blog](${abs("/blog")}): Articles on game development, web engineering, AI workflows, and sport.`);
-  lines.push(`- [Free online tools](${abs("/tools")}): 100 browser-based tools for SEO, business planning, developers, design, image assets, and marketing.`);
+  lines.push(`- [Free online tools](${abs("/tools")}): ${toolsCatalog.length} browser-based tools for SEO, business planning, developers, design, image assets, and marketing.`);
   lines.push(`- [Full publication sitemap](${abs("/sitemap.xml")}): All published articles and public pages.`);
   lines.push(`- [Contact](${abs("/contact")}): Project enquiries and quotes.`);
+  lines.push(`- [Privacy policy](${abs("/privacy")}): How submitted information is handled.`);
+  lines.push(`- [Terms](${abs("/terms")}): Terms for using the website and services.`);
   lines.push("");
 
   lines.push("## Free online tools");
@@ -156,6 +161,7 @@ export async function GET() {
     const items = toolsCatalog.filter((tool) => tool.category === group);
     lines.push(`### ${categories[group]}`);
     lines.push("");
+    lines.push(`- [Browse ${categories[group]}](${abs(`/tools/${group}`)}): Category overview.`);
     for (const tool of items) {
       lines.push(`- [${tool.name}](${abs(tool.path)}): ${tool.description}`);
     }

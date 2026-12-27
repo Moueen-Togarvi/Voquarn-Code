@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  ArrowUpRight,
   Search,
   Globe,
   Code2,
@@ -11,7 +10,6 @@ import {
   Palette,
   Image as Picture,
   Megaphone,
-  ArrowLeft,
   Star,
   Braces,
   FileText,
@@ -28,6 +26,7 @@ import {
   CodeXml,
   Settings2,
 } from "lucide-react";
+import { PageHead } from "@/components/studio/page-head";
 import {
   categories,
   groups,
@@ -35,6 +34,9 @@ import {
   type Category,
   type Tool,
 } from "@/lib/tools-catalog";
+/** Tools shown per category before the "All" link. */
+const PER_GROUP = 6;
+
 const icons = {
   seo: Globe,
   business: BriefcaseBusiness,
@@ -125,152 +127,104 @@ export function Directory({ category }: { category?: Category }) {
             .includes(w),
         ),
   );
-  function card(t: Tool) {
-    const Icon = specific[t.id] || icons[t.category],
-      on = saved.includes(t.id);
+  const browsing = !category && !favorites && !query.trim();
+
+  function row(t: Tool) {
+    const Icon = specific[t.id] || icons[t.category];
+    const on = saved.includes(t.id);
     return (
-      <article className="vt-card" key={t.id}>
+      <li className="vt-tool" key={t.id}>
         <Link
           href={t.path}
           prefetch={false}
           onMouseEnter={() => router.prefetch(t.path)}
           onFocus={() => router.prefetch(t.path)}
         >
-          <span className="vt-row">
-            <Icon size={20} strokeWidth={1.65} />
-            <small>{categories[t.category]}</small>
+          <span className="ed-svc-icon"><Icon size={16} strokeWidth={1.75} aria-hidden="true" /></span>
+          <span className="min-w-0">
+            <b>{t.name}</b>
+            <small>{t.description}</small>
           </span>
-          <h3>
-            {t.name} <ArrowUpRight size={15} />
-          </h3>
-          <p>{t.description}</p>
         </Link>
         <button
+          type="button"
           aria-label={"Save " + t.name}
           aria-pressed={on}
           onClick={() => {
-            const next = on
-              ? saved.filter((id) => id !== t.id)
-              : [...saved, t.id];
+            const next = on ? saved.filter((id) => id !== t.id) : [...saved, t.id];
             writeList("saved", next);
             setSaved(next);
           }}
         >
-          <Star size={16} fill={on ? "currentColor" : "none"} />
+          <Star size={15} fill={on ? "currentColor" : "none"} />
         </button>
-      </article>
+      </li>
     );
   }
+
+  const sections: { title: string; tools: Tool[]; more?: { href: string; label: string } }[] = [];
+  if (browsing) {
+    const recentTools = recent
+      .map((id) => toolsCatalog.find((t) => t.id === id))
+      .filter((t): t is Tool => !!t)
+      .slice(0, 4);
+    if (recentTools.length) sections.push({ title: "Recently used", tools: recentTools });
+    for (const group of groups) {
+      const tools = toolsCatalog.filter((t) => t.category === group);
+      sections.push({
+        title: categories[group],
+        tools: tools.slice(0, PER_GROUP),
+        more: tools.length > PER_GROUP ? { href: "/tools/" + group, label: `All ${tools.length} →` } : undefined,
+      });
+    }
+  } else {
+    sections.push({ title: favorites ? "Saved" : query.trim() ? "Results" : "", tools: shown });
+  }
+
   return (
-    <>
-      {category ? (
-        <Link href="/tools" className="vt-row">
-          <ArrowLeft size={16} />
-          Back to tools
-        </Link>
-      ) : null}
-      <div className="vt-hero">
-        <div>
-          <div className="vt-kicker">
-            <i />
-            Voquarn Tools
-          </div>
-          <h1>
-            {category ? (
-              categories[category] + " tools"
-            ) : (
-              <>
-                Built for the people
-                <br />
-                who build<span>.</span>
-              </>
-            )}
-          </h1>
-        </div>
-        <div>
-          <p>
-            {category
-              ? "Explore " +
-                all.length +
-                " free tools for " +
-                categories[category].toLowerCase() +
-                " work."
-              : "Professional online tools for developers, designers, startups, and modern businesses. Fast, private, and free to use."}
-          </p>
-          <label className="vt-search">
-            <Search size={20} />
-            <input
-              aria-label="Search tools"
-              type="search"
-              placeholder={"Search " + all.length + " tools"}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
-        </div>
-      </div>
-      <nav className="vt-tabs" aria-label="Tool categories">
-        <Link
-          href="/tools"
-          aria-current={!category && !favorites ? "page" : undefined}
-        >
-          All <small>100</small>
-        </Link>
-        {groups.map((g) => {
-          const Icon = icons[g];
-          return (
-            <Link
-              key={g}
-              href={"/tools/" + g}
-              aria-current={category === g && !favorites ? "page" : undefined}
-            >
-              <Icon size={15} />
-              {g === "seo" ? "SEO" : g[0].toUpperCase() + g.slice(1)}{" "}
-              <small>
-                {toolsCatalog.filter((t) => t.category === g).length}
-              </small>
-            </Link>
-          );
-        })}
-        <button
-          aria-pressed={favorites}
-          onClick={() => setFavorites(!favorites)}
-        >
-          <Star size={15} /> Saved
-        </button>
+    <div className="vt-dir">
+      <PageHead
+        title={category ? categories[category] + " tools" : "Tools"}
+        intro={category ? `${all.length} free tools. No sign-up.` : `${all.length} free tools for everyday web work. No sign-up.`}
+      >
+        <input
+          type="search"
+          aria-label="Search tools"
+          placeholder={`Search ${all.length} tools`}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="ed-input mt-6 max-w-sm"
+        />
+      </PageHead>
+
+      <nav className="ed-seg mt-6 flex flex-wrap gap-1" aria-label="Tool categories">
+        <Link href="/tools" aria-current={!category && !favorites ? "page" : undefined}>All</Link>
+        {groups.map((g) => (
+          <Link key={g} href={"/tools/" + g} aria-current={category === g && !favorites ? "page" : undefined}>
+            {g === "seo" ? "SEO" : g[0].toUpperCase() + g.slice(1)}
+          </Link>
+        ))}
+        <button type="button" aria-pressed={favorites} onClick={() => setFavorites(!favorites)}>Saved</button>
       </nav>
-      {!query && !category && !favorites && (
-        <>
-          <h2>{recent.length ? "Recently used" : "Popular tools"}</h2>
-          <div className="vt-grid">
-            {(recent.length ? recent : [81, 41, 21, 93])
-              .map((n) => toolsCatalog.find((t) => t.id === n))
-              .filter((t): t is Tool => !!t)
-              .map(card)}
-          </div>
-        </>
-      )}
-      <h2 aria-live="polite">
-        {favorites
-          ? "Saved"
-          : query
-            ? "Results"
-            : category
-              ? categories[category]
-              : "All tools"}{" "}
-        <small>{shown.length}</small>
-      </h2>
-      <div className="vt-grid">{shown.map(card)}</div>
-      {!shown.length && (
-        <p>
-          {favorites
+
+      {sections.map((section) => (
+        <section key={section.title} className="mt-10">
+          {section.title ? (
+            <div className="flex items-end justify-between gap-4">
+              <h2>{section.title}</h2>
+              {section.more ? <Link href={section.more.href} aria-label={`All ${section.title} tools`} className="n-link text-sm">{section.more.label}</Link> : null}
+            </div>
+          ) : null}
+          <ul className="vt-tools">{section.tools.map(row)}</ul>
+        </section>
+      ))}
+      <p role="status" className="mt-4 text-sm">
+        {!browsing && !shown.length
+          ? favorites
             ? "Use the star on a tool to save it on this device."
-            : "Try a different keyword or category."}
-        </p>
-      )}
-      <Link className="vt-cta" href="/contact#inquiry">
-        Need a custom tool for your team? Talk to us <ArrowUpRight />
-      </Link>
-    </>
+            : "Nothing found. Try another word."
+          : null}
+      </p>
+    </div>
   );
 }

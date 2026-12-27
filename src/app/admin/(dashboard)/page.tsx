@@ -27,8 +27,8 @@ type CountData = {
 
 const statCards = [
   { key: "services" as const, label: "Services", icon: Globe, color: "text-green-600 bg-green-50", href: "/admin/services" },
-  { key: "portfolio" as const, label: "Portfolio", icon: Briefcase, color: "text-purple-600 bg-purple-50", href: "/admin/portfolio" },
-  { key: "team" as const, label: "Team Members", icon: Users, color: "text-orange-600 bg-orange-50", href: "/admin/team" },
+  { key: "portfolio" as const, label: "Portfolio", icon: Briefcase, color: "text-[var(--blog-accent)] bg-blue-500/10", href: "/admin/portfolio" },
+  { key: "team" as const, label: "Team Members", icon: Users, color: "text-[var(--blog-accent)] bg-blue-500/10", href: "/admin/team" },
   { key: "testimonials" as const, label: "Testimonials", icon: MessageSquare, color: "text-pink-600 bg-pink-50", href: "/admin/testimonials" },
   { key: "faq" as const, label: "FAQ Items", icon: HelpCircle, color: "text-teal-600 bg-teal-50", href: "/admin/faq" },
   { key: "careers" as const, label: "Open Roles", icon: UserPlus, color: "text-cyan-600 bg-cyan-50", href: "/admin/careers" },
@@ -45,6 +45,7 @@ export default function AdminDashboard() {
     careers: 0,
     applications: 0,
   });
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     async function fetchCounts() {
@@ -53,9 +54,10 @@ export default function AdminDashboard() {
         if (res.ok) {
           const data = await res.json();
           setCounts(data);
-        }
+          setLoadError(false);
+        } else setLoadError(true);
       } catch {
-        // Dashboard counts not available yet
+        setLoadError(true);
       }
     }
     fetchCounts();
@@ -70,6 +72,12 @@ export default function AdminDashboard() {
           Welcome back! Here&apos;s an overview of your website content.
         </p>
       </div>
+
+      {loadError && (
+        <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-700 dark:text-red-300">
+          Dashboard counts could not be loaded. Check the database connection and refresh this page.
+        </p>
+      )}
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -97,7 +105,7 @@ export default function AdminDashboard() {
               </div>
               <div className="mt-4">
                 <p className="text-2xl font-bold text-[var(--foreground)]">
-                  {counts[card.key]}
+                  {loadError ? "—" : counts[card.key]}
                 </p>
                 <p className="mt-1 text-sm text-[var(--muted)]">{card.label}</p>
               </div>
@@ -114,7 +122,7 @@ export default function AdminDashboard() {
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
             href="/admin/services/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] transition-colors"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] transition-colors"
           >
             <Plus size={16} />
             Add Service

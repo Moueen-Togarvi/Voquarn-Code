@@ -57,7 +57,7 @@ export default function AdminTestimonialsPage() {
   return (
     <div>
       <AdminPageHeader title="Testimonials" description={`${items.length} testimonial${items.length !== 1 ? "s" : ""}`} backHref="/admin" action={
-        <button onClick={() => setEditing({ ...empty, isNew: true })} className="inline-flex items-center gap-2 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] transition-colors">
+        <button onClick={() => setEditing({ ...empty, isNew: true })} className="inline-flex items-center gap-2 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] transition-colors">
           <Plus size={16} /> Add Testimonial
         </button>
       } />
@@ -67,7 +67,7 @@ export default function AdminTestimonialsPage() {
         <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--panel)] py-20 text-center">
           <MessageSquare size={40} className="text-[var(--muted)] mb-3" />
           <p className="text-[var(--foreground)] font-medium">No testimonials yet</p>
-          <button onClick={() => setEditing({ ...empty, isNew: true })} className="mt-3 text-sm text-[#ff5400] hover:underline">Add first testimonial</button>
+          <button onClick={() => setEditing({ ...empty, isNew: true })} className="mt-3 text-sm text-[#3b82f6] hover:underline">Add first testimonial</button>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -128,11 +128,11 @@ export default function AdminTestimonialsPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-[var(--foreground)]">Name *</label>
-                  <input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} placeholder="Client name" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                  <input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} placeholder="Client name" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-[var(--foreground)]">Company</label>
-                  <input value={editing.company} onChange={(e) => setEditing({ ...editing, company: e.target.value })} placeholder="Company" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                  <input value={editing.company} onChange={(e) => setEditing({ ...editing, company: e.target.value })} placeholder="Company" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
                 </div>
               </div>
               <div className="space-y-2">
@@ -147,10 +147,10 @@ export default function AdminTestimonialsPage() {
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)]">Review *</label>
-                <textarea value={editing.review} onChange={(e) => setEditing({ ...editing, review: e.target.value })} rows={4} placeholder="Client testimonial..." className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none resize-none" />
+                <textarea value={editing.review} onChange={(e) => setEditing({ ...editing, review: e.target.value })} rows={4} placeholder="Client testimonial..." className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none resize-none" />
               </div>
               <div className="flex gap-3 pt-2">
-                <button onClick={handleSave} disabled={saving} className="flex-1 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] disabled:opacity-50 flex items-center justify-center gap-2">
+                <button onClick={handleSave} disabled={saving} className="flex-1 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] disabled:opacity-50 flex items-center justify-center gap-2">
                   {saving ? <><Loader2 size={16} className="animate-spin" /> Saving...</> : "Save"}
                 </button>
                 <button onClick={() => setEditing(null)} className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface)]">Cancel</button>

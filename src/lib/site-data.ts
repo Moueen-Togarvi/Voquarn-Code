@@ -51,10 +51,6 @@ export type ClientLogo = {
   logoUrl: string;
 };
 
-export type ClientCategory = {
-  label: string;
-};
-
 export type Testimonial = {
   name: string;
   company: string;

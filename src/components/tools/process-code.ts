@@ -151,7 +151,7 @@ export async function processCode({
           s.slice(last, a) +
           s
             .slice(a, b + 1)
-            .replace(/("[^"]*"|'[^']*')|\s+/g, (m, q) => q || " ")
+            .replace(/("[^"]*"|'[^']*')|\s+/g, (_, q) => q || " ")
             .replace(/ >$/, ">");
         last = b + 1;
       }

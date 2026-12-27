@@ -65,7 +65,7 @@ export default function AdminTeamPage() {
   return (
     <div>
       <AdminPageHeader title="Team Members" description={`${members.length} member${members.length !== 1 ? "s" : ""}`} backHref="/admin" action={
-        <button onClick={() => setEditing({ ...emptyMember, isNew: true })} className="inline-flex items-center gap-2 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] transition-colors">
+        <button onClick={() => setEditing({ ...emptyMember, isNew: true })} className="inline-flex items-center gap-2 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] transition-colors">
           <Plus size={16} /> Add Member
         </button>
       } />
@@ -75,14 +75,14 @@ export default function AdminTeamPage() {
         <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--panel)] py-20 text-center">
           <Users size={40} className="text-[var(--muted)] mb-3" />
           <p className="text-[var(--foreground)] font-medium">No team members yet</p>
-          <button onClick={() => setEditing({ ...emptyMember, isNew: true })} className="mt-3 text-sm text-[#ff5400] hover:underline">Add first member</button>
+          <button onClick={() => setEditing({ ...emptyMember, isNew: true })} className="mt-3 text-sm text-[#3b82f6] hover:underline">Add first member</button>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {members.map((m) => (
             <div key={m.id} className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-5">
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#ff5400]/10 text-[#ff5400] font-bold text-lg">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#3b82f6]/10 text-[#3b82f6] font-bold text-lg">
                   {m.name.charAt(0)}
                 </div>
                 <div>
@@ -110,15 +110,15 @@ export default function AdminTeamPage() {
             <div className="space-y-4">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)]">Name *</label>
-                <input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} placeholder="John Doe" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                <input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} placeholder="John Doe" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)]">Role *</label>
-                <input value={editing.role} onChange={(e) => setEditing({ ...editing, role: e.target.value })} placeholder="Lead Developer" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                <input value={editing.role} onChange={(e) => setEditing({ ...editing, role: e.target.value })} placeholder="Lead Developer" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)]">Bio</label>
-                <textarea value={editing.bio} onChange={(e) => setEditing({ ...editing, bio: e.target.value })} rows={3} placeholder="Short bio..." className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none resize-none" />
+                <textarea value={editing.bio} onChange={(e) => setEditing({ ...editing, bio: e.target.value })} rows={3} placeholder="Short bio..." className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none resize-none" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)] flex items-center gap-1.5">
@@ -129,7 +129,7 @@ export default function AdminTeamPage() {
                   value={editing.linkedinUrl ?? ""}
                   onChange={(e) => setEditing({ ...editing, linkedinUrl: e.target.value })}
                   placeholder="https://linkedin.com/in/username"
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
                 />
               </div>
               <div className="space-y-2">
@@ -141,7 +141,7 @@ export default function AdminTeamPage() {
                   value={editing.email ?? ""}
                   onChange={(e) => setEditing({ ...editing, email: e.target.value })}
                   placeholder="name@example.com"
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
                 />
               </div>
               <div className="space-y-2">
@@ -153,11 +153,11 @@ export default function AdminTeamPage() {
                   value={editing.facebookUrl ?? ""}
                   onChange={(e) => setEditing({ ...editing, facebookUrl: e.target.value })}
                   placeholder="https://facebook.com/username"
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
                 />
               </div>
               <div className="flex gap-3 pt-2">
-                <button onClick={handleSave} disabled={saving} className="flex-1 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] disabled:opacity-50 flex items-center justify-center gap-2">
+                <button onClick={handleSave} disabled={saving} className="flex-1 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] disabled:opacity-50 flex items-center justify-center gap-2">
                   {saving ? <><Loader2 size={16} className="animate-spin" /> Saving...</> : "Save"}
                 </button>
                 <button onClick={() => setEditing(null)} className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface)]">Cancel</button>

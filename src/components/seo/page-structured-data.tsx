@@ -8,6 +8,7 @@ type PageStructuredDataProps = {
   type?: string;
   breadcrumbs?: BreadcrumbItem[];
   keywords?: string[];
+  mainEntity?: Record<string, unknown>;
 };
 
 export function PageStructuredData({
@@ -17,12 +18,13 @@ export function PageStructuredData({
   type = "WebPage",
   breadcrumbs,
   keywords,
+  mainEntity,
 }: PageStructuredDataProps) {
   const items = breadcrumbs || [
     { name: "Home", path: "/" },
     { name, path },
   ];
-  const data = [webPageJsonLd({ path, name, description, type, keywords })];
+  const data = [webPageJsonLd({ path, name, description, type, keywords, mainEntity })];
 
   if (items.length >= 2) {
     data.push(breadcrumbJsonLd(items));

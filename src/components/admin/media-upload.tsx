@@ -53,7 +53,7 @@ export function MediaUpload({
       <div
         onClick={() => inputRef.current?.click()}
         className={cn(
-          "relative cursor-pointer overflow-hidden rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-[#ff5400]",
+          "relative cursor-pointer overflow-hidden rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface)] transition-colors hover:border-[#3b82f6]",
           aspect,
         )}
       >

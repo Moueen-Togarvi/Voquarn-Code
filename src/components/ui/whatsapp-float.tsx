@@ -5,7 +5,7 @@ export function WhatsAppFloat({ whatsapp }: { whatsapp: string }) {
     <WhatsAppLink
       href={`https://wa.me/${whatsapp}`}
       aria-label="Contact us on WhatsApp"
-      className="group fixed bottom-5 right-5 z-40 flex size-11 items-center justify-center overflow-hidden rounded-full bg-[var(--ink)] text-[var(--ground)] ring-1 ring-white/15 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] before:absolute before:inset-0 before:translate-y-full before:bg-[#25d366] before:transition-transform before:duration-500 hover:-translate-y-1 hover:before:translate-y-0 active:scale-95 md:bottom-6 md:right-6"
+      className="group fixed bottom-5 right-5 z-40 flex size-11 items-center justify-center overflow-hidden rounded-full bg-[var(--ink)] text-[var(--ground)] ring-1 ring-[var(--line)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] before:absolute before:inset-0 before:translate-y-full before:bg-[#25d366] before:transition-transform before:duration-500 hover:-translate-y-1 hover:before:translate-y-0 active:scale-95 md:bottom-6 md:right-6"
     >
       {/* Official circular WhatsApp icon */}
       <svg

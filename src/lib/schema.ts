@@ -40,7 +40,7 @@ export function siteIdentityJsonLd(site: SiteSettings): JsonLdData {
         "@id": organizationId(),
         name: site.name,
         alternateName: "Voquarn",
-        founder: { "@type": "Person", name: "Moueen Togarvi", url: absoluteUrl("/ceo") },
+        founder: { "@type": "Person", "@id": `${absoluteUrl("/ceo")}#person`, name: "Moueen Togarvi", url: absoluteUrl("/ceo") },
         slogan: "From idea to launch, without the messy middle.",
         url: absoluteUrl("/"),
         logo: {
@@ -102,12 +102,14 @@ export function webPageJsonLd({
   description,
   type = "WebPage",
   keywords = [],
+  mainEntity,
 }: {
   path: string;
   name: string;
   description: string;
   type?: string;
   keywords?: string[];
+  mainEntity?: Record<string, unknown>;
 }): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -120,6 +122,7 @@ export function webPageJsonLd({
     publisher: { "@id": organizationId() },
     inLanguage: "en",
     ...(keywords.length > 0 ? { keywords } : {}),
+    ...(mainEntity ? { mainEntity } : {}),
     // Tells voice assistants and answer engines which text on the page is the
     // canonical summary worth reading aloud or quoting.
     speakable: {

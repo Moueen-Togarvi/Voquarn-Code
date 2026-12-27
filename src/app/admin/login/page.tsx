@@ -179,7 +179,7 @@ export default function AdminLoginPage() {
     <main className="flex min-h-dvh items-center justify-center bg-[var(--background)] px-6 py-10">
       <div className="w-full max-w-md">
         <div className="mb-8 flex justify-center">
-          <VoquarnLogo priority className="text-3xl font-semibold text-[var(--foreground)]" />
+          <VoquarnLogo markClassName="ed-logo" priority className="text-3xl font-semibold text-[var(--foreground)]" />
         </div>
 
         <section
@@ -187,14 +187,14 @@ export default function AdminLoginPage() {
           aria-labelledby="admin-login-title"
         >
           <div className="mb-6 text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#ff5400]/10 text-[#ff5400]">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#3b82f6]/10 text-[#3b82f6]">
               {step === "password" ? (
                 <ShieldCheck aria-hidden="true" size={24} />
               ) : (
                 <MailCheck aria-hidden="true" size={24} />
               )}
             </div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#ff5400]">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-[#3b82f6]">
               Step {step === "password" ? "1" : "2"} of 2
             </p>
             <h1 id="admin-login-title" className="text-2xl font-bold text-[var(--foreground)]">
@@ -231,7 +231,7 @@ export default function AdminLoginPage() {
                   inputMode="email"
                   required
                   aria-invalid={Boolean(error)}
-                  className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base text-[var(--foreground)] outline-none transition focus:border-[#ff5400] focus:ring-2 focus:ring-[#ff5400]/20"
+                  className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-base text-[var(--foreground)] outline-none transition focus:border-[#3b82f6] focus:ring-2 focus:ring-[#3b82f6]/20"
                 />
               </div>
 
@@ -248,13 +248,13 @@ export default function AdminLoginPage() {
                     autoComplete="current-password"
                     required
                     aria-invalid={Boolean(error)}
-                    className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 pr-12 text-base text-[var(--foreground)] outline-none transition focus:border-[#ff5400] focus:ring-2 focus:ring-[#ff5400]/20"
+                    className="h-12 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 pr-12 text-base text-[var(--foreground)] outline-none transition focus:border-[#3b82f6] focus:ring-2 focus:ring-[#3b82f6]/20"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((visible) => !visible)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[var(--muted)] transition hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5400]/30"
+                    className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-[var(--muted)] transition hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]/30"
                   >
                     {showPassword ? <EyeOff aria-hidden="true" size={18} /> : <Eye aria-hidden="true" size={18} />}
                   </button>
@@ -264,7 +264,7 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#ff5400] px-4 text-sm font-bold text-white transition hover:bg-[#e04800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5400]/40 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#3b82f6] px-4 text-sm font-bold text-white transition hover:bg-[#2563eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]/40 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? <Loader2 className="animate-spin" aria-hidden="true" size={17} /> : <MailCheck aria-hidden="true" size={17} />}
                 {loading ? "Sending code..." : "Continue with email code"}
@@ -289,7 +289,7 @@ export default function AdminLoginPage() {
                   required
                   aria-describedby="code-help"
                   aria-invalid={Boolean(error)}
-                  className="h-14 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-center text-2xl font-bold tabular-nums tracking-[0.35em] text-[var(--foreground)] outline-none transition focus:border-[#ff5400] focus:ring-2 focus:ring-[#ff5400]/20"
+                  className="h-14 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 text-center text-2xl font-bold tabular-nums tracking-[0.35em] text-[var(--foreground)] outline-none transition focus:border-[#3b82f6] focus:ring-2 focus:ring-[#3b82f6]/20"
                 />
                 <p id="code-help" className="text-center text-xs tabular-nums text-[var(--muted)]">
                   {expiresIn > 0 ? `Code expires in ${expiryLabel}` : "Code expired — start a new login attempt."}
@@ -299,7 +299,7 @@ export default function AdminLoginPage() {
               <button
                 type="submit"
                 disabled={loading || expiresIn <= 0 || code.length !== 6}
-                className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#ff5400] px-4 text-sm font-bold text-white transition hover:bg-[#e04800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5400]/40 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#3b82f6] px-4 text-sm font-bold text-white transition hover:bg-[#2563eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]/40 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? <Loader2 className="animate-spin" aria-hidden="true" size={17} /> : <ShieldCheck aria-hidden="true" size={17} />}
                 {loading ? "Verifying..." : "Verify and sign in"}
@@ -309,7 +309,7 @@ export default function AdminLoginPage() {
                 <button
                   type="button"
                   onClick={restartLogin}
-                  className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 font-medium text-[var(--muted)] transition hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5400]/30"
+                  className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 font-medium text-[var(--muted)] transition hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]/30"
                 >
                   <ArrowLeft aria-hidden="true" size={16} />
                   Start again
@@ -318,7 +318,7 @@ export default function AdminLoginPage() {
                   type="button"
                   onClick={resendCode}
                   disabled={resendIn > 0 || expiresIn <= 0 || resending}
-                  className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 font-medium text-[#ff5400] transition hover:text-[#e04800] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff5400]/30 disabled:cursor-not-allowed disabled:text-[var(--muted)]"
+                  className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 font-medium text-[#3b82f6] transition hover:text-[#2563eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]/30 disabled:cursor-not-allowed disabled:text-[var(--muted)]"
                 >
                   {resending ? <Loader2 className="animate-spin" aria-hidden="true" size={16} /> : <RefreshCw aria-hidden="true" size={16} />}
                   {resendIn > 0 ? `Resend in ${resendIn}s` : "Resend code"}

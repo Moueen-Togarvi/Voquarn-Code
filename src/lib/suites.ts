@@ -1,5 +1,4 @@
-// Industry suites Voquarn builds and runs. Shared by the homepage list and
-// the legacy EnterpriseSuites component.
+// Industry suites shared by the homepage, service pages, and contact form.
 export const SUITES = [
   {
     id: "hospital",

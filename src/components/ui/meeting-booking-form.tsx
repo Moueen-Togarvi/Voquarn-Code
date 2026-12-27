@@ -246,9 +246,9 @@ export function MeetingBookingForm() {
   }
 
   const fieldClass =
-    "h-12 rounded-none border-0 border-b border-[var(--line)] bg-transparent px-0 text-[15px] text-[var(--ink)] shadow-none placeholder:text-[var(--ink-3)] focus-visible:border-[var(--ink)] focus-visible:ring-0";
+    "h-12 rounded-[10px] border border-[var(--line)] bg-[var(--card-bg)] px-3.5 text-[14px] text-[var(--ink)] shadow-none placeholder:text-[var(--ink-3)] focus-visible:border-[var(--ink)] focus-visible:ring-0";
   const metaSelectClass =
-    "h-12 w-full rounded-none border-0 border-b border-[var(--line)] bg-transparent px-0 text-[15px] text-[var(--ink)] shadow-none focus-visible:border-[var(--ink)] focus-visible:ring-0";
+    "h-12 w-full rounded-[10px] border border-[var(--line)] bg-[var(--card-bg)] px-3.5 text-[14px] text-[var(--ink)] shadow-none focus-visible:border-[var(--ink)] focus-visible:ring-0";
 
   const selectedDate = form.date ? keyToUtcDate(form.date) : null;
   const selectedDayLabel = selectedDate
@@ -260,7 +260,7 @@ export function MeetingBookingForm() {
 
   if (status === "success") {
     return (
-      <div className="overflow-hidden border-t border-[var(--ink)]">
+      <div className="overflow-hidden">
         <div className="py-12">
           {/* Mounted only by this branch, so it fires once per booked slot. */}
           <ConfettiBurst />
@@ -286,7 +286,7 @@ export function MeetingBookingForm() {
   }
 
   return (
-    <div className="overflow-hidden border-t border-[var(--ink)]">
+    <div className="overflow-hidden">
       <header className="flex items-end justify-between gap-6 py-6">
         <div>
           <p className="n-label">Book a meeting</p>
@@ -295,9 +295,9 @@ export function MeetingBookingForm() {
         <p className="hidden shrink-0 text-[12px] text-[var(--ink-2)] sm:block">We confirm it by email</p>
       </header>
 
-      <div className="grid gap-x-6 gap-y-2 border-t border-[var(--line)] pb-6 pt-2 sm:grid-cols-2">
+      <div className="grid gap-x-3 gap-y-4 border-t border-[var(--line)] pb-6 pt-5 sm:grid-cols-2">
         <div>
-          <Label htmlFor="meeting-topic" className="sr-only">Meeting topic</Label>
+          <Label htmlFor="meeting-topic" className="mb-2 block text-xs font-medium text-[var(--ink-2)]">Meeting topic</Label>
           <Select value={form.topic} onValueChange={(topic) => setForm((current) => ({ ...current, topic }))}>
             <SelectTrigger id="meeting-topic" className={metaSelectClass} aria-required="true">
               <SelectValue placeholder="Select topic" />
@@ -308,7 +308,7 @@ export function MeetingBookingForm() {
           </Select>
         </div>
         <div>
-          <Label htmlFor="meeting-duration" className="sr-only">Duration</Label>
+          <Label htmlFor="meeting-duration" className="mb-2 block text-xs font-medium text-[var(--ink-2)]">Duration</Label>
           <Select value={form.duration} onValueChange={(duration) => setForm((current) => ({ ...current, duration }))}>
             <SelectTrigger id="meeting-duration" className={metaSelectClass}>
               <SelectValue />
@@ -319,7 +319,7 @@ export function MeetingBookingForm() {
           </Select>
         </div>
         <div>
-          <Label htmlFor="meeting-type" className="sr-only">Meeting format</Label>
+          <Label htmlFor="meeting-type" className="mb-2 block text-xs font-medium text-[var(--ink-2)]">Meeting format</Label>
           <Select value={form.meetingType} onValueChange={(meetingType) => setForm((current) => ({ ...current, meetingType }))}>
             <SelectTrigger id="meeting-type" className={metaSelectClass}>
               <SelectValue />
@@ -330,7 +330,7 @@ export function MeetingBookingForm() {
           </Select>
         </div>
         <div>
-          <Label htmlFor="meeting-timezone" className="sr-only">Timezone</Label>
+          <Label htmlFor="meeting-timezone" className="mb-2 block text-xs font-medium text-[var(--ink-2)]">Timezone</Label>
           <Select
             value={form.timezone}
             onValueChange={(timezone) => setForm((current) => ({ ...current, timezone, date: "", time: "" }))}
@@ -455,7 +455,7 @@ export function MeetingBookingForm() {
           </div>
         </div>
       ) : (
-        <form className="space-y-3 py-5" onSubmit={handleSubmit} noValidate>
+        <form className="space-y-4 py-5" onSubmit={handleSubmit} noValidate>
           <button
             type="button"
             onClick={() => {
@@ -482,7 +482,7 @@ export function MeetingBookingForm() {
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <Label htmlFor="meeting-name" className="sr-only">Name</Label>
+              <Label htmlFor="meeting-name" className="mb-2 block text-xs font-medium text-[var(--ink-2)]">Name</Label>
               <Input
                 id="meeting-name"
                 name="name"
@@ -496,7 +496,7 @@ export function MeetingBookingForm() {
               />
             </div>
             <div>
-              <Label htmlFor="meeting-email" className="sr-only">Email</Label>
+              <Label htmlFor="meeting-email" className="mb-2 block text-xs font-medium text-[var(--ink-2)]">Email</Label>
               <Input
                 id="meeting-email"
                 name="email"
@@ -513,7 +513,7 @@ export function MeetingBookingForm() {
           </div>
 
           <div>
-            <Label htmlFor="meeting-phone" className="sr-only">Phone or WhatsApp</Label>
+            <Label htmlFor="meeting-phone" className="mb-2 block text-xs font-medium text-[var(--ink-2)]">Phone or WhatsApp</Label>
             <Input
               id="meeting-phone"
               name="phone"
@@ -529,7 +529,7 @@ export function MeetingBookingForm() {
           </div>
 
           <div>
-            <Label htmlFor="meeting-agenda" className="sr-only">Agenda</Label>
+            <Label htmlFor="meeting-agenda" className="mb-2 block text-xs font-medium text-[var(--ink-2)]">Agenda</Label>
             <Textarea
               id="meeting-agenda"
               name="agenda"
@@ -538,7 +538,7 @@ export function MeetingBookingForm() {
               maxLength={3000}
               value={form.agenda}
               onChange={(event) => setForm((current) => ({ ...current, agenda: event.target.value }))}
-              className="min-h-[110px] resize-y rounded-none border-0 border-b border-[var(--line)] bg-transparent px-0 py-3 text-[15px] text-[var(--ink)] shadow-none placeholder:text-[var(--ink-3)] focus-visible:border-[var(--ink)] focus-visible:ring-0"
+              className="min-h-[120px] resize-y rounded-[10px] border border-[var(--line)] bg-[var(--card-bg)] px-3.5 py-3 text-[14px] text-[var(--ink)] shadow-none placeholder:text-[var(--ink-3)] focus-visible:border-[var(--ink)] focus-visible:ring-0"
               placeholder="What would you like to cover?"
             />
           </div>
@@ -546,7 +546,7 @@ export function MeetingBookingForm() {
           <Button
             type="submit"
             disabled={status === "loading"}
-            className="h-12 w-full rounded-[3px] bg-[var(--ink)] text-[15px] font-medium text-[var(--ground)] transition-colors duration-500 hover:bg-[var(--accent-from)]"
+            className="h-12 w-full rounded-[10px] bg-[var(--ink)] text-[15px] font-medium text-[var(--ground)] transition-colors duration-500 hover:bg-[var(--accent-from)]"
           >
             {status === "loading" ? (
               <LoaderCircle className="animate-spin" aria-hidden="true" />

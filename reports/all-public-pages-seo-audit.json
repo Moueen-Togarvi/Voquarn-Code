@@ -1,0 +1,5928 @@
+[
+  {
+    "path": "/",
+    "issues": [],
+    "status": 200,
+    "title": "Web Development, Apps, Games & AI in Pakistan | Voquarn Code",
+    "description": "Voquarn Code builds conversion-focused websites, mobile apps, games, and AI automation workflows for businesses in Pakistan and worldwide.",
+    "canonical": "https://www.voquarn.com",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "FAQPage"
+    ]
+  },
+  {
+    "path": "/about",
+    "issues": [],
+    "status": 200,
+    "title": "About Voquarn Code | Software Studio in Bahawalnagar, Pakistan",
+    "description": "Discover how Moueen Togarvi founded Voquarn Code in Bahawalnagar to help businesses go digital with practical, affordable software.",
+    "canonical": "https://www.voquarn.com/about",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "AboutPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/blog",
+    "issues": [],
+    "status": 200,
+    "title": "Voquarn Code Blog | Game Development, AI, Web & Sport",
+    "description": "Explore practical game development tutorials, AI workflows and web engineering guides, plus Voquarn Code’s coverage of international sport.",
+    "canonical": "https://www.voquarn.com/blog",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList",
+      "Blog"
+    ]
+  },
+  {
+    "path": "/blog/aeo-budget-planning-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AEO Budget: What Answer Engine Optimisation Costs and Returns",
+    "description": "How to budget for answer engine optimisation: what is measurable, what is not yet, and how to avoid paying premium rates for ordinary work.",
+    "canonical": "https://www.voquarn.com/blog/aeo-budget-planning-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/aeo-vs-seo-premium-buyer-guide-2026-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AEO vs SEO vs GEO: A Practical Buyer Guide for 2026",
+    "description": "Compare SEO, AEO and GEO deliverables, crawler controls, content quality and measurement before hiring an agency in Pakistan or internationally.",
+    "canonical": "https://www.voquarn.com/blog/aeo-vs-seo-premium-buyer-guide-2026-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/agent-plugins-1-implementation-service",
+    "issues": [],
+    "status": 200,
+    "title": "Agent Plugins 1.0 Compatibility Across Copilot Clients",
+    "description": "Plan an Agent Plugins 1.0 implementation with portable skills, controlled MCP configuration, compatibility tests, marketplace policy, and safe updates.",
+    "canonical": "https://www.voquarn.com/blog/agent-plugins-1-implementation-service",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/agent-to-agent-protocol",
+    "issues": [],
+    "status": 200,
+    "title": "Agent to Agent Protocol: A2A Integration and Failure Handling",
+    "description": "Plan an A2A integration with task ownership, Agent Cards, scoped permissions, cancellation, artifact checks and practical interoperability tests.",
+    "canonical": "https://www.voquarn.com/blog/agent-to-agent-protocol",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/agentic-commerce-readiness-catalog-checkout-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Agentic Commerce Readiness: Test Catalog to Checkout",
+    "description": "Prepare for agentic commerce by testing product discovery, variant data, UCP checkout, shipping limits and order recovery before expanding channels.",
+    "canonical": "https://www.voquarn.com/blog/agentic-commerce-readiness-catalog-checkout-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-agent-acceptance-testing-tool-actions-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI Agent Acceptance Testing: Verify Tools and Outcomes",
+    "description": "Design AI agent acceptance tests for permissions, tool arguments, retries, human approval and final record state before giving workflows more autonomy.",
+    "canonical": "https://www.voquarn.com/blog/ai-agent-acceptance-testing-tool-actions-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-agent-cost-optimization",
+    "issues": [],
+    "status": 200,
+    "title": "AI Agent Cost Optimization: Measure the Whole Completed Task",
+    "description": "Reduce AI agent operating cost by measuring completed tasks, removing unnecessary calls, bounding retries, improving context, and checking quality after changes.",
+    "canonical": "https://www.voquarn.com/blog/ai-agent-cost-optimization",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-agent-cyber-containment-consulting",
+    "issues": [],
+    "status": 200,
+    "title": "AI Agent Cyber Containment Consulting Guide",
+    "description": "Build an AI agent cyber containment program with isolated identities, action controls, monitoring, emergency shutdown, recovery tests, and clear ownership.",
+    "canonical": "https://www.voquarn.com/blog/ai-agent-cyber-containment-consulting",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-agent-governance-framework",
+    "issues": [],
+    "status": 200,
+    "title": "AI Agent Governance: Ownership, Releases and Operating Limits",
+    "description": "Govern deployed AI agents with named owners, explicit authority, evidence-based release gates, change reviews, incident controls and retirement checks.",
+    "canonical": "https://www.voquarn.com/blog/ai-agent-governance-framework",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-agent-handoff-design",
+    "issues": [],
+    "status": 200,
+    "title": "AI Agent Handoff Design: Reliable Human Takeover",
+    "description": "Design AI agent handoffs with useful case summaries, explicit ownership, durable state, approval expiry and recovery tests for human or agent takeover.",
+    "canonical": "https://www.voquarn.com/blog/ai-agent-handoff-design",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-agent-identity-management-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI Agent Identity Management: Scoped Workload Access",
+    "description": "Design agent identity with separate workload and user authority, scoped credentials, tenant checks, revocation tests and accountable service ownership.",
+    "canonical": "https://www.voquarn.com/blog/ai-agent-identity-management-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-agent-memory-architecture",
+    "issues": [],
+    "status": 200,
+    "title": "AI Agent Memory Architecture: What to Store and What to Forget",
+    "description": "Design AI agent memory architecture: memory types, retention and scoping rules, permission handling, retrieval quality, and the privacy obligations memory creates.",
+    "canonical": "https://www.voquarn.com/blog/ai-agent-memory-architecture",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-agent-monitoring-observability",
+    "issues": [],
+    "status": 200,
+    "title": "AI Agent Monitoring: Trace Actions, Cost and Real Outcomes",
+    "description": "Instrument AI agent workflows with useful traces, outcome metrics, privacy controls and failure alerts that explain what happened beyond model responses.",
+    "canonical": "https://www.voquarn.com/blog/ai-agent-monitoring-observability",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-assisted-quality-assurance-implementation-checklist-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI-Assisted QA: Review Generated Tests Before Trusting Them",
+    "description": "Use AI-assisted quality assurance for test ideas and failure triage while keeping expected behavior, assertions and release decisions independently verified.",
+    "canonical": "https://www.voquarn.com/blog/ai-assisted-quality-assurance-implementation-checklist-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-automation-cost-pakistan-workflow-budget-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI Automation Cost in Pakistan: Build a Workflow Budget",
+    "description": "Estimate AI automation cost in Pakistan from workflow volume, integrations, review effort and operating expenses, with a transparent budget example.",
+    "canonical": "https://www.voquarn.com/blog/ai-automation-cost-pakistan-workflow-budget-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-coding-agent-stacked-pull-request-workflow",
+    "issues": [],
+    "status": 200,
+    "title": "Stacked Pull Requests for AI Coding Agents in GitHub",
+    "description": "Design an AI coding agent stacked pull request workflow that keeps changes reviewable, preserves dependency order, and protects release quality.",
+    "canonical": "https://www.voquarn.com/blog/ai-coding-agent-stacked-pull-request-workflow",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-compliance-automation-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI Compliance Automation: Evidence and Review Architecture",
+    "description": "Design AI-assisted compliance workflows around evidence provenance, control owners, freshness, reviewer decisions and auditable exceptions.",
+    "canonical": "https://www.voquarn.com/blog/ai-compliance-automation-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-conversion-rate-optimization-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI Conversion Rate Optimization: What Works and What Is Sold",
+    "description": "Where machine learning genuinely improves conversion optimisation, where it is repackaged testing, and how to avoid fooling yourself with bad statistics.",
+    "canonical": "https://www.voquarn.com/blog/ai-conversion-rate-optimization-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-crawler-management",
+    "issues": [],
+    "status": 200,
+    "title": "AI Crawler Management: Robots Rules and Access Verification",
+    "description": "Manage AI crawler access with purpose-specific bot rules, verified traffic, CDN checks and a practical audit that separates discovery from indexing.",
+    "canonical": "https://www.voquarn.com/blog/ai-crawler-management",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-customer-onboarding-implementation-roadmap-v2-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI Customer Onboarding: A Roadmap to Verified Activation",
+    "description": "Build AI customer onboarding around product milestones, account permissions, reliable progress events, helpful guidance and measurable activation outcomes.",
+    "canonical": "https://www.voquarn.com/blog/ai-customer-onboarding-implementation-roadmap-v2-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-customer-service-agent-development",
+    "issues": [],
+    "status": 200,
+    "title": "AI Customer Service Agents: Knowledge, Actions and Escalation",
+    "description": "Develop a customer service AI agent with verified knowledge, account-bound actions, useful human escalation and tests based on actual support outcomes.",
+    "canonical": "https://www.voquarn.com/blog/ai-customer-service-agent-development",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-data-pipeline-development",
+    "issues": [],
+    "status": 200,
+    "title": "AI Data Pipeline Development: Quality, Lineage and Recovery",
+    "description": "Build AI data pipelines with explicit source contracts, quality gates, traceable transformations, safe backfills, and versioned datasets for reliable evaluation.",
+    "canonical": "https://www.voquarn.com/blog/ai-data-pipeline-development",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-data-readiness-implementation-checklist-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI Data Readiness Checklist: Sources, Access and Quality",
+    "description": "Assess AI data readiness through source ownership, parsing checks, permission tests, current records, deletion handling and a representative evaluation set.",
+    "canonical": "https://www.voquarn.com/blog/ai-data-readiness-implementation-checklist-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-document-processing-automation",
+    "issues": [],
+    "status": 200,
+    "title": "AI Document Processing: From Extraction to Verified Records",
+    "description": "Build document automation with traceable extraction, field validation, exception review, duplicate controls, and verified writes to business systems.",
+    "canonical": "https://www.voquarn.com/blog/ai-document-processing-automation",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-email-automation",
+    "issues": [],
+    "status": 200,
+    "title": "AI Email Automation: Draft, Review and Send Reliably",
+    "description": "Build AI email automation with verified recipients, source-backed drafts, approval checks, mailbox synchronization and recovery from uncertain sends.",
+    "canonical": "https://www.voquarn.com/blog/ai-email-automation",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-finance-automation",
+    "issues": [],
+    "status": 200,
+    "title": "AI Finance Automation: Reconciliation Before Posting",
+    "description": "Design finance automation for invoice intake and reconciliation with traceable extraction, deterministic checks, review queues and controlled ledger posting.",
+    "canonical": "https://www.voquarn.com/blog/ai-finance-automation",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-incident-response-plan",
+    "issues": [],
+    "status": 200,
+    "title": "AI Incident Response Plan: Preparing for Model Failures",
+    "description": "Build an AI incident response plan: incident types unique to AI systems, detection, containment including kill switches, investigation with traces, and remediation.",
+    "canonical": "https://www.voquarn.com/blog/ai-incident-response-plan",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-insurance-claims-automation",
+    "issues": [],
+    "status": 200,
+    "title": "AI Insurance Claims Automation: Intake, Evidence and Review",
+    "description": "Scope AI insurance claims automation for document intake, evidence extraction and adjuster review, with policy-version, access and failure checks.",
+    "canonical": "https://www.voquarn.com/blog/ai-insurance-claims-automation",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-invoice-extraction",
+    "issues": [],
+    "status": 200,
+    "title": "AI Invoice Extraction with a Reviewable JSON Schema",
+    "description": "Extract invoice fields into structured JSON, check totals and duplicate references, and route uncertain documents to a reviewer with source evidence.",
+    "canonical": "https://www.voquarn.com/blog/ai-invoice-extraction",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-knowledge-base-development",
+    "issues": [],
+    "status": 200,
+    "title": "AI Knowledge Base Development: Content Ownership and Answers",
+    "description": "Build an AI knowledge base with authoritative sources, answer ownership, permission-aware access, correction workflows and useful evidence-backed responses.",
+    "canonical": "https://www.voquarn.com/blog/ai-knowledge-base-development",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-meeting-assistant-development",
+    "issues": [],
+    "status": 200,
+    "title": "AI Meeting Assistant Development: Permissions and Action Accuracy",
+    "description": "Build an AI meeting assistant with authorized transcripts, source-linked notes, confirmed action items and controlled sharing. Includes a practical test.",
+    "canonical": "https://www.voquarn.com/blog/ai-meeting-assistant-development",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-model-routing-strategy",
+    "issues": [],
+    "status": 200,
+    "title": "AI Model Routing Strategy: Matching Requests to Models",
+    "description": "Design an AI model routing strategy: routing signals, cascade patterns, measuring router effectiveness, fallback handling, and avoiding complexity that costs more than it saves.",
+    "canonical": "https://www.voquarn.com/blog/ai-model-routing-strategy",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-native-application-development",
+    "issues": [],
+    "status": 200,
+    "title": "AI-Native Application Development: Designing Around Uncertainty",
+    "description": "Build AI-native applications properly: designing for probabilistic output, interface patterns that expose uncertainty, evaluation as a build gate, and cost architecture.",
+    "canonical": "https://www.voquarn.com/blog/ai-native-application-development",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-operations-automation-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI Operations Automation: Triage and Controlled Recovery",
+    "description": "Build AI operations workflows that correlate alerts, verify system state, execute bounded recovery steps and escalate incidents with useful evidence.",
+    "canonical": "https://www.voquarn.com/blog/ai-operations-automation-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-procurement-automation-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI Procurement Automation: Intake, Evidence and Approval",
+    "description": "Design procurement automation around structured requests, verified supplier evidence, comparable quotes, approval records and controlled purchase orders.",
+    "canonical": "https://www.voquarn.com/blog/ai-procurement-automation-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-quality-monitoring-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI Quality Monitoring: Rubrics, Sampling and Human Review",
+    "description": "Design AI quality monitoring for support work with clear rubrics, representative samples, reviewer calibration, explainable flags and corrective actions.",
+    "canonical": "https://www.voquarn.com/blog/ai-quality-monitoring-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-readiness-assessment",
+    "issues": [],
+    "status": 200,
+    "title": "AI Readiness Assessment: Decide What the Business Can Operate",
+    "description": "Assess AI readiness through workflow ownership, measurable value, people, integration authority, operating capacity, and a pilot with clear go-or-stop decisions.",
+    "canonical": "https://www.voquarn.com/blog/ai-readiness-assessment",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-revenue-operations-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI Revenue Operations: CRM Evidence Before Automation",
+    "description": "Design AI revenue operations around consistent CRM stages, reliable associations, reviewable forecasts and authorized updates with measurable outcomes.",
+    "canonical": "https://www.voquarn.com/blog/ai-revenue-operations-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-saas-product-development-architecture-blueprint-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AI SaaS Architecture: Tenant Safety, Usage and Entitlements",
+    "description": "Design an AI SaaS product with tenant-safe context, usage accounting, subscription entitlements, quality evaluation and a measurable customer workflow.",
+    "canonical": "https://www.voquarn.com/blog/ai-saas-product-development-architecture-blueprint-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-sales-agent-development",
+    "issues": [],
+    "status": 200,
+    "title": "AI Sales Agent Development: Inbound Qualification and CRM",
+    "description": "Build a sales AI assistant for inbound qualification, verified research, accurate CRM updates and seller-reviewed drafts without unsupported promises.",
+    "canonical": "https://www.voquarn.com/blog/ai-sales-agent-development",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-search-product-data-optimization-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Product Data for AI Search: Structuring a Catalogue to Be Cited",
+    "description": "How to structure a catalogue for AI assistants: attribute completeness, schema requirements, feed consistency, and what causes omission.",
+    "canonical": "https://www.voquarn.com/blog/ai-search-product-data-optimization-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-search-visibility-audit",
+    "issues": [],
+    "status": 200,
+    "title": "AI Search Visibility Audit: A Practical Method",
+    "description": "Run an AI search visibility audit: build a prompt set, sample assistant answers, check crawler access and rendering, and turn findings into a prioritized fix list.",
+    "canonical": "https://www.voquarn.com/blog/ai-search-visibility-audit",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-supply-chain-automation",
+    "issues": [],
+    "status": 200,
+    "title": "AI Supply Chain Automation: Exception Handling and Controls",
+    "description": "Plan AI supply chain automation around shipment exceptions, inventory evidence, supplier updates and approval controls, with a concrete failure test.",
+    "canonical": "https://www.voquarn.com/blog/ai-supply-chain-automation",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-support-ticket-routing",
+    "issues": [],
+    "status": 200,
+    "title": "AI Support Ticket Routing and Escalation Thresholds",
+    "description": "Choose support queues, estimate the cost of routing mistakes and test escalation rules with a worked example for a small customer service team.",
+    "canonical": "https://www.voquarn.com/blog/ai-support-ticket-routing",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-translation-quality",
+    "issues": [],
+    "status": 200,
+    "title": "AI Translation Quality Checks for Product Localisation",
+    "description": "Evaluate AI translations in the interface where customers see them. Check placeholders, meaning, layout and terminology with a release review sheet.",
+    "canonical": "https://www.voquarn.com/blog/ai-translation-quality",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ai-workflow-automation-company",
+    "issues": [],
+    "status": 200,
+    "title": "AI Workflow Automation Company: How to Evaluate Delivery",
+    "description": "Compare AI workflow automation companies using a shared pilot, measurable acceptance, integration evidence, operating costs and clear ownership.",
+    "canonical": "https://www.voquarn.com/blog/ai-workflow-automation-company",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/answer-engine-optimization-agency",
+    "issues": [],
+    "status": 200,
+    "title": "Answer Engine Optimization Agency: How to Choose One",
+    "description": "How to select an answer engine optimization agency: scope, deliverables, measurement methods, pricing models, and the claims that signal an unqualified provider.",
+    "canonical": "https://www.voquarn.com/blog/answer-engine-optimization-agency",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/api-security-testing-services",
+    "issues": [],
+    "status": 200,
+    "title": "API Security Testing Services: Scope and Acceptance Guide",
+    "description": "Scope API security testing around tenant authorization, sensitive fields, business workflows and abuse limits, with useful evidence and a retest plan.",
+    "canonical": "https://www.voquarn.com/blog/api-security-testing-services",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/aws-vs-azure-for-startups-2026",
+    "issues": [],
+    "status": 200,
+    "title": "AWS vs Azure for Startups After Free Credits Expire",
+    "description": "Choose AWS or Azure for a startup using confirmed credits, post-credit costs, customer requirements, team capability and a practical migration assessment.",
+    "canonical": "https://www.voquarn.com/blog/aws-vs-azure-for-startups-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/aws-vs-azure-startups",
+    "issues": [],
+    "status": 200,
+    "title": "AWS ECS vs Azure Container Apps: A Deployment Comparison",
+    "description": "Compare AWS ECS on Fargate with Azure Container Apps by deploying one service and testing identity, updates, recovery, database access and operating costs.",
+    "canonical": "https://www.voquarn.com/blog/aws-vs-azure-startups",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/b2b-saas-development-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "B2B SaaS Architecture: Workflows, Roles and Product Boundaries",
+    "description": "Design B2B SaaS around a repeatable customer workflow, explicit organization roles, durable business states, controlled integrations, and useful activation metrics.",
+    "canonical": "https://www.voquarn.com/blog/b2b-saas-development-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/client-portal-development-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Client Portal Architecture: Access, Documents and Approvals",
+    "description": "Build a client portal with clear account access, versioned documents, traceable approvals, reliable notifications, and an onboarding path clients can complete.",
+    "canonical": "https://www.voquarn.com/blog/client-portal-development-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/cloud-native-application-development-company",
+    "issues": [],
+    "status": 200,
+    "title": "Choosing a Cloud-Native Application Development Company",
+    "description": "Evaluate a cloud-native development company through workload design, managed-service choices, recovery demonstrations, operating costs, and ownership terms.",
+    "canonical": "https://www.voquarn.com/blog/cloud-native-application-development-company",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/code-review-agent-skills-implementation-service",
+    "issues": [],
+    "status": 200,
+    "title": "How to Configure GitHub Copilot Code Review Rules",
+    "description": "Plan a code review agent skills implementation that applies team standards, uses controlled context, produces attributable findings, and improves safely.",
+    "canonical": "https://www.voquarn.com/blog/code-review-agent-skills-implementation-service",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/coding-agent-reasoning-level-governance",
+    "issues": [],
+    "status": 200,
+    "title": "How to Choose GitHub Copilot Reasoning Effort by Task",
+    "description": "Govern coding-agent reasoning levels with task tiers, cost budgets, evaluation evidence, escalation rules, reporting, and human review boundaries.",
+    "canonical": "https://www.voquarn.com/blog/coding-agent-reasoning-level-governance",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/copa-del-rey-round-of-32-december-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Copa del Rey Schedule for December 2026 in Spain and Pakistan",
+    "description": "Find all 16 Spanish Cup ties across 15–17 December, with Spain and Pakistan dates, simultaneous kickoffs and a guide to the single-match round.",
+    "canonical": "https://www.voquarn.com/blog/copa-del-rey-round-of-32-december-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/copilot-jetbrains-enterprise-settings-rollout",
+    "issues": [],
+    "status": 200,
+    "title": "GitHub Copilot for JetBrains Enterprise Settings Guide",
+    "description": "Roll out GitHub Copilot enterprise settings across JetBrains IDEs with plugin governance, MCP allowlists, telemetry controls, permissions, and validation.",
+    "canonical": "https://www.voquarn.com/blog/copilot-jetbrains-enterprise-settings-rollout",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/core-web-vitals-optimization-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Core Web Vitals: Architecture Fixes for Slow Websites",
+    "description": "Diagnose LCP, INP and CLS by page template, then fix image discovery, JavaScript work and layout shifts with a measured release plan.",
+    "canonical": "https://www.voquarn.com/blog/core-web-vitals-optimization-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/custom-software-development-pakistan-procurement-checklist-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Custom Software Development in Pakistan: Buyer Checklist",
+    "description": "Choose a custom software development company in Pakistan using a scope, ownership, security and delivery checklist for local and international buyers.",
+    "canonical": "https://www.voquarn.com/blog/custom-software-development-pakistan-procurement-checklist-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/custom-software-vs-low-code",
+    "issues": [],
+    "status": 200,
+    "title": "Custom Software vs Low-Code: Workflow Fit, Licensing and Exit",
+    "description": "Compare custom software and low-code platforms using workflow exceptions, permissions, connector limits, licensing, release controls and a practical exit test.",
+    "canonical": "https://www.voquarn.com/blog/custom-software-vs-low-code",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/dedicated-software-development-team-startups",
+    "issues": [],
+    "status": 200,
+    "title": "Dedicated Software Team for Startups: An Operating Guide",
+    "description": "Structure a dedicated startup software team with clear product decisions, named capacity, delivery evidence, onboarding and an achievable handover.",
+    "canonical": "https://www.voquarn.com/blog/dedicated-software-development-team-startups",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/devsecops-automation-production-deployment-2026",
+    "issues": [],
+    "status": 200,
+    "title": "DevSecOps Deployment: Protecting the Build and Release Path",
+    "description": "Secure production delivery with constrained workflow permissions, trusted build inputs, short-lived cloud access, artifact identity, and tested release recovery.",
+    "canonical": "https://www.voquarn.com/blog/devsecops-automation-production-deployment-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/django-rest-api-development-architecture-blueprint-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Django REST API Architecture: Permissions and Transactions",
+    "description": "Structure a Django REST API around scoped queries, explicit serializer fields, business transactions, efficient reads and authorization regression tests.",
+    "canonical": "https://www.voquarn.com/blog/django-rest-api-development-architecture-blueprint-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/django-saas-development-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Django SaaS Architecture: Tenants, Entitlements and Jobs",
+    "description": "Plan a Django SaaS around organization membership, data isolation, subscription entitlements, background jobs and safe tenant operations.",
+    "canonical": "https://www.voquarn.com/blog/django-saas-development-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/django-vs-laravel-business-apps",
+    "issues": [],
+    "status": 200,
+    "title": "Django vs Laravel for Business Applications",
+    "description": "Compare Django and Laravel for business apps: admin workflows, data models, background jobs, deployment and an order-management test before choosing.",
+    "canonical": "https://www.voquarn.com/blog/django-vs-laravel-business-apps",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/ecommerce-semantic-search",
+    "issues": [],
+    "status": 200,
+    "title": "Ecommerce Semantic Search for Product Catalogues",
+    "description": "Combine exact product codes, filters and semantic matching in an online store. Use a realistic set of shopping queries to measure relevance.",
+    "canonical": "https://www.voquarn.com/blog/ecommerce-semantic-search",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/enterprise-agent-delegation-readiness-assessment",
+    "issues": [],
+    "status": 200,
+    "title": "Enterprise Agent Delegation Readiness Assessment",
+    "description": "Assess whether enterprise workflows are ready for agent delegation by reviewing outcomes, access, context, evaluations, operations, and accountable ownership.",
+    "canonical": "https://www.voquarn.com/blog/enterprise-agent-delegation-readiness-assessment",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/enterprise-llm-gateway-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Enterprise LLM Gateway Architecture: Identity and Policy",
+    "description": "Design an enterprise LLM gateway with application identity, approved model access, bounded budgets, privacy-aware logs, and predictable behavior during failures.",
+    "canonical": "https://www.voquarn.com/blog/enterprise-llm-gateway-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/eu-ai-act-compliance-software",
+    "issues": [],
+    "status": 200,
+    "title": "EU AI Act Timeline for Software Teams and Product Owners",
+    "description": "Review EU AI Act roles, application dates and engineering evidence for software teams using third-party models, with current Commission references.",
+    "canonical": "https://www.voquarn.com/blog/eu-ai-act-compliance-software",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/fa-cup-third-round-draw-january-2027",
+    "issues": [],
+    "status": 200,
+    "title": "FA Cup Third Round Draw and January 2027 Fixture Guide",
+    "description": "Find all 32 third-round ties, which clubs play at home, the January fixture window and the dates that take the FA Cup through to the May final.",
+    "canonical": "https://www.voquarn.com/blog/fa-cup-third-round-draw-january-2027",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/fastapi-ai-backend-architecture-blueprint-2026",
+    "issues": [],
+    "status": 200,
+    "title": "FastAPI AI Backend Architecture: Jobs, Limits and Results",
+    "description": "Design a FastAPI AI backend with request validation, authorized retrieval, bounded model calls, durable jobs and explicit failure and cancellation behavior.",
+    "canonical": "https://www.voquarn.com/blog/fastapi-ai-backend-architecture-blueprint-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/fastapi-vs-django-rest-framework",
+    "issues": [],
+    "status": 200,
+    "title": "FastAPI vs Django REST Framework",
+    "description": "Compare FastAPI and Django REST Framework on validation, ORM integration, permissions, async work and an API test that includes tenant isolation.",
+    "canonical": "https://www.voquarn.com/blog/fastapi-vs-django-rest-framework",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/finops-company-selection-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Choosing a FinOps Company: What They Do and What They Charge",
+    "description": "How FinOps providers are structured and priced, the difference between tooling resellers and practitioners, and the terms that decide real savings.",
+    "canonical": "https://www.voquarn.com/blog/finops-company-selection-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/flutter-vs-react-native-startups",
+    "issues": [],
+    "status": 200,
+    "title": "Flutter vs React Native: A Startup Prototype Checklist",
+    "description": "Compare Flutter and React Native using your hardest mobile workflow: native integrations, offline recovery, accessibility, testing and release ownership.",
+    "canonical": "https://www.voquarn.com/blog/flutter-vs-react-native-startups",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/game-prototype-core-loop",
+    "issues": [],
+    "status": 200,
+    "title": "How to Prototype a Game Core Loop in One Room",
+    "description": "Build a one-room courier game with a meaningful choice, a quick reset and a playtest that reveals whether players want another round.",
+    "canonical": "https://www.voquarn.com/blog/game-prototype-core-loop",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/game-save-system-design",
+    "issues": [],
+    "status": 200,
+    "title": "Game Save System Design for Updates and Recovery",
+    "description": "Design checkpoints that survive interrupted writes, changed levels and old save files. Follow a puzzle game through a version migration and recovery test.",
+    "canonical": "https://www.voquarn.com/blog/game-save-system-design",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/game-ui-accessibility",
+    "issues": [],
+    "status": 200,
+    "title": "Game UI Accessibility for Small Screens and Controllers",
+    "description": "Test a game inventory for readable labels, clear controller focus, colour-independent feedback and usable layouts on a phone and a television.",
+    "canonical": "https://www.voquarn.com/blog/game-ui-accessibility",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/generative-ai-security-testing",
+    "issues": [],
+    "status": 200,
+    "title": "Generative AI Security Testing: Boundaries and Evidence",
+    "description": "Test generative AI applications for data leaks, unauthorized tool actions, indirect instructions, unsafe output handling and recoverable failures.",
+    "canonical": "https://www.voquarn.com/blog/generative-ai-security-testing",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/generative-engine-optimization-services",
+    "issues": [],
+    "status": 200,
+    "title": "Generative Engine Optimization Services: A Buyer's Guide",
+    "description": "Evaluate generative engine optimization services: what GEO changes about search, how citations are earned, what to measure, and how to judge an agency proposal.",
+    "canonical": "https://www.voquarn.com/blog/generative-engine-optimization-services",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/github-copilot-microsoft-teams-integration-consulting",
+    "issues": [],
+    "status": 200,
+    "title": "GitHub Copilot in Microsoft Teams for Project Handoffs",
+    "description": "Deploy GitHub Copilot in Microsoft Teams with meeting-to-task boundaries, repository selection, cloud sandbox policy, budgets, and human approvals.",
+    "canonical": "https://www.voquarn.com/blog/github-copilot-microsoft-teams-integration-consulting",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/github-copilot-model-deprecation-migration-service",
+    "issues": [],
+    "status": 200,
+    "title": "GitHub Copilot Model Retirement and Migration Checklist",
+    "description": "Migrate GitHub Copilot workflows away from retiring models using inventory, replacement evaluations, policy updates, cost controls, rollout rings, and rollback.",
+    "canonical": "https://www.voquarn.com/blog/github-copilot-model-deprecation-migration-service",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/github-copilot-slack-workflow-implementation-service",
+    "issues": [],
+    "status": 200,
+    "title": "GitHub Copilot in Slack for Engineering Teams",
+    "description": "Implement GitHub Copilot workflows in Slack with repository boundaries, shared agent sessions, approval controls, budgets, evidence, and safe rollout.",
+    "canonical": "https://www.voquarn.com/blog/github-copilot-slack-workflow-implementation-service",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/github-oauth-refresh-token-migration-service",
+    "issues": [],
+    "status": 200,
+    "title": "GitHub OAuth Refresh Tokens and App Migration Planning",
+    "description": "Migrate a GitHub OAuth app to expiring access tokens, safe refresh-token rotation, explicit callback URLs, and observable failure recovery.",
+    "canonical": "https://www.voquarn.com/blog/github-oauth-refresh-token-migration-service",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/guardrails-as-code-implementation-checklist-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Guardrails as Code: Policies, Enforcement and Exceptions",
+    "description": "Implement guardrails as code with versioned policies, trusted decision inputs, runtime enforcement, regression tests and accountable exceptions.",
+    "canonical": "https://www.voquarn.com/blog/guardrails-as-code-implementation-checklist-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/headless-cms-vs-traditional-cms",
+    "issues": [],
+    "status": 200,
+    "title": "Headless CMS vs Traditional CMS: An Editorial Decision",
+    "description": "Choose a headless or traditional CMS by testing editing, previews, content reuse, localization, publishing reliability and migration responsibilities.",
+    "canonical": "https://www.voquarn.com/blog/headless-cms-vs-traditional-cms",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/headless-ecommerce-development-company",
+    "issues": [],
+    "status": 200,
+    "title": "Headless Ecommerce Company: What to Verify Before Hiring",
+    "description": "Evaluate a headless ecommerce development company using a complete buying journey, integration boundaries, merchant editing and operating evidence.",
+    "canonical": "https://www.voquarn.com/blog/headless-ecommerce-development-company",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/headless-shopify-hydrogen-architecture-blueprint-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Shopify Hydrogen Architecture: Catalog, Cart and Accounts",
+    "description": "Design a Hydrogen storefront with clear catalog caching, cart mutations, customer sessions, checkout handoff and operational failure boundaries.",
+    "canonical": "https://www.voquarn.com/blog/headless-shopify-hydrogen-architecture-blueprint-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/healthcare-product-engineering-services-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Product Engineering for Healthcare: Regulatory Reality and Delivery",
+    "description": "How healthcare delivery differs: regulatory classification, interoperability standards, clinical safety duties, and practices that survive audit.",
+    "canonical": "https://www.voquarn.com/blog/healthcare-product-engineering-services-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/hiring-dedicated-python-team-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Hiring a Dedicated Python Team: Structure, Cost, and What Goes Wrong",
+    "description": "How dedicated Python teams are priced and structured, rate benchmarks by region, and the contract terms that decide whether it succeeds.",
+    "canonical": "https://www.voquarn.com/blog/hiring-dedicated-python-team-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/intelligent-document-processing-uk-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Intelligent Document Processing in the UK: Accuracy, Cost, and Limits",
+    "description": "What document processing achieves on UK business documents, how accuracy should be measured, and where exception handling dominates cost.",
+    "canonical": "https://www.voquarn.com/blog/intelligent-document-processing-uk-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/internal-tools-development-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Internal Tools Architecture: Safe Actions and Clear Ownership",
+    "description": "Design internal tools with task-specific permissions, validated operations, reviewable bulk actions, useful audit records, and ownership beyond the first release.",
+    "canonical": "https://www.voquarn.com/blog/internal-tools-development-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/knowledge-graph-rag",
+    "issues": [],
+    "status": 200,
+    "title": "Knowledge Graph RAG: When Relationships Matter",
+    "description": "Decide when graph retrieval helps: entity matching, evidence paths, document permissions, graph updates and a practical comparison against vector search.",
+    "canonical": "https://www.voquarn.com/blog/knowledge-graph-rag",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/legacy-software-modernization-uk-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Legacy Software Modernization in the UK: Approaches and Real Costs",
+    "description": "How UK organisations approach legacy modernisation: strangler fig versus rewrite, cost drivers, procurement realities, and failure patterns.",
+    "canonical": "https://www.voquarn.com/blog/legacy-software-modernization-uk-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/llm-citation-tracking",
+    "issues": [],
+    "status": 200,
+    "title": "LLM Citation Tracking: A Reproducible Measurement Method",
+    "description": "Measure sampled AI citations separately from referral visits and leads, using a fixed question set, saved evidence and transparent reporting limits.",
+    "canonical": "https://www.voquarn.com/blog/llm-citation-tracking",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/llmops-consulting-what-to-expect-2026",
+    "issues": [],
+    "status": 200,
+    "title": "LLMOps Consulting: Scope, Cost, and What Should Be Delivered",
+    "description": "What LLMOps consulting should cover, how engagements are priced, the deliverables that indicate real capability, and the warning signs.",
+    "canonical": "https://www.voquarn.com/blog/llmops-consulting-what-to-expect-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/llms-txt-implementation",
+    "issues": [],
+    "status": 200,
+    "title": "llms.txt Implementation: A Useful Guide Without SEO Promises",
+    "description": "Create and maintain an accurate llms.txt guide with the current proposal, canonical content links, optional Markdown pages and practical validation checks.",
+    "canonical": "https://www.voquarn.com/blog/llms-txt-implementation",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/man-city-bradford-carabao-cup-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Man City vs Bradford City and Two Routes to the Last Eight",
+    "description": "Trace Bradford and Manchester City through their League Cup ties, see where penalties changed each route and find the separate FA Cup fixtures.",
+    "canonical": "https://www.voquarn.com/blog/man-city-bradford-carabao-cup-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/mcp-server-development",
+    "issues": [],
+    "status": 200,
+    "title": "MCP Server Development: Contracts, Authorization and Testing",
+    "description": "Build an MCP server with clear tool contracts, audience-bound authorization, safe resource access, useful errors and tests across real agent clients.",
+    "canonical": "https://www.voquarn.com/blog/mcp-server-development",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/mobile-game-frame-pacing",
+    "issues": [],
+    "status": 200,
+    "title": "Mobile Game Performance and Frame Pacing on Android",
+    "description": "Diagnose uneven movement in an Android game with frame times, repeatable device tests and a worked example of a busy market scene.",
+    "canonical": "https://www.voquarn.com/blog/mobile-game-frame-pacing",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/monolith-vs-microservices-startups",
+    "issues": [],
+    "status": 200,
+    "title": "Monolith vs Microservices: A Startup Architecture Decision",
+    "description": "Choose a modular monolith or microservices from team ownership, transaction boundaries and operating needs, with an order-processing example.",
+    "canonical": "https://www.voquarn.com/blog/monolith-vs-microservices-startups",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/multi-agent-system-architecture",
+    "issues": [],
+    "status": 200,
+    "title": "Multi-Agent System Architecture: When Multiple Agents Help",
+    "description": "Design multi-agent system architecture deliberately: coordination patterns, shared state, failure modes, cost control, and when a single agent is the better answer.",
+    "canonical": "https://www.voquarn.com/blog/multi-agent-system-architecture",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/multi-tenant-saas-architecture-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Multi-Tenant SaaS Architecture: Isolation and Operations",
+    "description": "Choose a SaaS tenant isolation model, carry tenant context through jobs and caches, test cross-account access, and plan recovery before onboarding customers.",
+    "canonical": "https://www.voquarn.com/blog/multi-tenant-saas-architecture-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/multilingual-ai-transcription",
+    "issues": [],
+    "status": 200,
+    "title": "How to Test Urdu and English AI Transcription Accuracy",
+    "description": "Measure code-switching, names, numbers and missing words in Urdu and English transcripts with a small test set and a worked word error rate example.",
+    "canonical": "https://www.voquarn.com/blog/multilingual-ai-transcription",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/native-app-vs-progressive-web-app",
+    "issues": [],
+    "status": 200,
+    "title": "Native App vs PWA: Device Features, Offline Work and Distribution",
+    "description": "Choose a native app or PWA by testing device permissions, offline recovery, installation, app-store distribution and the phones your customers actually use.",
+    "canonical": "https://www.voquarn.com/blog/native-app-vs-progressive-web-app",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/nextjs-16-3-architecture-guide-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Next.js 16.3 App Router Architecture and Migration Guide",
+    "description": "Plan a Next.js 16.3 application with clear server boundaries, explicit caching, route metadata, error handling and a version-aware release process.",
+    "canonical": "https://www.voquarn.com/blog/nextjs-16-3-architecture-guide-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/nextjs-ecommerce-development-architecture-blueprint-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Next.js Ecommerce Architecture: Catalog, Cart and Checkout",
+    "description": "Design a Next.js storefront with separate public and private data, intentional caching, authorized cart changes and reliable checkout and product discovery.",
+    "canonical": "https://www.voquarn.com/blog/nextjs-ecommerce-development-architecture-blueprint-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/nextjs-instant-navigation-audit-service",
+    "issues": [],
+    "status": 200,
+    "title": "Next.js Slow Navigation Fixes and Route Audit Checklist",
+    "description": "Learn how a Next.js instant navigation audit finds slow route transitions, selects the right rendering strategy, and proves improvements with repeatable tests.",
+    "canonical": "https://www.voquarn.com/blog/nextjs-instant-navigation-audit-service",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/nextjs-security-patch-readiness-service",
+    "issues": [],
+    "status": 200,
+    "title": "Next.js Security Updates and Patch Verification Checklist",
+    "description": "Prepare a Next.js application for scheduled security patches with dependency inventory, regression tests, rollout controls, monitoring, and verified rollback.",
+    "canonical": "https://www.voquarn.com/blog/nextjs-security-patch-readiness-service",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/nextjs-technical-seo-audit-checklist-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Next.js Technical SEO Audit: Canonicals to Crawl Evidence",
+    "description": "Audit a Next.js site for rendered metadata, canonical URLs, pagination, robots.txt, sitemap.xml and source failures using concrete release checks.",
+    "canonical": "https://www.voquarn.com/blog/nextjs-technical-seo-audit-checklist-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/nextjs-vs-nuxt-comparison",
+    "issues": [],
+    "status": 200,
+    "title": "Next.js vs Nuxt: Rendering, Deployment and Team Fit",
+    "description": "Compare Next.js and Nuxt using public content, private account pages, CMS previews and cache invalidation, with a practical deployment evaluation.",
+    "canonical": "https://www.voquarn.com/blog/nextjs-vs-nuxt-comparison",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/nextjs-vs-wordpress-business-website",
+    "issues": [],
+    "status": 200,
+    "title": "Next.js vs WordPress: Editing, Features and Website Ownership",
+    "description": "Compare Next.js and WordPress for business websites through editing workflows, custom features, search delivery, maintenance and a practical acceptance test.",
+    "canonical": "https://www.voquarn.com/blog/nextjs-vs-wordpress-business-website",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/nodejs-vs-python-backend",
+    "issues": [],
+    "status": 200,
+    "title": "Node.js vs Python Backend: Workload and Team Guide",
+    "description": "Compare Node.js and Python backends for API concurrency, CPU work, data processing and operations, with a repeatable workload test and clear tradeoffs.",
+    "canonical": "https://www.voquarn.com/blog/nodejs-vs-python-backend",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/npm-publish-pipeline-security-audit",
+    "issues": [],
+    "status": 200,
+    "title": "npm Publishing Checklist for Reliable Package Releases",
+    "description": "Audit an npm publishing pipeline for provenance, staged approval, malware-scan delays, dual-use declarations, token scope, and release recovery.",
+    "canonical": "https://www.voquarn.com/blog/npm-publish-pipeline-security-audit",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/on-device-ai-development",
+    "issues": [],
+    "status": 200,
+    "title": "On-Device AI Development: Runtime, Offline Use and Updates",
+    "description": "Evaluate on-device AI with real hardware tests, memory and thermal budgets, explicit offline behavior, controlled cloud fallback, and safe model updates.",
+    "canonical": "https://www.voquarn.com/blog/on-device-ai-development",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/openai-zero-data-retention-architecture-consulting",
+    "issues": [],
+    "status": 200,
+    "title": "OpenAI Zero Data Retention and API Endpoint Eligibility",
+    "description": "Design an OpenAI zero data retention architecture with stateless requests, customer-controlled state, privacy-safe monitoring, key ownership, and incident evidence.",
+    "canonical": "https://www.voquarn.com/blog/openai-zero-data-retention-architecture-consulting",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/pakistan-west-indies-women-december-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Pakistan vs West Indies Women and the Chase from 0 for 2",
+    "description": "Reconstruct the decisive T20I in Roseau, compare two recovery partnerships and find the December ODI dates from the Pakistan Cricket Board.",
+    "canonical": "https://www.voquarn.com/blog/pakistan-west-indies-women-december-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/platform-engineering-services-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Platform Engineering Architecture: Useful Self-Service",
+    "description": "Design a platform engineering service around a real developer journey, supported templates, safe self-service, ownership and measurable adoption.",
+    "canonical": "https://www.voquarn.com/blog/platform-engineering-services-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/platformer-jump-design",
+    "issues": [],
+    "status": 200,
+    "title": "Platformer Jump Design with Coyote Time and Input Buffering",
+    "description": "Calculate jump height, airtime and platform spacing, then test coyote time and buffered inputs with a reproducible platformer movement exercise.",
+    "canonical": "https://www.voquarn.com/blog/platformer-jump-design",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/postgresql-vs-mysql-saas",
+    "issues": [],
+    "status": 200,
+    "title": "PostgreSQL vs MySQL for SaaS",
+    "description": "Compare PostgreSQL and MySQL for SaaS tenant isolation, JSON indexing, transactions and recovery, with a realistic database evaluation plan.",
+    "canonical": "https://www.voquarn.com/blog/postgresql-vs-mysql-saas",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/private-ai-deployment-fintech-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Private AI for Fintech: Deployment Patterns Under Real Constraints",
+    "description": "How financial institutions deploy AI without sending regulated data to third parties: isolation patterns, audit needs, and model-risk governance.",
+    "canonical": "https://www.voquarn.com/blog/private-ai-deployment-fintech-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/prompt-caching-implementation",
+    "issues": [],
+    "status": 200,
+    "title": "Prompt Caching Costs and Cache Hit Rate Explained",
+    "description": "Implement prompt caching with stable prefixes, provider-specific usage accounting, realistic cost tests, tenant boundaries and safe content updates.",
+    "canonical": "https://www.voquarn.com/blog/prompt-caching-implementation",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/prompt-injection-defense",
+    "issues": [],
+    "status": 200,
+    "title": "Prompt Injection Defense: Practical Controls That Work",
+    "description": "Build prompt injection defense into AI systems: why filtering fails, architectural controls that hold, authorization design, testing methods, and incident response.",
+    "canonical": "https://www.voquarn.com/blog/prompt-injection-defense",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/python-automation-services-production-deployment-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Python Automation Deployment: Reliable Jobs and Recovery",
+    "description": "Move Python automation into production with reproducible environments, retry-safe writes, durable job state, useful alerts, and tested recovery procedures.",
+    "canonical": "https://www.voquarn.com/blog/python-automation-services-production-deployment-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/python-vs-php-web-development",
+    "issues": [],
+    "status": 200,
+    "title": "Python vs PHP for Web Development",
+    "description": "Compare Python and PHP for a business website or web application using frameworks, hosting, background work, existing code and a practical delivery test.",
+    "canonical": "https://www.voquarn.com/blog/python-vs-php-web-development",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/rag-evaluation-framework",
+    "issues": [],
+    "status": 200,
+    "title": "RAG Evaluation Framework: Retrieval and Answer Quality",
+    "description": "Build a RAG release evaluation with evidence labels, retrieval and answer checks, permission tests, calibrated reviewers and versioned regression results.",
+    "canonical": "https://www.voquarn.com/blog/rag-evaluation-framework",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/rag-pipeline-development",
+    "issues": [],
+    "status": 200,
+    "title": "RAG Pipeline Development: Updates, Permissions and Recovery",
+    "description": "Build a RAG pipeline that tracks source revisions, preserves permissions, handles partial ingestion, removes stale chunks and supports tested index changes.",
+    "canonical": "https://www.voquarn.com/blog/rag-pipeline-development",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/rag-vs-fine-tuning",
+    "issues": [],
+    "status": 200,
+    "title": "RAG vs Fine-Tuning: Choose Knowledge, Behavior or Both",
+    "description": "Choose RAG or fine-tuning by knowledge freshness, citations, model behavior and evaluation needs, with a practical pilot for business AI systems.",
+    "canonical": "https://www.voquarn.com/blog/rag-vs-fine-tuning",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/react-vs-angular-startups",
+    "issues": [],
+    "status": 200,
+    "title": "React vs Angular for Startups",
+    "description": "Choose React or Angular for a startup using routing, forms, rendering, team conventions and a practical onboarding-flow test instead of popularity.",
+    "canonical": "https://www.voquarn.com/blog/react-vs-angular-startups",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/react-vs-vue-enterprise-apps",
+    "issues": [],
+    "status": 200,
+    "title": "React vs Vue for Enterprise Apps: Team and Workflow Fit",
+    "description": "Evaluate React and Vue for enterprise interfaces using a real approval workflow, component ownership, state boundaries, accessibility and upgrade effort.",
+    "canonical": "https://www.voquarn.com/blog/react-vs-vue-enterprise-apps",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/responsible-ai-implementation-services",
+    "issues": [],
+    "status": 200,
+    "title": "Responsible AI Implementation: Controls That Reach Production",
+    "description": "Turn responsible AI principles into an owned system inventory, risk decisions, testable controls, release evidence, user recourse, and an operational review process.",
+    "canonical": "https://www.voquarn.com/blog/responsible-ai-implementation-services",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/rest-api-vs-graphql",
+    "issues": [],
+    "status": 200,
+    "title": "REST API vs GraphQL: Queries, Caching and Ownership",
+    "description": "Compare REST and GraphQL for real client journeys, including response shape, caching, authorization, query cost and schema evolution.",
+    "canonical": "https://www.voquarn.com/blog/rest-api-vs-graphql",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/retrieval-evaluation-metrics",
+    "issues": [],
+    "status": 200,
+    "title": "Retrieval Evaluation Metrics for RAG Systems",
+    "description": "Choose and apply retrieval evaluation metrics: recall and precision at k, ranking measures, faithfulness, building a test set, and diagnosing whether retrieval or generation failed.",
+    "canonical": "https://www.voquarn.com/blog/retrieval-evaluation-metrics",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/saas-billing-platform-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "SaaS Billing Architecture: Events, Access and Reconciliation",
+    "description": "Design SaaS billing around verified events, durable processing, explicit feature entitlements, usage records, and reconciliation of payment and access state.",
+    "canonical": "https://www.voquarn.com/blog/saas-billing-platform-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/saas-mvp-budget-pakistan-scope-acceptance-2026",
+    "issues": [],
+    "status": 200,
+    "title": "SaaS MVP Budget in Pakistan: Scope Before the Estimate",
+    "description": "Build a SaaS MVP budget for a Pakistan-based or international team by defining the first user journey, tenant boundaries, integrations and acceptance.",
+    "canonical": "https://www.voquarn.com/blog/saas-mvp-budget-pakistan-scope-acceptance-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/schema-markup-for-ai-search",
+    "issues": [],
+    "status": 200,
+    "title": "Schema Markup for AI Search: Accurate Entities and Claims",
+    "description": "Choose structured data that matches your visible content, connect authors and services accurately, and test markup without promising AI citations.",
+    "canonical": "https://www.voquarn.com/blog/schema-markup-for-ai-search",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/self-hosted-llm-cost-calculator-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Self-Hosted LLM Cost Calculator and API Break-Even Guide",
+    "description": "Compare self-hosted LLM and API costs with explicit token prices, measured capacity, accepted-task quality and a worked illustrative budget.",
+    "canonical": "https://www.voquarn.com/blog/self-hosted-llm-cost-calculator-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/serverless-vs-containers",
+    "issues": [],
+    "status": 200,
+    "title": "Serverless vs Containers: Choose by Workload and Operating Model",
+    "description": "Compare function runtimes, managed containers and container clusters using execution time, traffic shape, scaling, retries, dependencies and operating costs.",
+    "canonical": "https://www.voquarn.com/blog/serverless-vs-containers",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/shadow-ai-governance-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Shadow AI Governance: Finding and Managing Unsanctioned AI Use",
+    "description": "How to discover unsanctioned AI use, assess the actual risk rather than the imagined one, and build policy people follow instead of circumvent.",
+    "canonical": "https://www.voquarn.com/blog/shadow-ai-governance-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/shopify-analytics-app-development-implementation-checklist-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Shopify Analytics App: Events, Revenue and Reconciliation",
+    "description": "Build a Shopify analytics app with defined metrics, consent-aware events, duplicate handling, currency rules and reconciliation against commerce records.",
+    "canonical": "https://www.voquarn.com/blog/shopify-analytics-app-development-implementation-checklist-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/shopify-checkout-extensions-implementation-checklist-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Shopify Checkout Extensions: Implementation Checklist",
+    "description": "Verify Shopify checkout extension targets, plan eligibility, backend authentication, failure behavior, accessibility and merchant activation before launch.",
+    "canonical": "https://www.voquarn.com/blog/shopify-checkout-extensions-implementation-checklist-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/shopify-migration-services-guide",
+    "issues": [],
+    "status": 200,
+    "title": "Shopify Migration Services: Data, Redirects and Cutover",
+    "description": "Plan a Shopify migration around catalog mapping, customer access, order history, URL redirects, integrations and a rehearsed cutover with reconciliation.",
+    "canonical": "https://www.voquarn.com/blog/shopify-migration-services-guide",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/shopify-speed-optimization-checklist-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Shopify Speed Optimization: What Actually Moves Core Web Vitals",
+    "description": "A diagnostic-first approach to store speed: which apps cost most, how to fix LCP and INP on themes you cannot control, and what scores hide.",
+    "canonical": "https://www.voquarn.com/blog/shopify-speed-optimization-checklist-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/shopify-vs-woocommerce-2026-decision-guide",
+    "issues": [],
+    "status": 200,
+    "title": "Shopify vs WooCommerce Costs for Pakistan and Global Stores",
+    "description": "Compare both platforms on total cost at real order volumes, transaction fees, hosting burden, extensibility limits, and migration cost.",
+    "canonical": "https://www.voquarn.com/blog/shopify-vs-woocommerce-2026-decision-guide",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/small-language-model-deployment",
+    "issues": [],
+    "status": 200,
+    "title": "Small Language Model Deployment: Prove the Task Fit First",
+    "description": "Select a small language model through task-specific evaluation, quantization checks, realistic serving tests, explicit escalation, and measured operating cost.",
+    "canonical": "https://www.voquarn.com/blog/small-language-model-deployment",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/software-agency-vs-freelancer",
+    "issues": [],
+    "status": 200,
+    "title": "Software Agency vs Freelancer: Compare Delivery Ownership",
+    "description": "Choose an agency or freelancer by the skills, coordination and continuity your project needs, using equivalent scope and clear handover responsibilities.",
+    "canonical": "https://www.voquarn.com/blog/software-agency-vs-freelancer",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/software-development-company-selection-checklist",
+    "issues": [],
+    "status": 200,
+    "title": "Software Company Selection: An Evidence-Based Checklist",
+    "description": "Compare software development companies with an evidence scorecard, reference questions and a paid delivery exercise before choosing a team.",
+    "canonical": "https://www.voquarn.com/blog/software-development-company-selection-checklist",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/software-development-contract-checklist",
+    "issues": [],
+    "status": 200,
+    "title": "Software Development Contract Checklist for Buyers",
+    "description": "Prepare software contract questions on acceptance, source rights, third-party licenses, support, change control and a practical exit handover.",
+    "canonical": "https://www.voquarn.com/blog/software-development-contract-checklist",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/software-development-discovery-workshop",
+    "issues": [],
+    "status": 200,
+    "title": "Software Discovery Workshop: Agenda, Outputs and Decisions",
+    "description": "Plan a software discovery workshop that tests assumptions, maps a real workflow and produces clear scope, evidence gaps and a build-or-stop decision.",
+    "canonical": "https://www.voquarn.com/blog/software-development-discovery-workshop",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/software-project-rescue-company",
+    "issues": [],
+    "status": 200,
+    "title": "Software Project Rescue: Stabilize, Assess and Recover",
+    "description": "Evaluate a software project rescue company through a recovery plan for access, reproducible builds, production risks, critical workflows and handover.",
+    "canonical": "https://www.voquarn.com/blog/software-project-rescue-company",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/software-testing-automation-implementation-checklist-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Software Test Automation: A Risk-Based Implementation Plan",
+    "description": "Build useful automated tests around business risks, stable test data, API and browser boundaries, failure diagnosis, and a release policy the team can trust.",
+    "canonical": "https://www.voquarn.com/blog/software-testing-automation-implementation-checklist-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/sovereign-ai-deployment",
+    "issues": [],
+    "status": 200,
+    "title": "Sovereign AI Deployment: What It Requires in Practice",
+    "description": "Understand sovereign AI deployment: the drivers, architecture options from regional endpoints to full self-hosting, cost realities, and how to choose a level.",
+    "canonical": "https://www.voquarn.com/blog/sovereign-ai-deployment",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/synthetic-data-generation-architecture-patterns-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Synthetic Data Architecture: Utility, Privacy and Evaluation",
+    "description": "Design synthetic datasets for a defined use, preserve meaningful constraints, evaluate utility and disclosure risk separately, and document generation limits.",
+    "canonical": "https://www.voquarn.com/blog/synthetic-data-generation-architecture-patterns-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/system-integration-services-company",
+    "issues": [],
+    "status": 200,
+    "title": "System Integration Services: Reliable CRM and ERP Sync",
+    "description": "Evaluate system integration services through record ownership, idempotency, retries, reconciliation and a worked CRM-to-ERP order workflow.",
+    "canonical": "https://www.voquarn.com/blog/system-integration-services-company",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/tool-calling-reliability",
+    "issues": [],
+    "status": 200,
+    "title": "Tool Calling Reliability: Validation, Retries and Side Effects",
+    "description": "Make agent tool calls reliable with precise contracts, server-side authorization, idempotent writes, useful errors and tests for ambiguous outcomes.",
+    "canonical": "https://www.voquarn.com/blog/tool-calling-reliability",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/voice-ai-agent-development-company",
+    "issues": [],
+    "status": 200,
+    "title": "Voice AI Development Company: A Practical Evaluation Guide",
+    "description": "Evaluate voice AI developers with real call scenarios, interruption tests, account verification, handoff evidence, operating costs and ownership checks.",
+    "canonical": "https://www.voquarn.com/blog/voice-ai-agent-development-company",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/web-accessibility-remediation-implementation-roadmap-v2-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Web Accessibility Remediation: A Practical Delivery Roadmap",
+    "description": "Plan accessibility fixes around complete user journeys, keyboard and screen-reader testing, reusable components, documented retesting, and ongoing ownership.",
+    "canonical": "https://www.voquarn.com/blog/web-accessibility-remediation-implementation-roadmap-v2-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/website-redesign-services-business-guide",
+    "issues": [],
+    "status": 200,
+    "title": "Website Redesign Services: Preserve Value Through the Rebuild",
+    "description": "Plan a website redesign that preserves useful pages, search signals, measurement, accessibility, and lead journeys through a tested migration and launch process.",
+    "canonical": "https://www.voquarn.com/blog/website-redesign-services-business-guide",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/blog/zaragoza-barcelona-copa-del-rey-2026",
+    "issues": [],
+    "status": 200,
+    "title": "Real Zaragoza vs Barcelona and the Weight of Six Cup Wins",
+    "description": "Why a third-tier opponent with six Spanish Cup titles makes an unusual opening draw for Barcelona. Explore the history, players and fixture details.",
+    "canonical": "https://www.voquarn.com/blog/zaragoza-barcelona-copa-del-rey-2026",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "BlogPosting"
+    ]
+  },
+  {
+    "path": "/careers",
+    "issues": [],
+    "status": 200,
+    "title": "Careers at Voquarn Code | Engineering & Design Roles",
+    "description": "Explore open roles at Voquarn Code across engineering, UI/UX design, game development, growth, and client delivery.",
+    "canonical": "https://www.voquarn.com/careers",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/careers/9001",
+    "issues": [],
+    "status": 200,
+    "title": "Frontend Engineer · Sample · Remote | Voquarn Code",
+    "description": "This is a sample role for reviewing the careers page. It is not an active opening.",
+    "canonical": "https://www.voquarn.com/careers/9001",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/careers/9002",
+    "issues": [],
+    "status": 200,
+    "title": "Product Designer · Sample · Remote | Voquarn Code",
+    "description": "This is a sample role for reviewing the careers page. It is not an active opening.",
+    "canonical": "https://www.voquarn.com/careers/9002",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/ceo",
+    "issues": [],
+    "status": 200,
+    "title": "Moueen Togarvi, Founder & CEO | Voquarn",
+    "description": "Meet Moueen Togarvi, Founder and CEO of Voquarn, leading web development, AI automation, and product engineering delivery.",
+    "canonical": "https://www.voquarn.com/ceo",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "ProfilePage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/contact",
+    "issues": [],
+    "status": 200,
+    "title": "Contact Voquarn Code | Project Quotes and Software Demos",
+    "description": "Request a software demo, ask for a project quote or book a meeting with Voquarn Code in Bahawalnagar, Pakistan.",
+    "canonical": "https://www.voquarn.com/contact",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "ContactPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/faq",
+    "issues": [],
+    "status": 200,
+    "title": "Project pricing, timelines and support | Voquarn Code",
+    "description": "Compare Voquarn Code starting prices in PKR and USD, project timelines, support and communication before requesting a quote.",
+    "canonical": "https://www.voquarn.com/faq",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "FAQPage"
+    ]
+  },
+  {
+    "path": "/locations/bahawalnagar",
+    "issues": [],
+    "status": 200,
+    "title": "Web development in Bahawalnagar | Voquarn Code",
+    "description": "Voquarn Code builds websites, online stores and business software in Bahawalnagar, Punjab. Discuss a local project or arrange a remote consultation.",
+    "canonical": "https://www.voquarn.com/locations/bahawalnagar",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/portfolio",
+    "issues": [],
+    "status": 200,
+    "title": "Portfolio & Case Studies | Voquarn Code",
+    "description": "Explore Voquarn Code projects, including ecommerce stores and games. See project outcomes, technologies and live examples.",
+    "canonical": "https://www.voquarn.com/portfolio",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/portfolio/sample-abayiza-storefront",
+    "issues": [],
+    "status": 200,
+    "title": "Abayiza Storefront · Sample | Ecommerce | Voquarn Code",
+    "description": "An example storefront with a focused catalog, clear product pages, and a simple path to inquiry.",
+    "canonical": "https://www.voquarn.com/portfolio/sample-abayiza-storefront",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/portfolio/sample-ai-workflow",
+    "issues": [],
+    "status": 200,
+    "title": "AI Workflow · Sample | AI Solutions | Voquarn Code",
+    "description": "A concept for sorting requests and routing the right information to a team dashboard.",
+    "canonical": "https://www.voquarn.com/portfolio/sample-ai-workflow",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/portfolio/sample-game-world",
+    "issues": [],
+    "status": 200,
+    "title": "Game World · Sample | Game Development | Voquarn Code",
+    "description": "A sample game project card showing how a playable release could be presented.",
+    "canonical": "https://www.voquarn.com/portfolio/sample-game-world",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/portfolio/sample-shahzad-abayas-shop",
+    "issues": [],
+    "status": 200,
+    "title": "Shahzad Abayas Shop · Sample | Ecommerce | Voquarn Code",
+    "description": "A sample fashion shop experience built around product imagery and quick mobile navigation.",
+    "canonical": "https://www.voquarn.com/portfolio/sample-shahzad-abayas-shop",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/portfolio/sample-zylowalls-gallery",
+    "issues": [],
+    "status": 200,
+    "title": "Zylowalls Gallery · Sample | Web Development | Voquarn Code",
+    "description": "A visual product gallery concept with category browsing and a calm editorial layout.",
+    "canonical": "https://www.voquarn.com/portfolio/sample-zylowalls-gallery",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/privacy",
+    "issues": [],
+    "status": 200,
+    "title": "Privacy Policy | Voquarn Code",
+    "description": "Read how Voquarn Code handles project inquiries, contact details, website analytics, and personal information.",
+    "canonical": "https://www.voquarn.com/privacy",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/services",
+    "issues": [],
+    "status": 200,
+    "title": "Web, App, Game & AI Automation Services | Voquarn Code",
+    "description": "Explore Voquarn Code services for conversion-focused websites, mobile apps, SaaS products, games, and AI workflow automation.",
+    "canonical": "https://www.voquarn.com/services",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "CollectionPage",
+      "BreadcrumbList",
+      "ItemList",
+      "Service",
+      "Service",
+      "Service",
+      "Service",
+      "Service",
+      "Service"
+    ]
+  },
+  {
+    "path": "/services/ai-automation",
+    "issues": [],
+    "status": 200,
+    "title": "AI Automation Services in Pakistan | Voquarn Code",
+    "description": "Connect customer questions, lead forms and routine tasks to the tools your team uses. Start with one workflow and decide which actions need human approval.",
+    "canonical": "https://www.voquarn.com/services/ai-automation",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service",
+      "FAQPage"
+    ]
+  },
+  {
+    "path": "/services/app-dev",
+    "issues": [],
+    "status": 200,
+    "title": "App Development Services in Pakistan | Voquarn Code",
+    "description": "Mobile phone apps built for iPhone and Android devices that your customers can download from app stores.",
+    "canonical": "https://www.voquarn.com/services/app-dev",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service",
+      "FAQPage"
+    ]
+  },
+  {
+    "path": "/services/crm-systems",
+    "issues": [],
+    "status": 200,
+    "title": "CRM & Management Systems Services in Pakistan | Voquarn Code",
+    "description": "Complete management software for schools, colleges, hospitals, clinics, farms, and any business — PKR 2,000/month, and a working demo within 4 hours.",
+    "canonical": "https://www.voquarn.com/services/crm-systems",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service",
+      "FAQPage"
+    ]
+  },
+  {
+    "path": "/services/ecommerce",
+    "issues": [],
+    "status": 200,
+    "title": "Ecommerce Development Services in Pakistan | Voquarn Code",
+    "description": "We build online stores for businesses that need product variants, a mobile checkout and a clear way to handle orders after payment.",
+    "canonical": "https://www.voquarn.com/services/ecommerce",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service",
+      "FAQPage"
+    ]
+  },
+  {
+    "path": "/services/saas-apps",
+    "issues": [],
+    "status": 200,
+    "title": "SaaS Applications Services in Pakistan | Voquarn Code",
+    "description": "Custom web applications where your users can sign up, create profiles, and pay for services monthly.",
+    "canonical": "https://www.voquarn.com/services/saas-apps",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service",
+      "FAQPage"
+    ]
+  },
+  {
+    "path": "/services/web-dev",
+    "issues": [],
+    "status": 200,
+    "title": "Web Development Services in Pakistan | Voquarn Code",
+    "description": "Beautiful, fast websites that help your business get more clients, phone calls, and sales.",
+    "canonical": "https://www.voquarn.com/services/web-dev",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList",
+      "Service",
+      "FAQPage"
+    ]
+  },
+  {
+    "path": "/solutions/clinic-management-software",
+    "issues": [],
+    "status": 200,
+    "title": "Clinic Management Software in Pakistan | Voquarn Code",
+    "description": "Voquarn Code builds clinic management software for practices in Pakistan. Book appointments, review visit history and print prescriptions in one system.",
+    "canonical": "https://www.voquarn.com/solutions/clinic-management-software",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "Service",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/solutions/dairy-farm-management-software",
+    "issues": [],
+    "status": 200,
+    "title": "Dairy Farm Management CRM in Pakistan | Voquarn Code",
+    "description": "Voquarn Code builds dairy farm software for farms in Pakistan to record milk yield, monitor herd health and track feed inventory.",
+    "canonical": "https://www.voquarn.com/solutions/dairy-farm-management-software",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "Service",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/solutions/hospital-management-software",
+    "issues": [],
+    "status": 200,
+    "title": "Hospital Management Software in Pakistan | Voquarn Code",
+    "description": "Voquarn Code builds hospital management software in Pakistan for admissions, ward scheduling, pharmacy charges and discharge billing.",
+    "canonical": "https://www.voquarn.com/solutions/hospital-management-software",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "Service",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/solutions/hotel-management-software",
+    "issues": [],
+    "status": 200,
+    "title": "Hotel Management System in Pakistan | Voquarn Code",
+    "description": "Voquarn Code builds hotel management software for properties in Pakistan that coordinate room bookings, housekeeping and guest bills.",
+    "canonical": "https://www.voquarn.com/solutions/hotel-management-software",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "Service",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/solutions/lab-management-software",
+    "issues": [],
+    "status": 200,
+    "title": "Lab Management Software in Pakistan | Voquarn Code",
+    "description": "Voquarn Code builds lab management software for diagnostic labs in Pakistan. Track samples by barcode and review results before releasing a report.",
+    "canonical": "https://www.voquarn.com/solutions/lab-management-software",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "Service",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/solutions/retail-pos-software",
+    "issues": [],
+    "status": 200,
+    "title": "Retail POS Software in Pakistan | Voquarn Code",
+    "description": "Voquarn Code builds retail POS software for stores in Pakistan that need checkout, returns and stock tracking across branches.",
+    "canonical": "https://www.voquarn.com/solutions/retail-pos-software",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "Service",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/team",
+    "issues": [],
+    "status": 200,
+    "title": "Voquarn Code Team | Engineering, Design & Growth Leadership",
+    "description": "Meet the Voquarn Code team behind high-converting websites, apps, games, AI automation, and client delivery.",
+    "canonical": "https://www.voquarn.com/team",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "AboutPage",
+      "BreadcrumbList",
+      "Person",
+      "Person",
+      "Person",
+      "Person"
+    ]
+  },
+  {
+    "path": "/terms",
+    "issues": [],
+    "status": 200,
+    "title": "Terms of Service | Voquarn Code",
+    "description": "Read the terms for using Voquarn Code services, including project scope, payments, deliverables, and client responsibilities.",
+    "canonical": "https://www.voquarn.com/terms",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "WebPage",
+      "BreadcrumbList"
+    ]
+  },
+  {
+    "path": "/tools",
+    "issues": [],
+    "status": 200,
+    "title": "Free Online Tools for Developers, Designers & Startups | Voquarn Code",
+    "description": "Explore 100 free tools for websites, business, development, design, images and marketing.",
+    "canonical": "https://www.voquarn.com/tools",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/tools/ai-background-remover",
+    "issues": [],
+    "status": 200,
+    "title": "Free AI Background Remover Online | Voquarn Code",
+    "description": "Isolate the main subject and export transparent PNG. Fine hair and overlapping objects can need manual cleanup.",
+    "canonical": "https://www.voquarn.com/tools/ai-background-remover",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/ai-image-to-text",
+    "issues": [],
+    "status": 200,
+    "title": "Free AI Image to Text Online | Voquarn Code",
+    "description": "Recognize English text in a picture locally. Use a straight, high contrast photo for better results.",
+    "canonical": "https://www.voquarn.com/tools/ai-image-to-text",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/ai-image-upscaler",
+    "issues": [],
+    "status": 200,
+    "title": "Free AI Image Upscaler Online | Voquarn Code",
+    "description": "Reconstruct image detail at three times the resolution. Generated detail can differ from the original scene.",
+    "canonical": "https://www.voquarn.com/tools/ai-image-upscaler",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/alt-text-coverage-checker",
+    "issues": [],
+    "status": 200,
+    "title": "Free Alt Text Coverage Checker Online | Voquarn Code",
+    "description": "Distinguish missing alt attributes from empty ones. An empty alternative can be appropriate for decoration.",
+    "canonical": "https://www.voquarn.com/tools/alt-text-coverage-checker",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/base64-encoder",
+    "issues": [],
+    "status": 200,
+    "title": "Free Base64 Encoder & Decoder Online | Voquarn Code",
+    "description": "Encode UTF-8 text or recover it from Base64. Base64 does not protect secrets.",
+    "canonical": "https://www.voquarn.com/tools/base64-encoder",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/break-even-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Break-even Calculator Online | Voquarn Code",
+    "description": "Find the sales volume needed to cover fixed costs. Include per-sale expenses in variable cost.",
+    "canonical": "https://www.voquarn.com/tools/break-even-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/business",
+    "issues": [],
+    "status": 200,
+    "title": "Business & Startup Tools | Voquarn Code",
+    "description": "Browse free Business & Startup tools. Estimate a website build from page count and features.",
+    "canonical": "https://www.voquarn.com/tools/business",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/tools/business-proposal-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Business Proposal Generator Online | Voquarn Code",
+    "description": "Outline a project, timeline and commercial terms. Edit milestones and assumptions before sending.",
+    "canonical": "https://www.voquarn.com/tools/business-proposal-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/canonical-tag-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Canonical Tag Generator Online | Voquarn Code",
+    "description": "Point search engines to a preferred page URL. Use a full HTTPS address including the path.",
+    "canonical": "https://www.voquarn.com/tools/canonical-tag-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/code-diff-checker",
+    "issues": [],
+    "status": 200,
+    "title": "Free Code Diff Checker Online | Voquarn Code",
+    "description": "Compare two versions of text line by line. Added and removed lines have different prefixes.",
+    "canonical": "https://www.voquarn.com/tools/code-diff-checker",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/color-contrast-checker",
+    "issues": [],
+    "status": 200,
+    "title": "Free Color Contrast Checker Online | Voquarn Code",
+    "description": "Measure text contrast against its background. Check small labels separately from large headings.",
+    "canonical": "https://www.voquarn.com/tools/color-contrast-checker",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/color-palette-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Color Palette Generator Online | Voquarn Code",
+    "description": "Explore a family of colors around a hue. Copy a swatch into a stylesheet.",
+    "canonical": "https://www.voquarn.com/tools/color-palette-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/cron-expression-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Cron Expression Generator Online | Voquarn Code",
+    "description": "Build a five-field schedule for recurring jobs. The scheduler controls the time zone.",
+    "canonical": "https://www.voquarn.com/tools/cron-expression-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/css-animation-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free CSS Animation Generator Online | Voquarn Code",
+    "description": "Preview a repeating motion and export keyframes. Include a reduced-motion alternative.",
+    "canonical": "https://www.voquarn.com/tools/css-animation-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/css-box-shadow-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free CSS Box Shadow Generator Online | Voquarn Code",
+    "description": "Tune the offset, spread and blur of a shadow. Use a small Y offset for a raised button.",
+    "canonical": "https://www.voquarn.com/tools/css-box-shadow-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/css-button-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free CSS Button Generator Online | Voquarn Code",
+    "description": "Style a button and copy its CSS. Use a contrasting label on a solid background.",
+    "canonical": "https://www.voquarn.com/tools/css-button-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/css-flexbox-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free CSS Flexbox Generator Online | Voquarn Code",
+    "description": "Set direction, alignment and gaps for a flexible row. Compare centered and spaced navigation items.",
+    "canonical": "https://www.voquarn.com/tools/css-flexbox-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/css-formatter",
+    "issues": [],
+    "status": 200,
+    "title": "Free CSS Formatter Online | Voquarn Code",
+    "description": "Expand compact style rules for review. Inspect nested media queries before editing.",
+    "canonical": "https://www.voquarn.com/tools/css-formatter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/css-gradient-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free CSS Gradient Generator Online | Voquarn Code",
+    "description": "Blend two colors and choose a direction. Try a diagonal background for a banner.",
+    "canonical": "https://www.voquarn.com/tools/css-gradient-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/css-grid-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free CSS Grid Generator Online | Voquarn Code",
+    "description": "Experiment with columns, rows and gutters. Try three columns for a product gallery.",
+    "canonical": "https://www.voquarn.com/tools/css-grid-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/css-minifier",
+    "issues": [],
+    "status": 200,
+    "title": "Free CSS Minifier Online | Voquarn Code",
+    "description": "Reduce CSS size by optimizing rules and values. Compare the output with your original stylesheet.",
+    "canonical": "https://www.voquarn.com/tools/css-minifier",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/csv-to-json-converter",
+    "issues": [],
+    "status": 200,
+    "title": "Free CSV to JSON Converter Online | Voquarn Code",
+    "description": "Parse a header row and quoted fields into JSON objects. Wrap values containing commas in double quotes.",
+    "canonical": "https://www.voquarn.com/tools/csv-to-json-converter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/customer-acquisition-cost-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Customer Acquisition Cost Calculator Online | Voquarn Code",
+    "description": "Find acquisition spend per new customer. Match spend and customer counts to the same dates.",
+    "canonical": "https://www.voquarn.com/tools/customer-acquisition-cost-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/customer-lifetime-value-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Customer Lifetime Value Calculator Online | Voquarn Code",
+    "description": "Estimate gross profit across a customer lifetime. Use monthly revenue and monthly churn together.",
+    "canonical": "https://www.voquarn.com/tools/customer-lifetime-value-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/design",
+    "issues": [],
+    "status": 200,
+    "title": "UI/UX & Design Tools | Voquarn Code",
+    "description": "Browse free UI/UX & Design tools. Explore a family of colors around a hue.",
+    "canonical": "https://www.voquarn.com/tools/design",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/tools/developer",
+    "issues": [],
+    "status": 200,
+    "title": "Developer Tools | Voquarn Code",
+    "description": "Browse free Developer tools. Indent nested objects and arrays with a choice of spacing.",
+    "canonical": "https://www.voquarn.com/tools/developer",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/tools/ecommerce-cost-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free E-commerce Website Cost Calculator Online | Voquarn Code",
+    "description": "Budget for product pages, checkout and integrations. Include stock sync when connecting a warehouse.",
+    "canonical": "https://www.voquarn.com/tools/ecommerce-cost-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/email-signature-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Email Signature Generator Online | Voquarn Code",
+    "description": "Prepare a copyable email footer with contact links. Test the signature in your mail client.",
+    "canonical": "https://www.voquarn.com/tools/email-signature-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/email-syntax-validator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Email Syntax Validator Online | Voquarn Code",
+    "description": "Check the structure of an email address. A valid format does not confirm mailbox existence.",
+    "canonical": "https://www.voquarn.com/tools/email-syntax-validator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/favicon-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Favicon Generator Online | Voquarn Code",
+    "description": "Make square site icons from artwork. Leave a margin around a wide logo.",
+    "canonical": "https://www.voquarn.com/tools/favicon-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/font-pairing-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Font Pairing Generator Online | Voquarn Code",
+    "description": "Pair a headline with a body typeface. Available system fonts vary by device.",
+    "canonical": "https://www.voquarn.com/tools/font-pairing-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/freelance-hourly-rate-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Freelance Hourly Rate Calculator Online | Voquarn Code",
+    "description": "Set an hourly rate from income goals and billable time. Exclude admin time from billable hours.",
+    "canonical": "https://www.voquarn.com/tools/freelance-hourly-rate-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/glassmorphism-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Glassmorphism Generator Online | Voquarn Code",
+    "description": "Adjust translucency and backdrop blur. Check readability over your final image.",
+    "canonical": "https://www.voquarn.com/tools/glassmorphism-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/google-serp-preview",
+    "issues": [],
+    "status": 200,
+    "title": "Free Google SERP Preview Online | Voquarn Code",
+    "description": "Preview a search title, URL and snippet. Google can rewrite both the title and snippet.",
+    "canonical": "https://www.voquarn.com/tools/google-serp-preview",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/hash-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Hash Generator Online | Voquarn Code",
+    "description": "Calculate a SHA digest of UTF-8 text. Line breaks are part of the input.",
+    "canonical": "https://www.voquarn.com/tools/hash-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/hex-to-rgb-converter",
+    "issues": [],
+    "status": 200,
+    "title": "Free HEX to RGB Converter Online | Voquarn Code",
+    "description": "Translate a hexadecimal color into channel values. Short three-digit hex colors are supported.",
+    "canonical": "https://www.voquarn.com/tools/hex-to-rgb-converter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/hreflang-tag-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Hreflang Tag Generator Online | Voquarn Code",
+    "description": "Link regional versions of a page with language tags. Include a self-reference for each translation.",
+    "canonical": "https://www.voquarn.com/tools/hreflang-tag-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/html-email-template-builder",
+    "issues": [],
+    "status": 200,
+    "title": "Free HTML Email Template Builder Online | Voquarn Code",
+    "description": "Write an email with inline styles and a call to action. Preview a campaign before importing it into your sender.",
+    "canonical": "https://www.voquarn.com/tools/html-email-template-builder",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/html-formatter",
+    "issues": [],
+    "status": 200,
+    "title": "Free HTML Formatter Online | Voquarn Code",
+    "description": "Reindent a page or HTML fragment. Check whitespace around inline elements.",
+    "canonical": "https://www.voquarn.com/tools/html-formatter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/html-heading-analyzer",
+    "issues": [],
+    "status": 200,
+    "title": "Free HTML Heading Analyzer Online | Voquarn Code",
+    "description": "Trace a page outline and find skipped heading levels. An H2 followed by an H4 may indicate a missing section.",
+    "canonical": "https://www.voquarn.com/tools/html-heading-analyzer",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/html-minifier",
+    "issues": [],
+    "status": 200,
+    "title": "Free HTML Minifier Online | Voquarn Code",
+    "description": "Remove HTML comments and redundant tag spacing. Preserve significant whitespace inside text nodes.",
+    "canonical": "https://www.voquarn.com/tools/html-minifier",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/image",
+    "issues": [],
+    "status": 200,
+    "title": "Image & Web Assets Tools | Voquarn Code",
+    "description": "Browse free Image & Web Assets tools. Adjust quality and compare actual file sizes.",
+    "canonical": "https://www.voquarn.com/tools/image",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/tools/image-color-extractor",
+    "issues": [],
+    "status": 200,
+    "title": "Free Image Color Extractor Online | Voquarn Code",
+    "description": "Find frequently occurring colors in an image. Transparent pixels do not count as a background color.",
+    "canonical": "https://www.voquarn.com/tools/image-color-extractor",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/image-compressor",
+    "issues": [],
+    "status": 200,
+    "title": "Free Image Compressor Online | Voquarn Code",
+    "description": "Adjust quality and compare actual file sizes. A small PNG can grow when re-encoded.",
+    "canonical": "https://www.voquarn.com/tools/image-compressor",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/image-cropper",
+    "issues": [],
+    "status": 200,
+    "title": "Free Image Cropper Online | Voquarn Code",
+    "description": "Choose an area to keep by position and dimensions. Use equal width and height for an avatar.",
+    "canonical": "https://www.voquarn.com/tools/image-cropper",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/image-resizer",
+    "issues": [],
+    "status": 200,
+    "title": "Free Image Resizer Online | Voquarn Code",
+    "description": "Set pixel dimensions with optional proportion locking. Change one side to resize a landscape photo.",
+    "canonical": "https://www.voquarn.com/tools/image-resizer",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/image-to-base64-converter",
+    "issues": [],
+    "status": 200,
+    "title": "Free Image to Base64 Converter Online | Voquarn Code",
+    "description": "Create an embeddable image data URL. Use small icons to limit overhead.",
+    "canonical": "https://www.voquarn.com/tools/image-to-base64-converter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/image-to-svg-converter",
+    "issues": [],
+    "status": 200,
+    "title": "Free Image to SVG Converter Online | Voquarn Code",
+    "description": "Trace bitmap colors into vector paths. Flat illustrations trace more clearly than photos.",
+    "canonical": "https://www.voquarn.com/tools/image-to-svg-converter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/invoice-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Invoice Generator Online | Voquarn Code",
+    "description": "Create a printable invoice with editable line items. Check customer details and due date before sharing.",
+    "canonical": "https://www.voquarn.com/tools/invoice-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/javascript-formatter",
+    "issues": [],
+    "status": 200,
+    "title": "Free JavaScript Formatter Online | Voquarn Code",
+    "description": "Format script syntax without running the code. Paste a minified function to inspect its structure.",
+    "canonical": "https://www.voquarn.com/tools/javascript-formatter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/javascript-minifier",
+    "issues": [],
+    "status": 200,
+    "title": "Free JavaScript Minifier Online | Voquarn Code",
+    "description": "Compress JavaScript without executing it. Test the result in your own build before publishing.",
+    "canonical": "https://www.voquarn.com/tools/javascript-minifier",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/jpg-to-webp",
+    "issues": [],
+    "status": 200,
+    "title": "Free JPG to WebP Converter Online | Voquarn Code",
+    "description": "Convert JPEG photos to adjustable-quality WebP. Compare the saved bytes before replacing originals.",
+    "canonical": "https://www.voquarn.com/tools/jpg-to-webp",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/json-formatter",
+    "issues": [],
+    "status": 200,
+    "title": "Free JSON Formatter Online | Voquarn Code",
+    "description": "Indent nested objects and arrays with a choice of spacing. Paste a compact API response to inspect it.",
+    "canonical": "https://www.voquarn.com/tools/json-formatter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/json-to-csv-converter",
+    "issues": [],
+    "status": 200,
+    "title": "Free JSON to CSV Converter Online | Voquarn Code",
+    "description": "Export an array of objects as spreadsheet rows. Use the same column names in each record.",
+    "canonical": "https://www.voquarn.com/tools/json-to-csv-converter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/json-to-typescript-converter",
+    "issues": [],
+    "status": 200,
+    "title": "Free JSON to TypeScript Converter Online | Voquarn Code",
+    "description": "Infer a TypeScript type from a JSON sample. Check nullable fields against your full dataset.",
+    "canonical": "https://www.voquarn.com/tools/json-to-typescript-converter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/json-validator",
+    "issues": [],
+    "status": 200,
+    "title": "Free JSON Validator Online | Voquarn Code",
+    "description": "Check a JSON document for syntax errors. Single quotes and trailing commas are invalid JSON.",
+    "canonical": "https://www.voquarn.com/tools/json-validator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/jwt-decoder",
+    "issues": [],
+    "status": 200,
+    "title": "Free JWT Decoder Online | Voquarn Code",
+    "description": "Read a token header and payload locally. Decoding does not verify the signature or establish trust.",
+    "canonical": "https://www.voquarn.com/tools/jwt-decoder",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/keyword-density-checker",
+    "issues": [],
+    "status": 200,
+    "title": "Free Keyword Density Checker Online | Voquarn Code",
+    "description": "Count exact word occurrences and their share of a text. Compare repeated terms in two drafts.",
+    "canonical": "https://www.voquarn.com/tools/keyword-density-checker",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/markdown-editor",
+    "issues": [],
+    "status": 200,
+    "title": "Free Markdown Editor Online | Voquarn Code",
+    "description": "Write Markdown with an isolated preview. Check lists and links before exporting.",
+    "canonical": "https://www.voquarn.com/tools/markdown-editor",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/markdown-to-html-converter",
+    "issues": [],
+    "status": 200,
+    "title": "Free Markdown to HTML Converter Online | Voquarn Code",
+    "description": "Convert Markdown into sanitized HTML. Active content is removed for preview.",
+    "canonical": "https://www.voquarn.com/tools/markdown-to-html-converter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/marketing",
+    "issues": [],
+    "status": 200,
+    "title": "Marketing & Productivity Tools | Voquarn Code",
+    "description": "Browse free Marketing & Productivity tools. Encode a link, message or contact in a printable code.",
+    "canonical": "https://www.voquarn.com/tools/marketing",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/tools/meta-tag-analyzer",
+    "issues": [],
+    "status": 200,
+    "title": "Free Meta Tag Analyzer Online | Voquarn Code",
+    "description": "Inspect the title, description and indexing instructions in a page. Check for duplicate descriptions before publishing.",
+    "canonical": "https://www.voquarn.com/tools/meta-tag-analyzer",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/meta-tag-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Meta Tag Generator Online | Voquarn Code",
+    "description": "Write a page title and summary for the HTML head. Give a product page its own search description.",
+    "canonical": "https://www.voquarn.com/tools/meta-tag-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/mobile-app-cost-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Mobile App Development Cost Calculator Online | Voquarn Code",
+    "description": "Plan mobile screens, integrations and launch effort. Include sign-in and payment work for a subscription app.",
+    "canonical": "https://www.voquarn.com/tools/mobile-app-cost-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/mvp-cost-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free MVP Development Cost Calculator Online | Voquarn Code",
+    "description": "Prioritize a first release against time and budget. Remove secondary features to compare launch costs.",
+    "canonical": "https://www.voquarn.com/tools/mvp-cost-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/open-graph-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Open Graph Generator Online | Voquarn Code",
+    "description": "Prepare social titles, links and image metadata. Use a public image URL for link previews.",
+    "canonical": "https://www.voquarn.com/tools/open-graph-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/open-graph-preview",
+    "issues": [],
+    "status": 200,
+    "title": "Free Open Graph Preview Online | Voquarn Code",
+    "description": "Check how a shared page may look in a social feed. Social networks can cache older versions.",
+    "canonical": "https://www.voquarn.com/tools/open-graph-preview",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/png-to-webp",
+    "issues": [],
+    "status": 200,
+    "title": "Free PNG to WebP Converter Online | Voquarn Code",
+    "description": "Export transparent artwork to WebP. Check soft edges against a contrasting background.",
+    "canonical": "https://www.voquarn.com/tools/png-to-webp",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/profit-margin-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Profit Margin Calculator Online | Voquarn Code",
+    "description": "Compare profit with the revenue that generated it. Margin and markup have different denominators.",
+    "canonical": "https://www.voquarn.com/tools/profit-margin-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/project-quote-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Project Quote Generator Online | Voquarn Code",
+    "description": "Price project deliverables and export an itemized quote. Include a validity period and scope notes.",
+    "canonical": "https://www.voquarn.com/tools/project-quote-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/qr-code-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free QR Code Generator Online | Voquarn Code",
+    "description": "Encode a link, message or contact in a printable code. Test the exported code with a phone before printing.",
+    "canonical": "https://www.voquarn.com/tools/qr-code-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/reading-time-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Reading Time Calculator Online | Voquarn Code",
+    "description": "Estimate reading duration at your preferred pace. Adjust words per minute to suit your audience.",
+    "canonical": "https://www.voquarn.com/tools/reading-time-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/redirect-rule-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Redirect Rule Generator Online | Voquarn Code",
+    "description": "Generate a permanent or temporary redirect for a path. Test the rule on staging before applying it.",
+    "canonical": "https://www.voquarn.com/tools/redirect-rule-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/regex-tester",
+    "issues": [],
+    "status": 200,
+    "title": "Free Regex Tester Online | Voquarn Code",
+    "description": "Test a JavaScript pattern against a sample string. Use the global flag to collect repeated matches.",
+    "canonical": "https://www.voquarn.com/tools/regex-tester",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/robots-txt-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Robots.txt Generator Online | Voquarn Code",
+    "description": "Set crawler access rules for public paths. Use a separate disallow rule for each private path. This file does not restrict access.",
+    "canonical": "https://www.voquarn.com/tools/robots-txt-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/saas-arr-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free SaaS ARR Calculator Online | Voquarn Code",
+    "description": "Annualize a monthly subscription run rate. Run rate assumes the current month repeats.",
+    "canonical": "https://www.voquarn.com/tools/saas-arr-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/saas-churn-rate-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free SaaS Churn Rate Calculator Online | Voquarn Code",
+    "description": "Measure customers lost during a billing period. Use the opening customer count as the denominator.",
+    "canonical": "https://www.voquarn.com/tools/saas-churn-rate-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/saas-cost-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free SaaS Development Cost Calculator Online | Voquarn Code",
+    "description": "Estimate a subscription product and its admin area. Compare a single workflow with a multi-role application.",
+    "canonical": "https://www.voquarn.com/tools/saas-cost-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/saas-mrr-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free SaaS MRR Calculator Online | Voquarn Code",
+    "description": "Calculate monthly recurring revenue from subscriptions. Leave one-time setup fees out of recurring revenue.",
+    "canonical": "https://www.voquarn.com/tools/saas-mrr-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/saas-revenue-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free SaaS Revenue Calculator Online | Voquarn Code",
+    "description": "Forecast subscription revenue over a chosen period. Vary new subscribers and churn to compare growth.",
+    "canonical": "https://www.voquarn.com/tools/saas-revenue-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/schema-markup-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Schema Markup Generator Online | Voquarn Code",
+    "description": "Generate JSON-LD for a business, article or website. Use the same name you show to visitors.",
+    "canonical": "https://www.voquarn.com/tools/schema-markup-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/seo",
+    "issues": [],
+    "status": 200,
+    "title": "Website & SEO Tools | Voquarn Code",
+    "description": "Browse free Website & SEO tools. Write a page title and summary for the HTML head.",
+    "canonical": "https://www.voquarn.com/tools/seo",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "ItemList"
+    ]
+  },
+  {
+    "path": "/tools/seo-content-analyzer",
+    "issues": [],
+    "status": 200,
+    "title": "Free SEO Content Analyzer Online | Voquarn Code",
+    "description": "Measure readable copy, heading structure and repetition. Navigation and footer copy may affect counts.",
+    "canonical": "https://www.voquarn.com/tools/seo-content-analyzer",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/social-media-image-resizer",
+    "issues": [],
+    "status": 200,
+    "title": "Free Social Media Image Resizer Online | Voquarn Code",
+    "description": "Crop a photo to common social post dimensions. Preview the framing before posting.",
+    "canonical": "https://www.voquarn.com/tools/social-media-image-resizer",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/software-project-timeline-estimator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Software Project Timeline Estimator Online | Voquarn Code",
+    "description": "Estimate calendar weeks from effort and team capacity. Factor in time for reviews and handover.",
+    "canonical": "https://www.voquarn.com/tools/software-project-timeline-estimator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/sql-formatter",
+    "issues": [],
+    "status": 200,
+    "title": "Free SQL Formatter Online | Voquarn Code",
+    "description": "Lay out queries using a chosen SQL dialect. No database connection is required.",
+    "canonical": "https://www.voquarn.com/tools/sql-formatter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/startup-runway-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Startup Runway Calculator Online | Voquarn Code",
+    "description": "Estimate months of cash remaining from net burn. Include regular income and cash expenses.",
+    "canonical": "https://www.voquarn.com/tools/startup-runway-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/svg-blob-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free SVG Blob Generator Online | Voquarn Code",
+    "description": "Create an organic outline for a background. Export a transparent vector for a hero section.",
+    "canonical": "https://www.voquarn.com/tools/svg-blob-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/svg-editor",
+    "issues": [],
+    "status": 200,
+    "title": "Free SVG Editor Online | Voquarn Code",
+    "description": "Edit SVG source with a restricted preview. External assets and scripts are excluded.",
+    "canonical": "https://www.voquarn.com/tools/svg-editor",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/svg-pattern-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free SVG Pattern Generator Online | Voquarn Code",
+    "description": "Build a repeating geometric tile. Change spacing to control pattern density.",
+    "canonical": "https://www.voquarn.com/tools/svg-pattern-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/svg-wave-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free SVG Wave Generator Online | Voquarn Code",
+    "description": "Shape a scalable section divider. Adjust the wave height to fit a page header.",
+    "canonical": "https://www.voquarn.com/tools/svg-wave-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/unix-timestamp-converter",
+    "issues": [],
+    "status": 200,
+    "title": "Free Unix Timestamp Converter Online | Voquarn Code",
+    "description": "Convert Unix seconds or milliseconds to UTC and back. Check the unit before comparing timestamps.",
+    "canonical": "https://www.voquarn.com/tools/unix-timestamp-converter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/url-encoder-decoder",
+    "issues": [],
+    "status": 200,
+    "title": "Free URL Encoder & Decoder Online | Voquarn Code",
+    "description": "Escape a URL component or decode percent escapes. Encode query values individually.",
+    "canonical": "https://www.voquarn.com/tools/url-encoder-decoder",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/url-slug-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free URL Slug Generator Online | Voquarn Code",
+    "description": "Turn a headline into a readable path segment. Accents and punctuation are normalized for sharing.",
+    "canonical": "https://www.voquarn.com/tools/url-slug-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/utm-link-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free UTM Link Generator Online | Voquarn Code",
+    "description": "Tag a campaign link while keeping existing query parameters. Use a separate medium for email and social traffic.",
+    "canonical": "https://www.voquarn.com/tools/utm-link-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/uuid-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free UUID Generator Online | Voquarn Code",
+    "description": "Create random version 4 identifiers in batches. Generate one per test record.",
+    "canonical": "https://www.voquarn.com/tools/uuid-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/website-accessibility-checker",
+    "issues": [],
+    "status": 200,
+    "title": "Free Website Accessibility Checker Online | Voquarn Code",
+    "description": "Find missing names, labels and image alternatives in HTML. Check contrast and keyboard navigation separately.",
+    "canonical": "https://www.voquarn.com/tools/website-accessibility-checker",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/website-cost-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Website Development Cost Calculator Online | Voquarn Code",
+    "description": "Estimate a website build from page count and features. Compare a brochure site with a site that has a customer portal.",
+    "canonical": "https://www.voquarn.com/tools/website-cost-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/website-roi-calculator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Website ROI Calculator Online | Voquarn Code",
+    "description": "Compare incremental returns with the cost of a website. Use profit from the same period as the investment.",
+    "canonical": "https://www.voquarn.com/tools/website-roi-calculator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/website-seo-checker",
+    "issues": [],
+    "status": 200,
+    "title": "Free Website SEO Checker Online | Voquarn Code",
+    "description": "Review headings, links and search metadata for one page. JavaScript changes after load are outside the source check.",
+    "canonical": "https://www.voquarn.com/tools/website-seo-checker",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/website-structured-data-validator",
+    "issues": [],
+    "status": 200,
+    "title": "Free Website Structured Data Validator Online | Voquarn Code",
+    "description": "Check JSON-LD syntax and required identifying fields. This check cannot predict rich result eligibility.",
+    "canonical": "https://www.voquarn.com/tools/website-structured-data-validator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/whatsapp-business-link-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free WhatsApp Business Link Generator Online | Voquarn Code",
+    "description": "Start a WhatsApp chat with a prefilled message. Use an international number with its country code.",
+    "canonical": "https://www.voquarn.com/tools/whatsapp-business-link-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/word-counter",
+    "issues": [],
+    "status": 200,
+    "title": "Free Word Counter Online | Voquarn Code",
+    "description": "Count words, characters and paragraphs as you type. Compare a draft with an editorial limit.",
+    "canonical": "https://www.voquarn.com/tools/word-counter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/xml-sitemap-generator",
+    "issues": [],
+    "status": 200,
+    "title": "Free XML Sitemap Generator Online | Voquarn Code",
+    "description": "Turn a list of absolute URLs into a sitemap. List only canonical pages you want indexed.",
+    "canonical": "https://www.voquarn.com/tools/xml-sitemap-generator",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/xml-to-json-converter",
+    "issues": [],
+    "status": 200,
+    "title": "Free XML to JSON Converter Online | Voquarn Code",
+    "description": "Keep XML attributes alongside element values in JSON. Check repeated tags for arrays.",
+    "canonical": "https://www.voquarn.com/tools/xml-to-json-converter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  },
+  {
+    "path": "/tools/yaml-to-json-converter",
+    "issues": [],
+    "status": 200,
+    "title": "Free YAML to JSON Converter Online | Voquarn Code",
+    "description": "Translate YAML mappings and lists into JSON. Use spaces for indentation.",
+    "canonical": "https://www.voquarn.com/tools/yaml-to-json-converter",
+    "h1": 1,
+    "robots": "noindex, nofollow",
+    "schemaTypes": [
+      [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "WebSite",
+      "BreadcrumbList",
+      "WebApplication",
+      "WebPage"
+    ]
+  }
+]

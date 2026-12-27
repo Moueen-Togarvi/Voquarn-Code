@@ -64,8 +64,8 @@ type DetailView = "detail" | "interview" | EmailActionStatus;
 
 const statusStyles: Record<ApplicationStatus, string> = {
   new: "border-blue-200 bg-blue-50 text-blue-700",
-  reviewing: "border-amber-200 bg-amber-50 text-amber-700",
-  shortlisted: "border-violet-200 bg-violet-50 text-violet-700",
+  reviewing: "border-blue-500/30 bg-blue-500/10 text-[var(--blog-accent)]",
+  shortlisted: "border-blue-500/30 bg-blue-500/10 text-[var(--blog-accent)]",
   interview: "border-cyan-200 bg-cyan-50 text-cyan-700",
   selected: "border-emerald-200 bg-emerald-50 text-emerald-700",
   rejected: "border-red-200 bg-red-50 text-red-700",
@@ -266,7 +266,7 @@ export function JobApplicationsPanel() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search name, role, message..."
-              className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] py-2 pl-9 pr-3 text-sm text-[var(--foreground)] outline-none focus:border-[#ff5400] sm:w-64"
+              className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] py-2 pl-9 pr-3 text-sm text-[var(--foreground)] outline-none focus:border-[#3b82f6] sm:w-64"
             />
           </label>
           <label>
@@ -274,7 +274,7 @@ export function JobApplicationsPanel() {
             <select
               value={statusFilter}
               onChange={(event) => setStatusFilter(event.target.value as "all" | ApplicationStatus)}
-              className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--foreground)] outline-none focus:border-[#ff5400] sm:w-40"
+              className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--foreground)] outline-none focus:border-[#3b82f6] sm:w-40"
             >
               <option value="all">All statuses</option>
               {applicationStatuses.map((status) => (
@@ -312,7 +312,7 @@ export function JobApplicationsPanel() {
                       {applicationStatusLabels[application.status]}
                     </span>
                   </div>
-                  <p className="mt-0.5 truncate text-sm text-[#ff5400]">{application.role}</p>
+                  <p className="mt-0.5 truncate text-sm text-[#3b82f6]">{application.role}</p>
                   <p className="mt-0.5 truncate text-xs text-[var(--muted)]">
                     #{application.id} · {application.email} · {dateTimeFormat.format(new Date(application.createdAt))}
                   </p>
@@ -350,23 +350,23 @@ export function JobApplicationsPanel() {
 
               <div className="space-y-4">
                 <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                  <a href={`mailto:${selected.email}`} className="inline-flex min-h-8 items-center gap-1.5 text-[var(--foreground)] hover:text-[#ff5400]">
+                  <a href={`mailto:${selected.email}`} className="inline-flex min-h-8 items-center gap-1.5 text-[var(--foreground)] hover:text-[#3b82f6]">
                     <Mail size={15} /> {selected.email}
                   </a>
-                  <a href={`tel:${selected.phone}`} className="inline-flex min-h-8 items-center gap-1.5 text-[var(--foreground)] hover:text-[#ff5400]">
+                  <a href={`tel:${selected.phone}`} className="inline-flex min-h-8 items-center gap-1.5 text-[var(--foreground)] hover:text-[#3b82f6]">
                     <Phone size={15} /> {selected.phone}
                   </a>
                   {selected.githubUrl ? (
-                    <a href={selected.githubUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-1.5 text-[var(--foreground)] hover:text-[#ff5400]">
+                    <a href={selected.githubUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-1.5 text-[var(--foreground)] hover:text-[#3b82f6]">
                       GitHub <ExternalLink size={14} />
                     </a>
                   ) : null}
                   {selected.websiteUrl && (
-                    <a href={selected.websiteUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-1.5 text-[var(--foreground)] hover:text-[#ff5400]">
+                    <a href={selected.websiteUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-1.5 text-[var(--foreground)] hover:text-[#3b82f6]">
                       Portfolio <ExternalLink size={14} />
                     </a>
                   )}
-                  <a href={`/api/admin/applications/${selected.id}/cv`} className="inline-flex min-h-8 items-center gap-1.5 font-medium text-[#ff5400] hover:underline">
+                  <a href={`/api/admin/applications/${selected.id}/cv`} className="inline-flex min-h-8 items-center gap-1.5 font-medium text-[#3b82f6] hover:underline">
                     <Download size={15} /> {selected.cvFileName}
                   </a>
                 </div>
@@ -465,7 +465,7 @@ export function JobApplicationsPanel() {
                   rows={4}
                   maxLength={3000}
                   placeholder="Add a personal note..."
-                  className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--foreground)] outline-none focus:border-[#ff5400]"
+                  className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--foreground)] outline-none focus:border-[#3b82f6]"
                 />
               </label>
               <DialogFooter>
@@ -475,7 +475,7 @@ export function JobApplicationsPanel() {
                   disabled={sending}
                   className={cn(
                     "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium text-white disabled:opacity-50",
-                    view === "rejected" ? "bg-red-600 hover:bg-red-700" : "bg-[#ff5400] hover:bg-[#e04800]",
+                    view === "rejected" ? "bg-red-600 hover:bg-red-700" : "bg-[#3b82f6] hover:bg-[#2563eb]",
                   )}
                 >
                   {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
@@ -496,24 +496,24 @@ export function JobApplicationsPanel() {
               <div className="space-y-4">
                 <label className="block space-y-2">
                   <span className="text-sm font-medium text-[var(--foreground)]">Date and time *</span>
-                  <input type="datetime-local" value={interviewAt} onChange={(event) => setInterviewAt(event.target.value)} className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--foreground)] outline-none focus:border-[#ff5400]" />
+                  <input type="datetime-local" value={interviewAt} onChange={(event) => setInterviewAt(event.target.value)} className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--foreground)] outline-none focus:border-[#3b82f6]" />
                 </label>
                 <label className="block space-y-2">
                   <span className="text-sm font-medium text-[var(--foreground)]">Timezone *</span>
-                  <input value={interviewTimezone} onChange={(event) => setInterviewTimezone(event.target.value)} placeholder="Asia/Karachi" className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--foreground)] outline-none focus:border-[#ff5400]" />
+                  <input value={interviewTimezone} onChange={(event) => setInterviewTimezone(event.target.value)} placeholder="Asia/Karachi" className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--foreground)] outline-none focus:border-[#3b82f6]" />
                 </label>
                 <label className="block space-y-2">
                   <span className="text-sm font-medium text-[var(--foreground)]">Location or meeting link *</span>
-                  <input value={interviewLocation} onChange={(event) => setInterviewLocation(event.target.value)} placeholder="Google Meet link or office address" maxLength={1000} className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--foreground)] outline-none focus:border-[#ff5400]" />
+                  <input value={interviewLocation} onChange={(event) => setInterviewLocation(event.target.value)} placeholder="Google Meet link or office address" maxLength={1000} className="min-h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 text-sm text-[var(--foreground)] outline-none focus:border-[#3b82f6]" />
                 </label>
                 <label className="block space-y-2">
                   <span className="text-sm font-medium text-[var(--foreground)]">Optional preparation note</span>
-                  <textarea value={interviewNotes} onChange={(event) => setInterviewNotes(event.target.value)} rows={3} maxLength={3000} placeholder="What should the candidate prepare?" className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--foreground)] outline-none focus:border-[#ff5400]" />
+                  <textarea value={interviewNotes} onChange={(event) => setInterviewNotes(event.target.value)} rows={3} maxLength={3000} placeholder="What should the candidate prepare?" className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm text-[var(--foreground)] outline-none focus:border-[#3b82f6]" />
                 </label>
               </div>
               <DialogFooter>
                 <BackButton disabled={sending} onClick={() => setView("detail")} />
-                <button onClick={submitInterview} disabled={sending} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#ff5400] px-4 text-sm font-medium text-white hover:bg-[#e04800] disabled:opacity-50">
+                <button onClick={submitInterview} disabled={sending} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#3b82f6] px-4 text-sm font-medium text-white hover:bg-[#2563eb] disabled:opacity-50">
                   {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
                   {sending ? "Sending..." : "Schedule & send email"}
                 </button>
@@ -561,7 +561,7 @@ function ActionButton({
         "inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors disabled:cursor-default disabled:opacity-55",
         destructive
           ? "border-red-200 text-red-600 hover:bg-red-50"
-          : "border-[var(--border)] text-[var(--foreground)] hover:border-[#ff5400] hover:text-[#ff5400]",
+          : "border-[var(--border)] text-[var(--foreground)] hover:border-[#3b82f6] hover:text-[#3b82f6]",
         active && "bg-[var(--surface)]",
       )}
     >

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Plus, Minus, Activity, ShieldCheck, } from "lucide-react";
 import Link from "next/link";

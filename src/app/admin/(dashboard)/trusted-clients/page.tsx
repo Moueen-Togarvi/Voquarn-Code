@@ -85,7 +85,7 @@ export default function AdminTrustedClientsPage() {
                 <h2 className="text-base font-semibold text-[var(--foreground)]">Client Logos</h2>
                 <p className="text-xs text-[var(--muted)] mt-0.5">{logos.length} logo{logos.length !== 1 ? "s" : ""} in the marquee</p>
               </div>
-              <button onClick={() => setEditingLogo({ ...emptyLogo, isNew: true })} className="inline-flex items-center gap-2 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] transition-colors">
+              <button onClick={() => setEditingLogo({ ...emptyLogo, isNew: true })} className="inline-flex items-center gap-2 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] transition-colors">
                 <Plus size={16} /> Add Logo
               </button>
             </div>
@@ -94,7 +94,7 @@ export default function AdminTrustedClientsPage() {
               <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--panel)] py-16 text-center">
                 <Building2 size={36} className="text-[var(--muted)] mb-3" />
                 <p className="text-[var(--foreground)] font-medium">No client logos yet</p>
-                <button onClick={() => setEditingLogo({ ...emptyLogo, isNew: true })} className="mt-3 text-sm text-[#ff5400] hover:underline">Add first logo</button>
+                <button onClick={() => setEditingLogo({ ...emptyLogo, isNew: true })} className="mt-3 text-sm text-[#3b82f6] hover:underline">Add first logo</button>
               </div>
             ) : (
               <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -122,7 +122,7 @@ export default function AdminTrustedClientsPage() {
                 <h2 className="text-base font-semibold text-[var(--foreground)]">Category Chips</h2>
                 <p className="text-xs text-[var(--muted)] mt-0.5">{categories.length} categor{categories.length !== 1 ? "ies" : "y"} in the second marquee row</p>
               </div>
-              <button onClick={() => setEditingCategory({ ...emptyCategory, isNew: true })} className="inline-flex items-center gap-2 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] transition-colors">
+              <button onClick={() => setEditingCategory({ ...emptyCategory, isNew: true })} className="inline-flex items-center gap-2 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] transition-colors">
                 <Plus size={16} /> Add Category
               </button>
             </div>
@@ -131,7 +131,7 @@ export default function AdminTrustedClientsPage() {
               <div className="flex flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--panel)] py-16 text-center">
                 <Tag size={36} className="text-[var(--muted)] mb-3" />
                 <p className="text-[var(--foreground)] font-medium">No categories yet</p>
-                <button onClick={() => setEditingCategory({ ...emptyCategory, isNew: true })} className="mt-3 text-sm text-[#ff5400] hover:underline">Add first category</button>
+                <button onClick={() => setEditingCategory({ ...emptyCategory, isNew: true })} className="mt-3 text-sm text-[#3b82f6] hover:underline">Add first category</button>
               </div>
             ) : (
               <div className="flex flex-wrap gap-3">
@@ -159,7 +159,7 @@ export default function AdminTrustedClientsPage() {
             <div className="space-y-4">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)]">Client Name *</label>
-                <input value={editingLogo.name} onChange={(e) => setEditingLogo({ ...editingLogo, name: e.target.value })} placeholder="Acme Corp" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                <input value={editingLogo.name} onChange={(e) => setEditingLogo({ ...editingLogo, name: e.target.value })} placeholder="Acme Corp" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
               </div>
               <ImageUpload value={editingLogo.logoUrl} onChange={(logoUrl) => setEditingLogo({ ...editingLogo, logoUrl })} label="Logo *" aspect="aspect-square" />
               <div className="space-y-2">
@@ -169,11 +169,11 @@ export default function AdminTrustedClientsPage() {
                   value={editingLogo.order}
                   onChange={(e) => setEditingLogo({ ...editingLogo, order: Number(e.target.value) })}
                   placeholder="0"
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
                 />
               </div>
               <div className="flex gap-3 pt-2">
-                <button onClick={handleSaveLogo} disabled={saving} className="flex-1 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] disabled:opacity-50 flex items-center justify-center gap-2">
+                <button onClick={handleSaveLogo} disabled={saving} className="flex-1 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] disabled:opacity-50 flex items-center justify-center gap-2">
                   {saving ? <><Loader2 size={16} className="animate-spin" /> Saving...</> : "Save"}
                 </button>
                 <button onClick={() => setEditingLogo(null)} className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface)]">Cancel</button>
@@ -194,7 +194,7 @@ export default function AdminTrustedClientsPage() {
             <div className="space-y-4">
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)]">Label *</label>
-                <input value={editingCategory.label} onChange={(e) => setEditingCategory({ ...editingCategory, label: e.target.value })} placeholder="Healthcare Clinics" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none" />
+                <input value={editingCategory.label} onChange={(e) => setEditingCategory({ ...editingCategory, label: e.target.value })} placeholder="Healthcare Clinics" className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium text-[var(--foreground)]">Order</label>
@@ -203,11 +203,11 @@ export default function AdminTrustedClientsPage() {
                   value={editingCategory.order}
                   onChange={(e) => setEditingCategory({ ...editingCategory, order: Number(e.target.value) })}
                   placeholder="0"
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
                 />
               </div>
               <div className="flex gap-3 pt-2">
-                <button onClick={handleSaveCategory} disabled={saving} className="flex-1 rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] disabled:opacity-50 flex items-center justify-center gap-2">
+                <button onClick={handleSaveCategory} disabled={saving} className="flex-1 rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] disabled:opacity-50 flex items-center justify-center gap-2">
                   {saving ? <><Loader2 size={16} className="animate-spin" /> Saving...</> : "Save"}
                 </button>
                 <button onClick={() => setEditingCategory(null)} className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface)]">Cancel</button>

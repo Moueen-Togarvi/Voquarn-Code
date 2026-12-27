@@ -1,14 +1,11 @@
-import { CoverFallback } from "@/components/studio/cover-fallback";
-import Image from "next/image";
 import Link from "next/link";
-import type React from "react";
 import { notFound } from "next/navigation";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { BlogCover } from "@/components/studio/blog-cover";
 import { ArticleShare } from "@/components/ui/article-share";
-import { Btn } from "@/components/studio/buttons";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { extractTableOfContents, RichContent } from "@/components/ui/rich-content";
-import { TableOfContents } from "@/components/ui/table-of-contents";
 import { getBlogPost, getBlogPosts } from "@/lib/data";
 import { buildMetadata } from "@/lib/metadata";
 import { articleKeywordCluster } from "@/lib/seo-keywords";
@@ -70,11 +67,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const tableOfContents = hasRichContent ? extractTableOfContents(post.content!) : [];
   const pageKeywords = seoKeywords(post);
   const articleUrl = new URL(`/blog/${post.slug}`, getSiteUrl()).toString();
-  const formattedDate = new Date(post.publishedAt).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
+  const formatDate = (value: string) =>
+    new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
   return (
     <>
@@ -92,169 +86,111 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       />
       <JsonLd data={blogPostJsonLd({ ...post, coverImage: post.coverImage || `/blog/${post.slug}/preview` })} />
 
-      <div className="pb-10 md:pb-12">
-        <header className="n-wrap pt-[88px] md:pt-[104px]">
+      <div className="n-wrap !max-w-[720px] pb-6">
+        <header className="pt-8 md:pt-10">
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-2 text-[13px] text-[var(--ink-2)]">
-              <li>
-                <Link href="/" className="transition-colors hover:text-[var(--ink)]">
-                  Home
-                </Link>
-              </li>
+              <li><Link href="/" className="hover:text-[var(--ink)]">Home</Link></li>
               <li aria-hidden="true">/</li>
-              <li>
-                <Link href="/blog" className="transition-colors hover:text-[var(--ink)]">
-                  Blog
-                </Link>
-              </li>
+              <li><Link href="/blog" className="hover:text-[var(--ink)]">Blog</Link></li>
               <li aria-hidden="true">/</li>
-              <li className="max-w-[18rem] truncate text-[var(--ink)]" aria-current="page">
-                {post.category}
-              </li>
+              <li className="text-[var(--ink)]" aria-current="page">{post.category}</li>
             </ol>
           </nav>
-          <div className="mt-4 grid items-center gap-4 border-y border-black/20 py-5 md:grid-cols-[1fr_36%] md:gap-8">
-            <div className="min-w-0">
-              <h1 className="max-w-[32ch] text-[clamp(1.85rem,3.25vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em]">
-                {post.title}
-              </h1>
-              <div className="mt-4 flex flex-wrap items-center gap-y-2 divide-x divide-black/25 text-[13px] text-[var(--ink-2)]">
-                <Link href={author.url} className="pr-3 text-[var(--ink)] hover:underline">{author.name}</Link>
-                <time className="px-3" dateTime={post.publishedAt}>{formattedDate}</time>
-                <span className="pl-3">{post.readTime}</span>
-              </div>
-              <ul aria-label="Article tags" className="mt-4 flex flex-wrap gap-1.5">
-                {[...new Set([post.category, ...(post.seoKeywords?.slice(1, 4) ?? [])])].map(tag => (
-                  <li key={tag} className="journal-pill">{tag}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="relative aspect-[2/1] max-h-[245px] overflow-hidden rounded-xl bg-[var(--night)]">
-              {post.coverImage ? (
-                <Image src={post.coverImage} alt="" fill priority sizes="(min-width: 768px) 36vw, 100vw" className="object-cover" />
-              ) : (
-                <CoverFallback title={post.title} category={post.category} readTime={post.readTime} />
-              )}
-            </div>
+
+          <h1 className="mt-4 text-balance text-[1.5rem] font-bold leading-[1.25] tracking-[-0.02em] md:text-[1.75rem]">
+            {post.title}
+          </h1>
+
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
+            <p className="text-[13px] text-[var(--ink-2)]">
+              <Link href={author.url} className="text-[var(--ink)] hover:underline">{author.name}</Link>
+              {" · "}
+              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+              {" · "}
+              {post.readTime}
+              {post.modifiedAt && formatDate(post.modifiedAt) !== formatDate(post.publishedAt) ? (
+                <>
+                  {" · Updated "}
+                  <time dateTime={post.modifiedAt}>{formatDate(post.modifiedAt)}</time>
+                </>
+              ) : null}
+            </p>
+            <ArticleShare title={post.title} url={articleUrl} />
           </div>
         </header>
 
-        <div className="n-wrap mt-6 grid gap-5 lg:grid-cols-12 lg:gap-8">
-          <aside className="order-last space-y-5 lg:order-first lg:sticky lg:top-28 lg:col-span-3 lg:self-start">
-            <TableOfContents items={tableOfContents} />
-            <div>
-              <p className="n-label mb-3">Share this guide</p>
-              <ArticleShare title={post.title} url={articleUrl} />
-            </div>
-          </aside>
+        <BlogCover title={post.title} category={post.category} slug={post.slug} className="blog-cover--hero mt-6" />
 
-          <article className="min-w-0 lg:col-span-8 lg:col-start-5">
-            <AdsterraNative
-              key={post.slug + "-start"}
-              placement={"blog-" + post.slug + "-start"}
+        <article>
+          <p data-speakable className="mt-6 text-[1.0625rem] font-medium leading-[1.7]">
+            {post.excerpt}
+          </p>
+
+          {tableOfContents.length > 1 ? (
+            <details className="ed-toc mt-5">
+              <summary>
+                In this article
+                <ChevronDown size={16} aria-hidden="true" />
+              </summary>
+              <ol>
+                {tableOfContents.map((item) => (
+                  <li key={item.id} className={item.level === 3 ? "pl-4" : undefined}>
+                    <a href={`#${item.id}`}>{item.label}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ) : null}
+
+          <AdsterraNative key={post.slug + "-start"} placement={"blog-" + post.slug + "-start"} />
+
+          {hasRichContent ? (
+            <RichContent
+              content={post.content!}
+              middleSlot={<AdsterraNative key={post.slug + "-middle"} placement={"blog-" + post.slug + "-middle"} />}
             />
-            <div className="border-l-2 border-[var(--accent-from)] pl-5">
-              <p className="n-label">Quick overview</p>
-              {post.modifiedAt ? (
-                <p className="mt-1 text-[13px] text-[var(--ink-2)]">
-                  Updated{" "}
-                  <time dateTime={post.modifiedAt}>
-                    {new Date(post.modifiedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
-                  </time>
-                </p>
-              ) : null}
-              <p data-speakable className="n-lead mt-3">
-                {post.excerpt}
-              </p>
-            </div>
-            <div className="mt-5">
-              {hasRichContent ? (
-                <RichContent
-                  content={post.content!}
-                  middleSlot={
-                    <AdsterraNative
-                      key={post.slug + "-middle"}
-                      placement={"blog-" + post.slug + "-middle"}
-                    />
-                  }
-                />
-              ) : post.sections?.length ? (
-                <div className="n-prose">{post.sections.map((section, index) => <p key={index}>{section}</p>)}</div>
-              ) : (
-                <p className="n-prose">{post.excerpt}</p>
-              )}
-            </div>
+          ) : post.sections?.length ? (
+            <div className="n-prose">{post.sections.map((section, index) => <p key={index}>{section}</p>)}</div>
+          ) : null}
+        </article>
 
-            <div className="mt-8 grid gap-4 border-t border-[var(--line)] pt-6 sm:grid-cols-[1fr_auto] sm:items-end">
-              <div>
-                <p className="n-label">Written by</p>
-                <h2 className="mt-1 text-[1.3rem] font-medium tracking-[-0.02em]">{author.name}</h2>
-                {!post.studioByline && <p className="n-body mt-1 max-w-lg text-[var(--ink-2)]">
-                  Founder &amp; CEO at Voquarn Code, focused on product engineering, search growth, and practical AI systems.
-                </p>}
-              </div>
-              <Link href={author.url} className="n-link text-[14px]">
-                About the author <span aria-hidden="true" className="n-arrow">→</span>
+        <p className="mt-10 border-t border-[var(--line)] pt-5 text-sm text-[var(--ink-2)]">
+          Written by <Link href={author.url} className="n-link text-[var(--ink)]">{author.name}</Link>
+          {post.studioByline ? "" : ", Founder & CEO at Voquarn Code."}
+        </p>
+
+        {post.category !== "Sport" ? (
+          <section className="ed-cta-box mt-8 !p-6" aria-labelledby="article-cta-heading">
+            <h2 id="article-cta-heading" className="font-semibold">Need help with your own project?</h2>
+            <p className="mx-auto mt-1 max-w-md text-sm text-[var(--ink-2)]">
+              Tell us what you are building and we will suggest a clear first step.
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2.5">
+              <Link href="/contact" className="ed-btn ed-btn--primary">Discuss your project</Link>
+              <Link href={relatedService ? "/services/" + relatedService : "/services"} className="ed-btn">
+                Services and pricing
               </Link>
             </div>
-          </article>
-        </div>
-
-        {post.category !== "Sport" && <section className="n-wrap mt-10" aria-labelledby="article-cta-heading">
-          <div className="grid gap-8 border-t border-[var(--line)] pt-6 md:grid-cols-12 md:items-end">
-            <div className="md:col-span-8">
-              <p className="n-label">Turn the insight into action</p>
-              <h2 id="article-cta-heading" className="n-h3 mt-3 max-w-[22ch]">
-                Need a practical plan for your next digital project?
-              </h2>
-              <p className="n-body mt-4 max-w-xl text-[var(--ink-2)]">
-                Tell us what you are building. We will help you clarify the scope, technical approach, and highest-value first step.
-              </p>
-            </div>
-            <div className="md:col-span-4 md:text-right">
-              <div className="flex flex-wrap items-center gap-6">
-                <Link className="n-link" href={relatedService ? "/services/" + relatedService : "/services"}>Explore services and pricing</Link>
-                <Btn href="/contact">Discuss your project</Btn>
-              </div>
-            </div>
-          </div>
-        </section>}
+          </section>
+        ) : null}
 
         {relatedPosts.length > 0 ? (
-          <aside className="n-wrap mt-10" aria-labelledby="related-articles-heading">
-            <div className="mb-6 flex items-baseline justify-between gap-5">
-              <h2 id="related-articles-heading" className="n-label">
-                Related articles
-              </h2>
-              <Link href="/blog" className="n-link text-[13px]">
-                View all
-              </Link>
+          <aside className="mt-12" aria-labelledby="related-articles-heading">
+            <div className="flex items-end justify-between gap-4">
+              <h2 id="related-articles-heading" className="n-h2">Read next</h2>
+              <Link href="/blog" className="n-link text-sm">All posts →</Link>
             </div>
-            <div className="grid gap-x-6 gap-y-6 border-t border-[var(--line)] pt-5 md:grid-cols-3">
-              {relatedPosts.map((relatedPost) => (
-                <article key={relatedPost.slug}>
-                  <Link href={`/blog/${relatedPost.slug}`} className="group block">
-                    <div className="relative aspect-[2/1] overflow-hidden rounded-[4px] bg-[var(--night)]">
-                      {relatedPost.coverImage ? (
-                        <Image
-                          src={relatedPost.coverImage}
-                          alt=""
-                          fill
-                          sizes="(min-width: 768px) 30vw, 100vw"
-                          className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                        />
-                      ) : (
-                        <CoverFallback title={relatedPost.title} category={relatedPost.category} readTime={relatedPost.readTime} />
-                      )}
-                    </div>
-                    <p className="n-label mt-3">
-                      <span className="journal-pill">{relatedPost.category}</span> · {relatedPost.readTime}
-                    </p>
-                    <h3 className="mt-2 text-[1.2rem] font-medium leading-snug tracking-[-0.02em] transition-colors group-hover:text-[var(--accent-from)]">
-                      {relatedPost.title}
-                    </h3>
-                  </Link>
-                </article>
+            <div className="ed-posts !mt-4">
+              {relatedPosts.map((related) => (
+                <Link key={related.slug} href={`/blog/${related.slug}`} className="ed-post" aria-label={related.title}>
+                  <BlogCover title={related.title} category={related.category} slug={related.slug} className="blog-cover--thumb" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-medium">{related.title}</span>
+                    <span className="mt-0.5 block text-xs text-[var(--ink-2)]">{related.category} · {related.readTime}</span>
+                  </span>
+                  <ArrowRight size={16} className="ed-go" aria-hidden="true" />
+                </Link>
               ))}
             </div>
           </aside>

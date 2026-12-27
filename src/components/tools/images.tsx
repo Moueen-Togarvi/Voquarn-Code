@@ -201,7 +201,7 @@ export default function Images({ tool: { id } }: Props) {
           </div>
           {files.length > 1 && (
             <div className="vt-row">
-              {files.map((f, i) => (
+              {files.map((_, i) => (
                 <button
                   key={i}
                   aria-pressed={index === i}

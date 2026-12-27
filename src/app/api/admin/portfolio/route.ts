@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { db } from "@/db";
 import { portfolioItems } from "@/db/schema";
 import { auth, isAdminSession } from "@/lib/auth";
@@ -58,6 +59,7 @@ export async function POST(req: NextRequest) {
       })
       .returning();
 
+    revalidatePath("/", "layout");
     return NextResponse.json(item, { status: 201 });
   } catch (error) {
     if (error instanceof AdminValidationError) {

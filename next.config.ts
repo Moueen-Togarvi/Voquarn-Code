@@ -129,7 +129,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        headers: securityHeaders,
+        headers: [
+          ...securityHeaders,
+          ...(process.env.NODE_ENV === "development" && process.env.VOQUARN_LOCAL_PREVIEW === "1"
+            ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+            : []),
+        ],
       },
       {
         source:

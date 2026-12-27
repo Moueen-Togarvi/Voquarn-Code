@@ -7,12 +7,28 @@ import nextConfig from "../next.config";
 import { buildMetadata, parseBlogPage } from "../src/lib/metadata";
 import { parseFrontmatter } from "../src/lib/blog-frontmatter";
 import { buildBlogIndexFromMarkdown } from "../src/lib/blog-index-builder";
-import { blogPostJsonLd, serviceJsonLd, siteIdentityJsonLd } from "../src/lib/schema";
+import { blogPostJsonLd, serviceJsonLd, siteIdentityJsonLd, personJsonLd, webPageJsonLd } from "../src/lib/schema";
 import { articleKeywordCluster } from "../src/lib/seo-keywords";
 import { site, type Service } from "../src/lib/site-data";
 import { GET as robots } from "../src/app/robots.txt/route";
 
 async function main() {
+  const person = personJsonLd({ name: "Moueen Togarvi", jobTitle: "Founder and CEO", description: "Studio founder", path: "/ceo" });
+  const profile = webPageJsonLd({ path: "/ceo", name: "Founder", description: "Studio founder", type: "ProfilePage", mainEntity: person });
+  assert.equal((profile.mainEntity as Record<string, unknown>)["@id"], "https://www.voquarn.com/ceo#person");
+  assert.equal((profile.mainEntity as Record<string, unknown>)["@type"], "Person");
+  const previousEnv = { NODE_ENV: process.env.NODE_ENV, VOQUARN_LOCAL_PREVIEW: process.env.VOQUARN_LOCAL_PREVIEW };
+  try {
+    Object.assign(process.env, { NODE_ENV: "development", VOQUARN_LOCAL_PREVIEW: "1" });
+    assert.equal((buildMetadata("Preview", "Sample", "/").robots as { index: boolean }).index, false);
+    Object.assign(process.env, { NODE_ENV: "production" });
+    assert.equal((buildMetadata("Live", "Studio", "/").robots as { index: boolean }).index, true);
+  } finally {
+    for (const [key, value] of Object.entries(previousEnv)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
   assert.equal(buildMetadata("Blog", "Guides", "/blog?page=2&utm_source=test#top").alternates?.canonical, "/blog?page=2");
   for (const path of ["/blog?page=1", "/blog?page=-2", "/blog?page=2junk", "/blog/?q=test"]) {
     assert.equal(buildMetadata("Blog", "Guides", path).alternates?.canonical, "/blog");

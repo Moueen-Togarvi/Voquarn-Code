@@ -24,10 +24,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="admin-light min-h-dvh overflow-x-hidden bg-[#f7f7f8] text-[#18181b]">
+    <div className="min-h-dvh overflow-x-hidden bg-[var(--ground)] text-[var(--ink)]">
       <a
         href="#admin-main-content"
-        className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-lg bg-[#18181b] px-4 py-2 text-sm font-semibold text-white outline-none transition-transform focus:translate-y-0 focus:ring-2 focus:ring-[#ff5400]"
+        className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-lg bg-[var(--ink)] px-4 py-2 text-sm font-semibold text-[var(--ground)] outline-none transition-transform focus:translate-y-0 focus:ring-2 focus:ring-[#3b82f6]"
       >
         Skip to content
       </a>

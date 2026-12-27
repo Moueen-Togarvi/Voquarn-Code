@@ -14,15 +14,20 @@ import {
   jobOpenings,
   stats,
   clientLogos,
-  clientCategories,
 } from "@/db/schema";
 import { desc, asc } from "drizzle-orm";
-import { site as staticSite } from "@/lib/site-data";
-import type { Service, PortfolioItem, TeamMember, Testimonial, FaqItem, PricingPlan, JobOpening, Stat, ClientLogo, ClientCategory } from "@/lib/site-data";
+import { site as staticSite, services as previewServices, faqItems as previewFaqItems, pricingPlans as previewPricingPlans } from "@/lib/site-data";
+import { previewPortfolioItems, previewTeamMembers, previewTestimonials, previewJobOpenings, previewStats, previewClientLogos } from "@/lib/preview-data";
+import type { Service, PortfolioItem, TeamMember, Testimonial, FaqItem, PricingPlan, JobOpening, Stat, ClientLogo } from "@/lib/site-data";
 import { getMarkdownBlogPost, getMarkdownBlogPosts } from "@/lib/markdown-blogs";
 
+// Local preview keeps public pages viewable when the CMS is unavailable.
+// It is explicitly opt-in and never runs in production.
+export const localPreview = process.env.NODE_ENV === "development" && process.env.VOQUARN_LOCAL_PREVIEW === "1";
+
 // Markdown files are the source of truth for blog content. The remaining CMS
-// content below stays database-backed; there is no fallback to demo content.
+// content below stays database-backed in production. Local preview uses
+// explicitly labeled examples so pages can be reviewed without the CMS.
 //
 // Neon's free-tier compute suspends after a few minutes of inactivity, so the
 // first query after idle has to wait for it to wake up — this has measured
@@ -92,7 +97,7 @@ const loadServices = unstable_cache(async (): Promise<Service[]> => {
   }
 }, ["services"], { tags: [SERVICES_CACHE_TAG], revalidate: 3600 });
 
-export const getServices = cache(async () => publicServices(await loadServices()));
+export const getServices = cache(async () => publicServices(localPreview ? previewServices : await loadServices()));
 
 export const getService = cache(async (slug: string): Promise<Service | undefined> => {
   return (await getServices()).find((service) => service.id === slug);
@@ -100,6 +105,7 @@ export const getService = cache(async (slug: string): Promise<Service | undefine
 
 // ── Portfolio ──
 export const getPortfolioItems = cache(async (): Promise<PortfolioItem[]> => {
+  if (localPreview) return previewPortfolioItems;
   try {
     return await withRetry(async () => {
       const items = await db.select().from(portfolioItems).orderBy(desc(portfolioItems.createdAt));
@@ -122,6 +128,7 @@ export const getPortfolioItems = cache(async (): Promise<PortfolioItem[]> => {
 
 // ── Team ──
 export const getTeamMembers = cache(async (): Promise<TeamMember[]> => {
+  if (localPreview) return previewTeamMembers;
   try {
     return await withRetry(async () => {
       const members = await db.select().from(teamMembers).orderBy(asc(teamMembers.order));
@@ -165,6 +172,7 @@ const loadTestimonials = unstable_cache(
 );
 
 export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
+  if (localPreview) return previewTestimonials;
   try {
     return await loadTestimonials();
   } catch (error) {
@@ -175,6 +183,7 @@ export const getTestimonials = cache(async (): Promise<Testimonial[]> => {
 
 // ── FAQ ──
 export const getFaqItems = cache(async (): Promise<FaqItem[]> => {
+  if (localPreview) return previewFaqItems;
   try {
     const [items, catalogue, work] = await Promise.all([
       withRetry(async () => db.select().from(faqItems).orderBy(asc(faqItems.order))),
@@ -194,6 +203,7 @@ export const getFaqItems = cache(async (): Promise<FaqItem[]> => {
 
 // ── Pricing ──
 export const getPricingPlans = cache(async (): Promise<PricingPlan[]> => {
+  if (localPreview) return previewPricingPlans;
   try {
     return await withRetry(async () => {
       const items = await db.select().from(pricingPlans).orderBy(asc(pricingPlans.order));
@@ -214,6 +224,7 @@ export const getPricingPlans = cache(async (): Promise<PricingPlan[]> => {
 
 // ── Careers ──
 export const getJobOpenings = cache(async (): Promise<JobOpening[]> => {
+  if (localPreview) return previewJobOpenings;
   try {
     return await withRetry(async () => {
       const items = await db.select().from(jobOpenings).orderBy(asc(jobOpenings.order));
@@ -236,6 +247,7 @@ export const getJobOpenings = cache(async (): Promise<JobOpening[]> => {
 
 // ── Stats ──
 export const getStats = cache(async (): Promise<Stat[]> => {
+  if (localPreview) return previewStats;
   try {
     return await withRetry(async () => {
       const items = await db.select().from(stats).orderBy(asc(stats.order));
@@ -253,6 +265,7 @@ export const getStats = cache(async (): Promise<Stat[]> => {
 
 // ── Trusted client logos ──
 export const getClientLogos = cache(async (): Promise<ClientLogo[]> => {
+  if (localPreview) return previewClientLogos;
   try {
     return await withRetry(async () => {
       const items = await db.select().from(clientLogos).orderBy(asc(clientLogos.order));
@@ -263,21 +276,6 @@ export const getClientLogos = cache(async (): Promise<ClientLogo[]> => {
     });
   } catch (error) {
     console.error("getClientLogos DB error:", error);
-    throw error;
-  }
-});
-
-// ── Trusted client category chips ──
-export const getClientCategories = cache(async (): Promise<ClientCategory[]> => {
-  try {
-    return await withRetry(async () => {
-      const items = await db.select().from(clientCategories).orderBy(asc(clientCategories.order));
-      return items.map((c) => ({
-        label: c.label,
-      }));
-    });
-  } catch (error) {
-    console.error("getClientCategories DB error:", error);
     throw error;
   }
 });
@@ -302,6 +300,8 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     ...staticSite,
     socials: { ...staticSite.socials },
   };
+
+  if (localPreview) return settings;
 
   try {
     const rows = await loadSiteSettingRows();

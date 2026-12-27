@@ -178,7 +178,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                   <article
                     key={sub.id}
                     data-reveal=""
-                    className="group relative flex flex-col border-b border-r border-[var(--line)] p-6 transition-colors duration-500 hover:bg-[#f7f6f3] md:p-8"
+                    className="group relative flex flex-col border-b border-r border-[var(--line)] p-6 transition-colors duration-500 hover:bg-[var(--ground-2)] md:p-8"
                   >
                     <span
                       aria-hidden="true"

@@ -1,8 +1,8 @@
-import { Navbar } from "@/components/layout/navbar";
+import { DitherField, SiteHeader, SiteMain } from "@/components/studio/site-chrome";
 import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
-import { ContactNight } from "@/components/studio/contact-night";
+import { SiteFooter } from "@/components/studio/site-footer";
 import { siteIdentityJsonLd } from "@/lib/schema";
-import { getPortfolioItems, getServices, getSiteSettings } from "@/lib/data";
+import { getSiteSettings, localPreview } from "@/lib/data";
 import { MetaPixel } from "@/components/analytics/meta-pixel";
 import { TikTokPixel } from "@/components/analytics/tiktok-pixel";
 
@@ -11,16 +11,7 @@ import { TikTokPixel } from "@/components/analytics/tiktok-pixel";
 // the DB-backed (site) routes.
 export const revalidate = 3600;
 
-/** Header counts are decoration: a database hiccup must never break the shell. */
-async function countOf(load: () => Promise<unknown[]>) {
-  try {
-    return (await load()).length;
-  } catch {
-    return undefined;
-  }
-}
-
-// Site-only chrome (header, closing contact block, WhatsApp button and
+// Site-only chrome (header, footer, WhatsApp button and
 // structured data). Scoped to this route group so /admin renders its own
 // AdminShell instead — nothing here reaches the admin panel.
 export default async function SiteLayout({
@@ -28,11 +19,7 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [settings, workCount, servicesCount] = await Promise.all([
-    getSiteSettings(),
-    countOf(getPortfolioItems),
-    countOf(getServices),
-  ]);
+  const settings = await getSiteSettings();
   const structuredData = siteIdentityJsonLd(settings);
 
   return (
@@ -46,9 +33,15 @@ export default async function SiteLayout({
       <MetaPixel />
       <TikTokPixel />
       <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[var(--ground)] text-[var(--ink)]">
-        <Navbar workCount={workCount} servicesCount={servicesCount} />
-        <main className="flex-1">{children}</main>
-        <ContactNight settings={settings} />
+        <DitherField />
+        <SiteHeader />
+        {localPreview ? (
+          <p className="n-wrap relative z-10 pt-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--ink-2)]">
+            Local preview · sample content
+          </p>
+        ) : null}
+        <SiteMain>{children}</SiteMain>
+        <SiteFooter />
         <WhatsAppFloat whatsapp={settings.whatsapp} />
       </div>
     </>

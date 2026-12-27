@@ -144,7 +144,7 @@ export function PortfolioForm({ itemId }: { itemId?: number }) {
               onChange={(e) => setForm({ ...form, title: e.target.value, ...(!slugEdited ? { slug: slugify(e.target.value) } : {}) })}
               placeholder="Project title"
               required
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-3 text-base font-medium text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none focus:ring-2 focus:ring-[#ff5400]/20"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-3 text-base font-medium text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none focus:ring-2 focus:ring-[#3b82f6]/20"
             />
           </div>
 
@@ -155,7 +155,7 @@ export function PortfolioForm({ itemId }: { itemId?: number }) {
               onChange={(e) => setForm({ ...form, summary: e.target.value })}
               placeholder="Brief summary of the project..."
               rows={3}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-3 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none focus:ring-2 focus:ring-[#ff5400]/20 resize-none"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-3 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none focus:ring-2 focus:ring-[#3b82f6]/20 resize-none"
             />
           </div>
 
@@ -166,7 +166,7 @@ export function PortfolioForm({ itemId }: { itemId?: number }) {
               onChange={(e) => setForm({ ...form, outcome: e.target.value })}
               placeholder="What was the result? (e.g. 32% increase in bookings)"
               rows={2}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-3 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none focus:ring-2 focus:ring-[#ff5400]/20 resize-none"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-3 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none focus:ring-2 focus:ring-[#3b82f6]/20 resize-none"
             />
           </div>
 
@@ -187,7 +187,7 @@ export function PortfolioForm({ itemId }: { itemId?: number }) {
                   }
                 }}
                 placeholder="Add technology..."
-                className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-2.5 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
               />
               <button
                 type="button"
@@ -197,7 +197,7 @@ export function PortfolioForm({ itemId }: { itemId?: number }) {
                     setStackInput("");
                   }
                 }}
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff5400]/10 text-[#ff5400] hover:bg-[#ff5400]/20"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3b82f6]/10 text-[#3b82f6] hover:bg-[#3b82f6]/20"
               >
                 <Plus size={16} />
               </button>
@@ -218,7 +218,7 @@ export function PortfolioForm({ itemId }: { itemId?: number }) {
         <div className="space-y-6">
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-5 space-y-4">
             <h3 className="text-sm font-semibold text-[var(--foreground)]">Save</h3>
-            <button type="submit" disabled={loading} className="w-full rounded-xl bg-[#ff5400] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#e04800] transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
+            <button type="submit" disabled={loading} className="w-full rounded-xl bg-[#3b82f6] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2563eb] transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
               {loading ? <><Loader2 size={16} className="animate-spin" /> Saving...</> : <><Save size={16} /> {itemId ? "Update" : "Save"}</>}
             </button>
             <Link href="/admin/portfolio" className="block rounded-xl border border-[var(--border)] px-4 py-2.5 text-center text-sm font-medium text-[var(--foreground)] hover:bg-[var(--surface)] transition-colors">
@@ -233,7 +233,7 @@ export function PortfolioForm({ itemId }: { itemId?: number }) {
               <select
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
               >
                 {categories.map((cat) => (
                   <option key={cat} value={cat}>{cat}</option>
@@ -247,7 +247,7 @@ export function PortfolioForm({ itemId }: { itemId?: number }) {
                 value={form.slug}
                 onChange={(e) => { setForm({ ...form, slug: e.target.value }); setSlugEdited(true); }}
                 placeholder="auto-generated"
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
               />
             </div>
             <div className="space-y-2">
@@ -257,7 +257,7 @@ export function PortfolioForm({ itemId }: { itemId?: number }) {
                 value={form.liveUrl}
                 onChange={(e) => setForm({ ...form, liveUrl: e.target.value })}
                 placeholder="https://..."
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#ff5400] focus:outline-none"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--foreground)] focus:border-[#3b82f6] focus:outline-none"
               />
             </div>
           </div>

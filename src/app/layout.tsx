@@ -7,13 +7,17 @@ import { buildMetadata } from "@/lib/metadata";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
-const schibsted = localFont({
-  src: [
-    { path: "./fonts/Lato-Regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/Lato-Bold.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/Lato-Black.woff2", weight: "900", style: "normal" },
-  ],
+const sans = localFont({
+  src: "./fonts/hanken-grotesk-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-schibsted",
+  display: "swap",
+});
+
+const hand = localFont({
+  src: "./fonts/caveat-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -32,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${schibsted.variable} h-full scroll-smooth`}
+      className={`${sans.variable} ${hand.variable} h-full scroll-smooth`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -41,7 +45,7 @@ export default function RootLayout({
         <GoogleAnalytics />
       </head>
       <body className="min-h-full bg-[var(--background)] font-sans text-[var(--foreground)]">
-        <ThemeProvider attribute="class" forcedTheme="light" defaultTheme="light" enableSystem={false}>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           {children}
         </ThemeProvider>
         {process.env.VERCEL === "1" && (

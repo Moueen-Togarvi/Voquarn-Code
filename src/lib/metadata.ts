@@ -57,6 +57,7 @@ export function buildMetadata(
   options: BuildMetadataOptions = {},
 ): Metadata {
   const siteUrl = getSiteUrl();
+  const noIndex = options.noIndex || (process.env.NODE_ENV === "development" && process.env.VOQUARN_LOCAL_PREVIEW === "1");
   const normalisedPath = canonicalPath(path);
   const url = new URL(normalisedPath, siteUrl).toString();
   const imageUrl = options.image ? new URL(options.image, siteUrl).toString() : undefined;
@@ -136,11 +137,11 @@ export function buildMetadata(
     // Next.js at the correct sizes. Generic pages intentionally omit OG images
     // so shared links do not pick up the old space/moon artwork.
     robots: {
-      index: !options.noIndex,
-      follow: !options.noIndex,
+      index: !noIndex,
+      follow: !noIndex,
       googleBot: {
-        index: !options.noIndex,
-        follow: !options.noIndex,
+        index: !noIndex,
+        follow: !noIndex,
         "max-image-preview": normalisedPath === "/about" ? "none" : "large",
         "max-snippet": -1,
         "max-video-preview": -1,

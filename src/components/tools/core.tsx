@@ -140,8 +140,8 @@ export function useURL(blob?: Blob) {
   useEffect(() => {
     if (!blob) return;
     const u = URL.createObjectURL(blob);
-    setUrl(u);
-    return () => URL.revokeObjectURL(u);
+    const timer = window.setTimeout(() => setUrl(u), 0);
+    return () => { window.clearTimeout(timer); URL.revokeObjectURL(u); };
   }, [blob]);
   return blob ? url : "";
 }
