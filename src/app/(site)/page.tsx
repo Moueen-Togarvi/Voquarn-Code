@@ -21,6 +21,7 @@ import {
   getBlogPosts,
   getSiteSettings,
   getStats,
+  orDuringOutage,
 } from "@/lib/data";
 
 const pageTitle = "Web Development, Apps, Games & AI in Pakistan | Voquarn Code";
@@ -77,14 +78,14 @@ const processSteps = [
 export default async function HomePage() {
   const [services, portfolioItems, testimonials, faqItems, clientLogos, posts, settings, stats] =
     await Promise.all([
-      getServices(),
-      getPortfolioItems(),
-      getTestimonials(),
-      getFaqItems(),
-      getClientLogos(),
+      orDuringOutage(getServices(), []),
+      orDuringOutage(getPortfolioItems(), []),
+      orDuringOutage(getTestimonials(), []),
+      orDuringOutage(getFaqItems(), []),
+      orDuringOutage(getClientLogos(), []),
       getBlogPosts(),
       getSiteSettings(),
-      getStats(),
+      orDuringOutage(getStats(), []),
     ]);
   const work = portfolioItems.filter((item) => item.imageUrl).slice(0, 10);
   const socials = [
@@ -106,7 +107,7 @@ export default async function HomePage() {
         keywords={pageKeywords}
         breadcrumbs={[{ name: "Home", path: "/" }]}
       />
-      <JsonLd data={faqJsonLd(faqItems)} />
+      {faqItems.length > 0 && <JsonLd data={faqJsonLd(faqItems)} />}
 
       <section className="ed-hero">
         <span className="ed-mascot-ring">
@@ -146,7 +147,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <HomeServices services={gamesFirst(services)} />
+      {services.length > 0 && <HomeServices services={gamesFirst(services)} />}
 
       {stats.length > 0 && (
         <section className="ed-section" aria-label="Studio in numbers">
@@ -285,10 +286,12 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <section className="ed-section">
-        <h2 className="n-h2 mb-5">Common questions</h2>
-        <FaqRows items={faqItems} />
-      </section>
+      {faqItems.length > 0 && (
+        <section className="ed-section">
+          <h2 className="n-h2 mb-5">Common questions</h2>
+          <FaqRows items={faqItems} />
+        </section>
+      )}
     </div>
   );
 }

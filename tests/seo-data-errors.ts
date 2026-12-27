@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import { AsyncLocalStorage } from "node:async_hooks";
+
+// Next installs this global before loading any route; do the same outside Next.
+Object.assign(globalThis, { AsyncLocalStorage });
 
 // Use a fake database and fetch failure: no credentials or network access needed.
 process.env.DATABASE_URL = "postgresql://test:test@example.com/test";
@@ -42,7 +46,7 @@ async function main() {
     // A legitimate empty service list isolates the real Markdown publication
     // inventory without database credentials or a network connection.
     testCache.get = async () => ({ value: { kind: "FETCH", data: { body: "[]" } }, isStale: false });
-    // The remaining public tables are uncached Neon HTTP reads.
+    // Any read that bypasses the cache gets an empty Neon HTTP response.
     globalThis.fetch = async () => Response.json({ fields: [], rows: [], rowCount: 0, command: "SELECT" });
     const { getBlogPosts } = await import("../src/lib/data");
     const posts = await getBlogPosts();

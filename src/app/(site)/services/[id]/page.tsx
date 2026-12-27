@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { faqJsonLd, serviceJsonLd } from "@/lib/schema";
 import { buyerQuestions, startingPrice, serviceForTopic } from "@/lib/discovery";
 import { SUITES } from "@/lib/suites";
-import { getBlogPosts, getServices, getService, getPortfolioItems, getSiteSettings } from "@/lib/data";
+import { getBlogPosts, getServices, getService, getPortfolioItems, getSiteSettings, staticParamsOrNone } from "@/lib/data";
 import type { PortfolioItem } from "@/lib/site-data";
 import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import { serviceKeywordCluster } from "@/lib/seo-keywords";
@@ -35,7 +35,7 @@ const servicePlans: Record<string, { unit: string; alternatives: string[] }> = {
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
-  const services = await getServices();
+  const services = await staticParamsOrNone(getServices);
   return services.map((service) => ({ id: service.id }));
 }
 
