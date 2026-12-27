@@ -7,7 +7,7 @@ import { PageIntro, Section } from "@/components/studio/page-intro";
 import { Btn, ULink } from "@/components/studio/buttons";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { buildMetadata } from "@/lib/metadata";
-import { getService } from "@/lib/data";
+import { getService, orDuringOutage } from "@/lib/data";
 import { startingPrice } from "@/lib/discovery";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,7 +27,7 @@ export async function generateMetadata(props: Props) {
 
 export default async function Solution(props: Props) {
   const s = await findSuite(props);
-  const crm = await getService("crm-systems");
+  const crm = await orDuringOutage(getService("crm-systems"), undefined);
   const path = "/solutions/" + s.slug;
   const plan = s.packageId ? crm?.subServices?.find(item => item.id === s.packageId) : undefined;
   const price = crm && plan && (plan.pricePkr > 0 || plan.priceUsd > 0)

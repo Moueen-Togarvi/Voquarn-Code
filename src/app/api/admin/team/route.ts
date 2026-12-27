@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { TEAM_CACHE_TAG } from "@/lib/data";
 import { db } from "@/db";
 import { teamMembers } from "@/db/schema";
 import { auth, isAdminSession } from "@/lib/auth";
@@ -24,6 +25,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const [item] = await db.insert(teamMembers).values(parseTeamMember(body)).returning();
+    revalidateTag(TEAM_CACHE_TAG, { expire: 0 });
     revalidatePath("/", "layout");
     return NextResponse.json(item, { status: 201 });
   } catch (error) {

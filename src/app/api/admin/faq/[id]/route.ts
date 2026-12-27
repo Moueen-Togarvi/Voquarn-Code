@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { FAQ_CACHE_TAG } from "@/lib/data";
 import { db } from "@/db";
 import { faqItems } from "@/db/schema";
 import { auth, isAdminSession } from "@/lib/auth";
@@ -15,6 +16,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     const body = await req.json();
     const [updated] = await db.update(faqItems).set(parseFaq(body)).where(eq(faqItems.id, id)).returning();
     if (!updated) return NextResponse.json({ error: "Not found" }, { status: 404 });
+    revalidateTag(FAQ_CACHE_TAG, { expire: 0 });
     revalidatePath("/", "layout");
     return NextResponse.json(updated);
   } catch (error) {
@@ -32,6 +34,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     const id = parsePositiveId(rawId);
     const [deleted] = await db.delete(faqItems).where(eq(faqItems.id, id)).returning();
     if (!deleted) return NextResponse.json({ error: "Not found" }, { status: 404 });
+    revalidateTag(FAQ_CACHE_TAG, { expire: 0 });
     revalidatePath("/", "layout");
     return NextResponse.json({ success: true });
   } catch (error) {
