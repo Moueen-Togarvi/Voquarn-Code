@@ -6,7 +6,6 @@ import {
   checkRateLimit,
   cleanText,
   InvalidJsonError,
-  RateLimitUnavailableError,
   isValidEmail,
   readJsonBody,
   RequestBodyTooLargeError,
@@ -78,7 +77,7 @@ function dateOnlyInTimezone(date: Date, timezone: string) {
 
 export async function POST(request: Request) {
   try {
-    const rateLimit = await checkRateLimit(request, {
+    const rateLimit = checkRateLimit(request, {
       namespace: "meeting",
       limit: 5,
       windowMs: 15 * 60 * 1000,
@@ -193,9 +192,6 @@ export async function POST(request: Request) {
       message: "We received your preferred slot and will confirm it by email shortly.",
     });
   } catch (error) {
-    if (error instanceof RateLimitUnavailableError) {
-      return NextResponse.json({ message: "The service is temporarily unavailable. Please try again later." }, { status: 503 });
-    }
     if (error instanceof RequestBodyTooLargeError) {
       return NextResponse.json({ message: "Meeting request is too large." }, { status: 413 });
     }

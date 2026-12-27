@@ -1,15 +1,11 @@
 import { NextResponse } from "next/server";
-import { db } from "@/db";
-import { jobApplications, jobOpenings } from "@/db/schema";
-import { getSiteSettings } from "@/lib/data";
+import { getJobOpenings, getSiteSettings } from "@/lib/data";
 import { applyAdminEmail, applyUserEmail } from "@/lib/email-templates";
 import { sendResendEmail } from "@/lib/resend";
-import { eq } from "drizzle-orm";
 import {
   checkRateLimit,
   cleanText,
   InvalidJsonError,
-  RateLimitUnavailableError,
   isSafeHttpUrl,
   isValidEmail,
   readJsonBody,
@@ -38,7 +34,7 @@ type ApplyPayload = {
 
 export async function POST(request: Request) {
   try {
-    const rateLimit = await checkRateLimit(request, {
+    const rateLimit = checkRateLimit(request, {
       namespace: "career-application",
       limit: 3,
       windowMs: 60 * 60 * 1000,
@@ -79,11 +75,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: "Enter valid GitHub and portfolio URLs." }, { status: 400 });
     }
 
-    const [opening] = await db
-      .select({ id: jobOpenings.id })
-      .from(jobOpenings)
-      .where(eq(jobOpenings.title, role))
-      .limit(1);
+    const opening = (await getJobOpenings()).find((job) => job.title === role);
     if (!opening) {
       return NextResponse.json({ message: "This role is no longer accepting applications." }, { status: 400 });
     }
@@ -115,85 +107,63 @@ export async function POST(request: Request) {
       return NextResponse.json({ message: "The uploaded CV does not match its file type." }, { status: 400 });
     }
 
-    const [application] = await db
-      .insert(jobApplications)
-      .values({
+    // The email is the only copy of an application, so success is reported
+    // only once Resend has accepted it.
+    const resendApiKey = process.env.RESEND_API_KEY;
+    if (!resendApiKey) {
+      console.error("Application not delivered: RESEND_API_KEY is not configured");
+      return NextResponse.json(
+        { message: "Applications are temporarily unavailable. Please try again later." },
+        { status: 503 },
+      );
+    }
+
+    const site = await getSiteSettings();
+    const toEmail = process.env.CONTACT_TO_EMAIL || site.email;
+    const fromAddress = process.env.CONTACT_FROM_EMAIL || `${site.name} Careers <hello@voquarn.com>`;
+
+    const adminResult = await sendResendEmail(resendApiKey, {
+      from: fromAddress,
+      to: toEmail,
+      replyTo: email,
+      subject: `[Job Application] ${role} - ${name}`,
+      html: applyAdminEmail(site, {
         name,
         email,
         phone,
         role,
-        githubUrl: github,
-        websiteUrl: website || null,
-        message: message || null,
-        cvFileName: fileName,
-        cvMimeType,
-        cvData,
-      })
-      .returning({ id: jobApplications.id });
+        github,
+        website: website || undefined,
+        message: message || undefined,
+        fileName,
+      }),
+      attachments: [{ filename: fileName, content: cvData }],
+    });
 
-    const resendApiKey = process.env.RESEND_API_KEY;
-    if (!resendApiKey) {
-      return NextResponse.json({
-        message: "Your application has been saved successfully. Email notifications are currently unavailable.",
-        applicationId: application.id,
-        emailSent: false,
-      });
+    if (!adminResult.ok) {
+      console.error("Application email error:", adminResult.status);
+      return NextResponse.json(
+        { message: "Unable to send your application right now. Please try again later." },
+        { status: 502 },
+      );
     }
 
+    // The application is already delivered; a failed confirmation must not
+    // tell the applicant to submit again.
     try {
-      const site = await getSiteSettings();
-      const toEmail = process.env.CONTACT_TO_EMAIL || site.email;
-      const fromAddress = process.env.CONTACT_FROM_EMAIL || `${site.name} Careers <hello@voquarn.com>`;
-
-      const [adminResult, userResult] = await Promise.all([
-        sendResendEmail(resendApiKey, {
-          from: fromAddress,
-          to: toEmail,
-          replyTo: email,
-          subject: `[Job Application #${application.id}] ${role} - ${name}`,
-          html: applyAdminEmail(site, {
-            applicationId: application.id,
-            name,
-            email,
-            phone,
-            role,
-            github,
-            website: website || undefined,
-            message: message || undefined,
-            fileName,
-          }),
-          attachments: [{ filename: fileName, content: cvData }],
-        }),
-        sendResendEmail(resendApiKey, {
-          from: fromAddress,
-          to: email,
-          subject: `We've received your application — ${role}`,
-          html: applyUserEmail(site, { name, role }),
-        }),
-      ]);
-
-      if (!adminResult.ok) console.error("Application admin email error:", adminResult.status);
+      const userResult = await sendResendEmail(resendApiKey, {
+        from: fromAddress,
+        to: email,
+        subject: `We've received your application — ${role}`,
+        html: applyUserEmail(site, { name, role }),
+      });
       if (!userResult.ok) console.error("Application confirmation email error:", userResult.status);
+    } catch (error) {
+      console.error("Application confirmation email error:", error);
+    }
 
-      return NextResponse.json({
-        message: adminResult.ok && userResult.ok
-          ? "Your application and CV have been successfully submitted. Email notifications were sent."
-          : "Your application and CV have been saved. Email notifications could not be fully delivered.",
-        applicationId: application.id,
-        emailSent: adminResult.ok && userResult.ok,
-      });
-    } catch (emailError) {
-      console.error("Application saved, but email notification failed:", emailError);
-      return NextResponse.json({
-        message: "Your application and CV have been saved. Email notifications could not be delivered.",
-        applicationId: application.id,
-        emailSent: false,
-      });
-    }
+    return NextResponse.json({ message: "Your application and CV have been successfully submitted." });
   } catch (error) {
-    if (error instanceof RateLimitUnavailableError) {
-      return NextResponse.json({ message: "The service is temporarily unavailable. Please try again later." }, { status: 503 });
-    }
     if (error instanceof RequestBodyTooLargeError) {
       return NextResponse.json({ message: "Application payload is too large." }, { status: 413 });
     }

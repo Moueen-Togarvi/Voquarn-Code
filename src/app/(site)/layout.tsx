@@ -6,14 +6,8 @@ import { getSiteSettings, localPreview } from "@/lib/data";
 import { MetaPixel } from "@/components/analytics/meta-pixel";
 import { TikTokPixel } from "@/components/analytics/tiktok-pixel";
 
-// Regenerated hourly so admin edits (site settings, testimonials) reach the
-// live site without a redeploy — same ISR window used across the rest of
-// the DB-backed (site) routes.
-export const revalidate = 3600;
-
 // Site-only chrome (header, footer, WhatsApp button and
-// structured data). Scoped to this route group so /admin renders its own
-// AdminShell instead — nothing here reaches the admin panel.
+// structured data).
 export default async function SiteLayout({
   children,
 }: Readonly<{

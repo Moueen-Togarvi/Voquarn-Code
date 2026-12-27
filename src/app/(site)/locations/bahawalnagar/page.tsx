@@ -8,8 +8,6 @@ import { SUITES } from "@/lib/suites";
 const path = "/locations/bahawalnagar";
 const description = "Voquarn Code builds websites, online stores and business software in Bahawalnagar, Punjab. Discuss a local project or arrange a remote consultation.";
 export const metadata = buildMetadata("Web development in Bahawalnagar | Voquarn Code", description, path);
-export const revalidate = 3600;
-
 export default async function Location() {
   const site = await getSiteSettings();
   return <>

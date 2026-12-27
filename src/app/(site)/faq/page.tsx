@@ -10,8 +10,6 @@ import { ULink } from "@/components/studio/buttons";
 
 const description = "Compare Voquarn Code starting prices in PKR and USD, project timelines, support and communication before requesting a quote.";
 export const metadata = buildMetadata("Project pricing, timelines and support | Voquarn Code", description, "/faq");
-export const revalidate = 3600;
-
 export default async function Questions() {
   const [items, services] = await Promise.all([getFaqItems(), getServices()]);
   return <>

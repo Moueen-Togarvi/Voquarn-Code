@@ -64,7 +64,7 @@ const nextConfig: NextConfig = {
     // Article bodies are read from the Markdown files; every other blog
     // consumer (listing, sitemap, llms.txt, static params) reads the prebuilt
     // index instead, so both have to ship with the deployment.
-    "/*": ["./content/blogs/**/*.md", "./content/blog-index.json"],
+    "/*": ["./content/blogs/**/*.md", "./content/blog-index.json", "./content/site/**/*.md"],
   },
   allowedDevOrigins: ["127.0.0.1"],
   turbopack: {
@@ -176,27 +176,6 @@ const nextConfig: NextConfig = {
       {
         source: "/llms.txt",
         headers: seoNoCache,
-      },
-      {
-        source: "/admin/:path*",
-        headers: [
-          { key: "Cache-Control", value: "private, no-store, max-age=0" },
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
-        ],
-      },
-      {
-        source: "/api/admin/:path*",
-        headers: [
-          { key: "Cache-Control", value: "private, no-store, max-age=0" },
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
-        ],
-      },
-      {
-        source: "/api/auth/:path*",
-        headers: [
-          { key: "Cache-Control", value: "private, no-store, max-age=0" },
-          { key: "X-Robots-Tag", value: "noindex, nofollow" },
-        ],
       },
     ];
   },

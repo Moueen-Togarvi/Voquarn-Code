@@ -4,13 +4,12 @@ import { PageIntro, Section } from "@/components/studio/page-intro";
 import { Btn, ULink } from "@/components/studio/buttons";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { buildMetadata } from "@/lib/metadata";
-import { getPortfolioItems, staticParamsOrNone } from "@/lib/data";
+import { getPortfolioItems } from "@/lib/data";
 import { serviceForTopic } from "@/lib/discovery";
 
 type Props = { params: Promise<{slug: string}> };
-export const revalidate = 3600;
 export async function generateStaticParams() {
-  return (await staticParamsOrNone(getPortfolioItems)).map(({slug}) => ({slug}));
+  return (await getPortfolioItems()).map(({slug}) => ({slug}));
 }
 async function project({params}: Props) {
   const {slug} = await params;

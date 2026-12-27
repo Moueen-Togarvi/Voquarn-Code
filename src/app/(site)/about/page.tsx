@@ -9,8 +9,6 @@ import { GamesSpotlight } from "@/components/studio/games-spotlight";
 const title = "About Voquarn Code | Software Studio in Bahawalnagar, Pakistan";
 const description = "Discover how Moueen Togarvi founded Voquarn Code in Bahawalnagar to help businesses go digital with practical, affordable software.";
 export const metadata = buildMetadata(title, description, "/about");
-export const revalidate = 3600;
-
 const photos = [
   ["build-digital", "Build Digital poster with a dimensional crystal sphere"],
   ["build-with-us", "Build With Us poster with sculptural white tiles"],

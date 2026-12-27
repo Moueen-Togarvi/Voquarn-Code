@@ -7,7 +7,7 @@ type VoquarnLogoProps = {
   priority?: boolean;
 };
 
-/** The current Voquarn orbit-chevron wordmark, shared by public and admin chrome. */
+/** The current Voquarn orbit-chevron wordmark, shared by the site chrome. */
 export function VoquarnLogo({ compact = false, className = "", markClassName = "", priority = false }: VoquarnLogoProps) {
   return (
     <span className={`inline-flex items-center ${compact ? "" : "gap-2.5"} ${className}`}>

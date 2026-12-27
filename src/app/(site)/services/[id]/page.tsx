@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { faqJsonLd, serviceJsonLd } from "@/lib/schema";
 import { buyerQuestions, startingPrice, serviceForTopic } from "@/lib/discovery";
 import { SUITES } from "@/lib/suites";
-import { getBlogPosts, getServices, getService, getPortfolioItems, getSiteSettings, staticParamsOrNone } from "@/lib/data";
+import { getBlogPosts, getServices, getService, getPortfolioItems, getSiteSettings } from "@/lib/data";
 import type { PortfolioItem } from "@/lib/site-data";
 import { WhatsAppLink } from "@/components/ui/whatsapp-link";
 import { serviceKeywordCluster } from "@/lib/seo-keywords";
@@ -30,12 +30,8 @@ const servicePlans: Record<string, { unit: string; alternatives: string[] }> = {
   },
 };
 
-// Regenerated hourly so edits reach the live page without a redeploy, and new
-// service ids added after the last build still render on first request.
-export const revalidate = 3600;
-
 export async function generateStaticParams() {
-  const services = await staticParamsOrNone(getServices);
+  const services = await getServices();
   return services.map((service) => ({ id: service.id }));
 }
 
@@ -58,7 +54,7 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
 }
 
 // Match portfolio items to a service by comparing keywords in the service title
-// against portfolio categories, since services are admin-managed and don't carry
+// against portfolio categories, since service files don't carry
 // a fixed foreign key to portfolio categories.
 function getRelatedWork(serviceTitle: string, portfolioItems: PortfolioItem[]) {
   const title = serviceTitle.toLowerCase();

@@ -1,14 +1,13 @@
 import { notFound } from "next/navigation";
-import { getJobOpenings, localPreview, staticParamsOrNone } from "@/lib/data";
+import { getJobOpenings, localPreview } from "@/lib/data";
 import { buildMetadata } from "@/lib/metadata";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { PageIntro, Section } from "@/components/studio/page-intro";
 import { Btn, ULink } from "@/components/studio/buttons";
 
 type Props = { params: Promise<{id:string}> };
-export const revalidate = 3600;
 export async function generateStaticParams() {
-  return (await staticParamsOrNone(getJobOpenings)).map(job => ({id:String(job.id)}));
+  return (await getJobOpenings()).map(job => ({id:String(job.id)}));
 }
 async function opening({params}:Props) {
   const {id} = await params;
