@@ -32,7 +32,7 @@ export default async function Solution(props: Props) {
   const price = crm && plan && (plan.pricePkr > 0 || plan.priceUsd > 0)
     ? startingPrice({ ...crm, subServices: [plan] })
     : null;
-  const demo = "/contact?suite=" + s.id;
+  const demo = "/contact#suite-" + s.id;
   const url = absoluteUrl(path);
   return <>
     <JsonLd data={{

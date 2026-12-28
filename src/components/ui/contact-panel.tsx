@@ -1,7 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { SUITES } from "@/lib/suites";
 import { ContactForm } from "@/components/ui/contact-form";
 import { MeetingBookingForm } from "@/components/ui/meeting-booking-form";
@@ -10,7 +9,15 @@ import { Tabs as TabsPrimitive } from "radix-ui";
 const tabValues = new Set(["inquiry", "meeting"]);
 
 function ProjectInquiry() {
-  const suiteId = useSearchParams().get("suite");
+  const [suiteId, setSuiteId] = useState<string | null>(null);
+  useEffect(() => {
+    const applyHash = () => setSuiteId(window.location.hash.startsWith("#suite-")
+      ? window.location.hash.slice("#suite-".length)
+      : null);
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, []);
   const suite = SUITES.find(item => item.id === suiteId);
   // The calculator transfers its editable quote once, on a full page load.
   const [estimate] = useState(() => {
@@ -39,6 +46,7 @@ export function ContactPanel() {
     const applyHash = () => {
       const hash = window.location.hash.slice(1);
       if (tabValues.has(hash)) setTab(hash);
+      else if (hash.startsWith("suite-")) setTab("inquiry");
     };
     applyHash();
     window.addEventListener("hashchange", applyHash);
@@ -65,9 +73,7 @@ export function ContactPanel() {
       </div>
 
       <TabsPrimitive.Content value="inquiry" forceMount className="contact-switch__panel">
-        <Suspense fallback={<ContactForm />}>
-          <ProjectInquiry />
-        </Suspense>
+        <ProjectInquiry />
       </TabsPrimitive.Content>
       <TabsPrimitive.Content value="meeting" forceMount className="contact-switch__panel">
         <MeetingBookingForm />
