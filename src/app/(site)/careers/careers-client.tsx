@@ -283,21 +283,6 @@ export function CareersClient({ jobs, preview = false }: { jobs: JobOpening[]; p
           </p>
         )}
 
-        {!preview && jobs.length > 0 ? <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <p className="max-w-md text-[15px] text-[var(--ink-2)]">
-            Nothing that fits? Send your GitHub, Figma or past work. If it is exceptional, we will make room.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedRole("Spontaneous Application / General Talent");
-              resetForm();
-            }}
-            className="ed-btn"
-          >
-            Send your portfolio
-          </button>
-        </div> : null}
       </div>
 
       {/* Apply modal: portalled to <body> so it always sits above the header. */}
