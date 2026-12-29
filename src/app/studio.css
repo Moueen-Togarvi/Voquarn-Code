@@ -148,13 +148,13 @@
   color: var(--ink-2);
 }
 .ed-hero-highlight {
-  padding: 0.16em 0.4em;
+  padding: 0.08em 0.22em;
   border-radius: 0.2em;
   background: #d9f570;
   color: #17210e;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  font-size: clamp(1rem, 2.1vw, 1.25rem);
+  font-size: inherit;
   font-weight: 700;
 }
 .ed-hero-highlight:hover {

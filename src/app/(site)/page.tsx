@@ -115,16 +115,14 @@ export default async function HomePage() {
             <span className="ed-meta">Est. 2026, Pakistan</span>
           </h1>
           <p className="mt-3 text-[1.375rem] font-medium text-[var(--ink-2)]">Software &amp; Game Studio</p>
-          <p className="mt-3 max-w-[38rem] leading-relaxed">
-            <Link href="/services/motion-graphics" className="ed-hero-highlight">Motion Graphics &amp; Animation &amp; SaaS Explainer Videos</Link>
-          </p>
           <p className="mt-6 max-w-[38rem] text-[clamp(1.4rem,2.6vw,1.875rem)] leading-[1.45] tracking-[-0.035em] text-[var(--ink-2)]" data-speakable>
             Voquarn Code is a Pakistan-based studio for{" "}
             <span className="inline-flex max-w-full items-center gap-2 align-middle">
               <strong className="whitespace-nowrap font-medium text-[var(--ink)]">game development,</strong>
               <GamesSpotlight />
             </span>{" "}
-            <strong className="font-medium text-[var(--ink)]">websites, mobile apps, SaaS and motion graphics</strong>
+            <strong className="font-medium text-[var(--ink)]">websites, mobile apps and SaaS, plus</strong>{" "}
+            <Link href="/services/motion-graphics" className="ed-hero-highlight">Motion Graphics &amp; Animation &amp; SaaS Explainer Videos</Link>
             {", serving businesses locally and worldwide."}
           </p>
           <div className="ed-cta mt-6 flex flex-wrap gap-4 text-sm text-[var(--ink-2)]">
@@ -146,62 +144,6 @@ export default async function HomePage() {
       </section>
 
       <HomeServices services={gamesFirst(services)} />
-
-      {stats.length > 0 && (
-        <section className="ed-section" aria-label="Studio in numbers">
-          <div className="ed-numbers-row">
-            <h2 className="n-h2">By the numbers</h2>
-            <dl>
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt>{stat.label}</dt>
-                  <dd>{stat.value}{stat.suffix}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-      )}
-
-      <section id="process" className="ed-section">
-        <h2 className="n-h2">How a project runs</h2>
-        <ol className="ed-timeline">
-          {processSteps.map((step, index) => {
-            const Icon = stepIcons[index] ?? Briefcase;
-            return (
-            <li key={step.title} className="ed-step">
-              <span className="ed-step-icon" aria-hidden="true">
-                <Icon size={14} strokeWidth={2} />
-              </span>
-              <h3 className="font-medium">{step.title}</h3>
-              <p className="mt-1 max-w-md text-sm text-[var(--ink-2)]">{step.body}</p>
-            </li>
-            );
-          })}
-        </ol>
-      </section>
-
-      {clientLogos.length ? (
-        <section id="trusted" className="ed-section">
-          <h2 className="n-h2">Teams we’ve worked with</h2>
-          <div className="client-logo-marquee">
-            <div className="client-logo-track" style={{ animationDuration: `${Math.max(28, clientLogos.length * 9)}s` }}>
-              {Array.from({ length: 6 }, (_, copy) => (
-                <ul key={copy} className="client-logo-set" aria-hidden={copy > 0}>
-                  {clientLogos.map((logo, index) => (
-                    <li key={`${logo.name}-${index}`} className="client-logo-item" title={logo.name}>
-                      <span className="client-logo-mark">
-                        <Image src={logo.logoUrl} alt={copy === 0 ? logo.name : ""} fill sizes="38px" unoptimized={!logo.logoUrl.startsWith("/")} />
-                      </span>
-                      <span className="client-logo-name" aria-hidden="true">{logo.name}</span>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       <section id="work" className="ed-section">
         <div className="flex items-end justify-between gap-4">
@@ -226,6 +168,44 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {stats.length > 0 && (
+        <section className="ed-section" aria-label="Studio in numbers">
+          <div className="ed-numbers-row">
+            <h2 className="n-h2">By the numbers</h2>
+            <dl>
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <dt>{stat.label}</dt>
+                  <dd>{stat.value}{stat.suffix}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      {clientLogos.length ? (
+        <section id="trusted" className="ed-section">
+          <h2 className="n-h2">Teams we’ve worked with</h2>
+          <div className="client-logo-marquee">
+            <div className="client-logo-track" style={{ animationDuration: `${Math.max(28, clientLogos.length * 9)}s` }}>
+              {Array.from({ length: 6 }, (_, copy) => (
+                <ul key={copy} className="client-logo-set" aria-hidden={copy > 0}>
+                  {clientLogos.map((logo, index) => (
+                    <li key={`${logo.name}-${index}`} className="client-logo-item" title={logo.name}>
+                      <span className="client-logo-mark">
+                        <Image src={logo.logoUrl} alt={copy === 0 ? logo.name : ""} fill sizes="38px" unoptimized={!logo.logoUrl.startsWith("/")} />
+                      </span>
+                      <span className="client-logo-name" aria-hidden="true">{logo.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="ed-section">
         <h2 className="n-h2">Industry suites</h2>
@@ -264,6 +244,24 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section id="process" className="ed-section">
+        <h2 className="n-h2">How a project runs</h2>
+        <ol className="ed-timeline">
+          {processSteps.map((step, index) => {
+            const Icon = stepIcons[index] ?? Briefcase;
+            return (
+            <li key={step.title} className="ed-step">
+              <span className="ed-step-icon" aria-hidden="true">
+                <Icon size={14} strokeWidth={2} />
+              </span>
+              <h3 className="font-medium">{step.title}</h3>
+              <p className="mt-1 max-w-md text-sm text-[var(--ink-2)]">{step.body}</p>
+            </li>
+            );
+          })}
+        </ol>
       </section>
 
       {testimonials.length ? (
