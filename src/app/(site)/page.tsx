@@ -257,7 +257,7 @@ export default async function HomePage() {
                 <Icon size={14} strokeWidth={2} />
               </span>
               <h3 className="font-medium">{step.title}</h3>
-              <p className="mt-1 max-w-md text-sm text-[var(--ink-2)]">{step.body}</p>
+              <p className="mt-1 text-sm text-[var(--ink-2)]">{step.body}</p>
             </li>
             );
           })}

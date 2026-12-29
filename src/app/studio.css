@@ -345,6 +345,16 @@
   position: relative;
   padding-bottom: 28px;
 }
+@media (min-width: 640px) {
+  .ed-timeline .ed-step {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: start;
+  }
+  .ed-timeline .ed-step p {
+    margin-top: 0;
+  }
+}
 .ed-step-icon {
   position: absolute;
   left: -32px;
