@@ -84,10 +84,11 @@ export default async function HomePage() {
     ]);
   const work = portfolioItems.filter((item) => item.imageUrl);
   const socials = [
-    { label: "LinkedIn", icon: "linkedin" as const, href: settings.socials.linkedin },
     { label: "Instagram", icon: "instagram" as const, href: settings.socials.instagram },
     { label: "Facebook", icon: "facebook" as const, href: settings.socials.facebook },
-    { label: "Pinterest", icon: "pinterest" as const, href: "" },
+    { label: "TikTok", icon: "tiktok" as const, href: settings.socials.tiktok },
+    { label: "Pinterest", icon: "pinterest" as const, href: settings.socials.pinterest },
+    { label: "YouTube", icon: "youtube" as const, href: settings.socials.youtube },
     { label: "itch.io", icon: "itch" as const, href: "https://voquarn.itch.io" },
     { label: "CrazyGames", icon: "crazygames" as const, href: "https://www.crazygames.com" },
     { label: "Email", icon: "email" as const, href: `mailto:${settings.email}` },

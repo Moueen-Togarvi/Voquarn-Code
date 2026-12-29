@@ -107,6 +107,9 @@ export const site = {
     linkedin: "https://www.linkedin.com/company/voquarn-code",
     instagram: "https://www.instagram.com/voquarncode",
     facebook: "https://www.facebook.com/voquarncode",
+    tiktok: "https://www.tiktok.com/@voquarn_code",
+    pinterest: "https://www.pinterest.com/voquarn/",
+    youtube: "https://www.youtube.com/@Voquarn",
   },
   description:
     "Voquarn Code designs growth-ready websites, apps, games, and AI workflows for businesses that want sharp execution and clear outcomes.",

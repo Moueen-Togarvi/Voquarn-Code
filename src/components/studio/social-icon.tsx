@@ -14,9 +14,23 @@ const PATHS = {
 } as const;
 
 /** Brand marks are not in lucide, so the paths are inlined here (same as the games site). */
-export function SocialIcon({ name, size = 18 }: { name: "linkedin" | "facebook" | "instagram" | "email" | "pinterest" | "itch" | "crazygames" | "x" | "github"; size?: number }) {
+export function SocialIcon({ name, size = 18 }: { name: "linkedin" | "facebook" | "instagram" | "email" | "pinterest" | "tiktok" | "youtube" | "itch" | "crazygames" | "x" | "github"; size?: number }) {
   if (name === "email") return <Mail width={size} height={size} aria-hidden="true" />;
   if (name === "crazygames") return <Gamepad2 width={size} height={size} aria-hidden="true" />;
+  if (name === "youtube")
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <rect x="2" y="5" width="20" height="14" rx="4" />
+        <path d="m10 9 5 3-5 3V9Z" />
+      </svg>
+    );
+  if (name === "tiktok")
+    return (
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M15 2v12.2a4.2 4.2 0 1 1-4.2-4.2c.5 0 1 .1 1.5.3" />
+        <path d="M15 2c.2 2.8 2.2 4.7 5 5v3c-2.2 0-3.9-.6-5-2" />
+      </svg>
+    );
   if (name === "x")
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

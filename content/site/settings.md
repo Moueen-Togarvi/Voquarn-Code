@@ -7,6 +7,9 @@ location: Bahawalnagar, Punjab, Pakistan
 linkedin: https://www.linkedin.com/company/voquarn-code
 instagram: https://www.instagram.com/voquarn_code/
 facebook: https://www.facebook.com/voquarncode
+tiktok: https://www.tiktok.com/@voquarn_code
+pinterest: https://www.pinterest.com/voquarn/
+youtube: https://www.youtube.com/@Voquarn
 ---
 
 Voquarn Code designs growth-ready websites, apps and AI workflows for businesses.

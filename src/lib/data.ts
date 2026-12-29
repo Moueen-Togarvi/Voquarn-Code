@@ -151,6 +151,9 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
       linkedin: entry.text("linkedin"),
       instagram: entry.text("instagram"),
       facebook: entry.text("facebook"),
+      tiktok: entry.optionalText("tiktok"),
+      pinterest: entry.optionalText("pinterest"),
+      youtube: entry.optionalText("youtube"),
     },
   };
 });
