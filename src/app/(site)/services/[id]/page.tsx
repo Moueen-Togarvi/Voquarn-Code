@@ -175,12 +175,16 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                     </div>
                     {sub.description ? <p className="mt-2 text-[13px] leading-5 text-[var(--ink-2)]">{sub.description}</p> : null}
                     <p className="mt-6 text-[2rem] font-medium leading-none tracking-[-0.04em]">
-                      <span className="mr-1 align-top text-[12px] font-normal tracking-normal text-[var(--ink-2)]">PKR</span>
-                      {sub.pricePkr ? sub.pricePkr.toLocaleString("en-US") : "On request"}
+                      {(sub.priceUsd ?? 0) > 0 && sub.pricePkr === 0 && sub.priceUsdt === 0 ? (
+                        <>${sub.priceUsd?.toLocaleString("en-US")}</>
+                      ) : (
+                        <>
+                          <span className="mr-1 align-top text-[12px] font-normal tracking-normal text-[var(--ink-2)]">PKR</span>
+                          {sub.pricePkr ? sub.pricePkr.toLocaleString("en-US") : "On request"}
+                        </>
+                      )}
                     </p>
-                    <p className="mt-1 text-[12px] text-[var(--ink-2)]">
-                      Starting from{sub.priceUsdt ? ` · USDT ${sub.priceUsdt.toLocaleString()}` : ""}
-                    </p>
+                    {sub.priceUsdt ? <p className="mt-1 text-[12px] text-[var(--ink-2)]">Starting from · USDT {sub.priceUsdt.toLocaleString()}</p> : null}
                     <ul className="mt-6 border-b border-[var(--line)]">
                       {sub.features.slice(0, 5).map((feature) => (
                         <li key={feature} className="border-t border-[var(--line)] py-2.5 text-[13px] leading-5 text-[var(--ink-2)]">

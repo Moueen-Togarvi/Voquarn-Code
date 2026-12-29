@@ -12,4 +12,4 @@ pinterest: https://www.pinterest.com/voquarn/
 youtube: https://www.youtube.com/@Voquarn
 ---
 
-Voquarn Code designs growth-ready websites, apps and AI workflows for businesses.
+Voquarn Code builds websites, apps, games, AI workflows, and motion graphics videos for businesses.

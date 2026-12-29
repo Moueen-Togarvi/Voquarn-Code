@@ -20,13 +20,15 @@ const extras: Record<string, { note: string }> = {
 
 function fromPrice(service: Service) {
   const prices = (service.subServices ?? []).map((sub) => sub.pricePkr).filter((price) => price > 0);
-  if (!prices.length) return "On request";
-  return `from PKR ${Math.min(...prices).toLocaleString("en-US")}`;
+  if (prices.length) return `from PKR ${Math.min(...prices).toLocaleString("en-US")}`;
+  const usdPrices = (service.subServices ?? []).map((sub) => sub.priceUsd ?? 0).filter((price) => price > 0);
+  if (usdPrices.length) return `from $${Math.min(...usdPrices).toLocaleString("en-US")}`;
+  return "On request";
 }
 
-const pageTitle = "Web, App, Game & AI Automation Services | Voquarn Code";
+const pageTitle = "Web, App, Game, AI & Motion Graphics Services | Voquarn Code";
 const pageDescription =
-  "Explore Voquarn Code services for conversion-focused websites, mobile apps, SaaS products, games, and AI workflow automation.";
+  "Explore Voquarn Code services for websites, mobile apps, SaaS products, games, AI automation, and motion graphics videos.";
 const pageKeywords = [
   "web development services Pakistan",
   "mobile app development services",
@@ -38,6 +40,7 @@ const pageKeywords = [
   "custom business software",
   "UI UX design services Pakistan",
   "digital transformation agency Pakistan",
+  "motion graphics video production Pakistan",
 ];
 
 export const metadata = buildMetadata(
@@ -97,7 +100,9 @@ export default async function ServicesPage() {
                       <li key={sub.id} className="flex justify-between gap-6 border-t border-[var(--line)] py-2">
                         {sub.name}
                         <span className="flex-none tabular-nums text-[var(--ink-2)]">
-                          {sub.pricePkr > 0
+                          {(sub.priceUsd ?? 0) > 0 && sub.pricePkr === 0 && sub.priceUsdt === 0
+                            ? `$${sub.priceUsd?.toLocaleString("en-US")}`
+                            : sub.pricePkr > 0
                             ? `PKR ${sub.pricePkr.toLocaleString("en-US")}${sub.priceUsdt > 0 ? ` / USDT ${sub.priceUsdt.toLocaleString("en-US")}` : ""}`
                             : `PKR on request${sub.priceUsdt > 0 ? ` / USDT ${sub.priceUsdt.toLocaleString("en-US")}` : ""}`}
                         </span>

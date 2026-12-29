@@ -52,7 +52,7 @@ export function siteIdentityJsonLd(site: SiteSettings): JsonLdData {
         description: site.description,
         email: site.email,
         telephone: site.phone,
-        currenciesAccepted: "PKR, USDT",
+        currenciesAccepted: "PKR, USDT, USD",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Bahawalnagar",
@@ -80,6 +80,7 @@ export function siteIdentityJsonLd(site: SiteSettings): JsonLdData {
           "AI agent development",
           "Business process automation",
           "Brand and interface design",
+          "Motion graphics and video production",
         ],
       },
       {
@@ -166,6 +167,13 @@ export function serviceJsonLd(service: Service): Record<string, unknown> {
         priceCurrency: "USDT",
       });
     }
+    if ((subService.priceUsd ?? 0) > 0) {
+      priceSpecification.push({
+        "@type": "UnitPriceSpecification",
+        price: subService.priceUsd,
+        priceCurrency: "USD",
+      });
+    }
 
     return {
       "@type": "Offer",
@@ -194,7 +202,7 @@ export function serviceJsonLd(service: Service): Record<string, unknown> {
     url,
     provider: { "@id": organizationId() },
     areaServed: ["Pakistan", "United States", "United Kingdom", "United Arab Emirates"],
-    ...(isCrm && subServices.length > 0
+    ...((isCrm || service.id === "motion-graphics") && subServices.length > 0
       ? { offers: subServices.map(offer) }
       : pkrPrices.length > 0
       ? {

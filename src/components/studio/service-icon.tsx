@@ -1,4 +1,4 @@
-import { Bot, Database, Gamepad2, Globe, Layers, Palette, ShoppingCart, Smartphone, Sparkles, type LucideIcon } from "lucide-react";
+import { Bot, Clapperboard, Database, Gamepad2, Globe, Layers, Palette, ShoppingCart, Smartphone, Sparkles, type LucideIcon } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
   "web-dev": Globe,
@@ -6,6 +6,7 @@ const ICONS: Record<string, LucideIcon> = {
   "game-dev": Gamepad2,
   "saas-apps": Layers,
   "crm-systems": Database,
+  "motion-graphics": Clapperboard,
   "ai-automation": Bot,
   ecommerce: ShoppingCart,
   design: Palette,

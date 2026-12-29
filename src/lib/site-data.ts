@@ -9,6 +9,7 @@ export type SubService = {
   description: string;
   pricePkr: number;
   priceUsdt: number;
+  priceUsd?: number;
   features: string[];
 };
 
@@ -112,7 +113,7 @@ export const site = {
     youtube: "https://www.youtube.com/@Voquarn",
   },
   description:
-    "Voquarn Code designs growth-ready websites, apps, games, and AI workflows for businesses that want sharp execution and clear outcomes.",
+    "Voquarn Code builds websites, apps, games, AI workflows, and motion graphics videos for businesses that want sharp execution and clear outcomes.",
 };
 
 export const navItems: NavItem[] = [

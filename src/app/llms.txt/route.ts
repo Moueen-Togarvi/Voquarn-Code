@@ -12,11 +12,12 @@ import {
 // Built once per deployment, like the Markdown content it summarises.
 export const dynamic = "force-static";
 
-function formatPrice(pkr: number, usdt: number) {
-  if (!pkr && !usdt) return "";
+function formatPrice(pkr: number, usdt: number, usd = 0) {
+  if (!pkr && !usdt && !usd) return "";
   const parts: string[] = [];
   if (pkr) parts.push(`PKR ${pkr.toLocaleString("en-PK")}`);
   if (usdt) parts.push(`USDT ${usdt.toLocaleString("en-US")}`);
+  if (usd) parts.push(`$${usd.toLocaleString("en-US")}`);
   return parts.join(" / ");
 }
 
@@ -54,7 +55,7 @@ export async function GET() {
   lines.push(`> ${site.description}`);
   lines.push("");
   lines.push(
-    `${site.name} is a digital agency based in ${site.location}, serving clients in Pakistan and internationally. We build websites, mobile apps, SaaS products, games, and AI automation workflows. Published starting prices use PKR and USDT; billing terms and final scope depend on the service.`,
+    `${site.name} is a digital agency based in ${site.location}, serving clients in Pakistan and internationally. We build websites, mobile apps, SaaS products, games, AI automation workflows, and motion graphics videos. Published starting prices use PKR, USDT, and USD; final scope depends on the service.`,
   );
   lines.push("");
   lines.push(`- Website: ${abs("/")}`);
@@ -68,11 +69,11 @@ export async function GET() {
   // ── Concise entity facts for direct answers and citations ──
   lines.push("## Quick facts");
   lines.push("");
-  lines.push(`- **What is ${site.name}?** A web development, mobile app, SaaS, game development, and AI automation studio.`);
+  lines.push(`- **What is ${site.name}?** A web development, mobile app, SaaS, game development, AI automation, and motion graphics studio.`);
   lines.push(`- **Where is ${site.name} based?** ${site.location}.`);
   lines.push("- **Who does the agency serve?** Startups, local businesses, service companies, ecommerce brands, and international teams.");
   lines.push("- **Which markets are served?** Pakistan and remote clients worldwide, including the United States, United Kingdom, and United Arab Emirates.");
-  lines.push("- **What currencies are supported?** Published packages use PKR and USDT.");
+  lines.push("- **What currencies are supported?** Published packages use PKR, USDT, and USD.");
   lines.push("- **How can a client start?** Use the contact page or WhatsApp to request discovery and a scoped quote.");
   lines.push("");
 
@@ -91,7 +92,7 @@ export async function GET() {
       }
       lines.push("");
       for (const sub of service.subServices || []) {
-        const price = formatPrice(sub.pricePkr, sub.priceUsdt);
+        const price = formatPrice(sub.pricePkr, sub.priceUsdt, sub.priceUsd);
         lines.push(
           `- **${sub.name}**${price ? ` — starting at ${price}` : ""}: ${sub.description}`,
         );

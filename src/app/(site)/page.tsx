@@ -23,9 +23,9 @@ import {
   getStats,
 } from "@/lib/data";
 
-const pageTitle = "Web Development, Apps, Games & AI in Pakistan | Voquarn Code";
+const pageTitle = "Web, Apps, Games, AI & Motion Graphics | Voquarn Code";
 const pageDescription =
-  "Voquarn Code builds conversion-focused websites, mobile apps, games, and AI automation workflows for businesses in Pakistan and worldwide.";
+  "Voquarn Code builds websites, mobile apps, games, AI workflows, and motion graphics videos for businesses in Pakistan and worldwide.";
 const pageKeywords = [
   "web development company Pakistan",
   "web design agency Pakistan",
@@ -40,6 +40,7 @@ const pageKeywords = [
   "digital agency Punjab Pakistan",
   "hire web developers Pakistan",
   "conversion focused website design",
+  "motion graphics and explainer videos Pakistan",
 ];
 
 export const metadata = buildMetadata(
@@ -115,14 +116,15 @@ export default async function HomePage() {
             <BadgeCheck className="size-6 fill-[#3b82f6] text-white" aria-hidden="true" />
             <span className="ed-meta">Est. 2026, Pakistan</span>
           </h1>
-          <p className="mt-3 text-[1.375rem] font-medium text-[var(--ink-2)]">Software &amp; Game Studio</p>
+          <p className="mt-3 text-[1.375rem] font-medium text-[var(--ink-2)]">Software, Games &amp; Motion Graphics Studio</p>
+          <Link href="/services/motion-graphics" className="n-link mt-2 inline-block text-sm">Animation &amp; Explainer Videos →</Link>
           <p className="mt-6 max-w-[38rem] text-[clamp(1.4rem,2.6vw,1.875rem)] leading-[1.45] tracking-[-0.035em] text-[var(--ink-2)]" data-speakable>
             Voquarn Code is a Pakistan-based studio for{" "}
             <span className="inline-flex max-w-full items-center gap-2 align-middle">
               <strong className="whitespace-nowrap font-medium text-[var(--ink)]">game development,</strong>
               <GamesSpotlight />
             </span>{" "}
-            <strong className="font-medium text-[var(--ink)]">websites, mobile apps, SaaS and AI automation</strong>
+            <strong className="font-medium text-[var(--ink)]">websites, mobile apps, SaaS, AI automation and motion graphics</strong>
             {", serving businesses locally and worldwide."}
           </p>
           <div className="ed-cta mt-6 flex flex-wrap gap-4 text-sm text-[var(--ink-2)]">

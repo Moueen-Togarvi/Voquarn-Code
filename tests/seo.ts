@@ -118,6 +118,15 @@ async function main() {
     { price: 50, priceCurrency: "USDT" },
   ]);
   assert.ok(!JSON.stringify(crmOffers).includes('"billingDuration"'), "CRM prices must not specify a billing period");
+  const motionService: Service = {
+    id: "motion-graphics", title: "Motion Graphics & Video Production", description: "Animated video services", deliverables: [],
+    subServices: [{ id: "explainer", name: "Explainer Videos", description: "Service explainer", features: [], pricePkr: 0, priceUsdt: 0, priceUsd: 15 }],
+  };
+  assert.equal(startingPrice(motionService), "Explainer Videos starts at $15.");
+  const motionOffers = serviceJsonLd(motionService).offers as Array<{ priceSpecification: Array<Record<string, unknown>> }>;
+  assert.deepEqual(motionOffers[0].priceSpecification.map(({ price, priceCurrency }) => ({ price, priceCurrency })), [
+    { price: 15, priceCurrency: "USD" },
+  ]);
   assert.ok(!JSON.stringify(serviceJsonLd({ ...pricedService, id: "web-dev" })).includes('"billingDuration"'), "Project prices must not acquire a subscription billing period");
   const rules = await robots().text();
   const groups = rules.split("User-agent: ").slice(1);

@@ -7,6 +7,16 @@ const locationKeywords = [
 
 const serviceClusters: Array<{ match: RegExp; keywords: string[] }> = [
   {
+    match: /motion|animation|explainer|video/i,
+    keywords: [
+      "motion graphics studio Pakistan",
+      "SaaS explainer video production",
+      "product launch video animation",
+      "After Effects animation services",
+      "app demo animation",
+    ],
+  },
+  {
     match: /game/i,
     keywords: [
       "game development company Pakistan",

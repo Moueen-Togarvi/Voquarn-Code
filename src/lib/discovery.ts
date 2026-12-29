@@ -19,16 +19,18 @@ export function publicServices(services: Service[]): Service[] {
 }
 
 export function startingPrice(service?: Service) {
-  const first = service?.subServices?.filter(p => p.pricePkr > 0 || p.priceUsdt > 0)
-    .sort((a, b) => (a.pricePkr || Infinity) - (b.pricePkr || Infinity) || a.priceUsdt - b.priceUsdt)[0];
+  const first = service?.subServices?.filter(p => p.pricePkr > 0 || p.priceUsdt > 0 || (p.priceUsd ?? 0) > 0)
+    .sort((a, b) => (a.pricePkr || Infinity) - (b.pricePkr || Infinity) || (a.priceUsdt || Infinity) - (b.priceUsdt || Infinity) || (a.priceUsd ?? Infinity) - (b.priceUsd ?? Infinity))[0];
   if (!first) return "Request a quote based on your scope, integrations and support needs.";
   const prices = [first.pricePkr > 0 && "PKR " + first.pricePkr.toLocaleString("en-US"),
-    first.priceUsdt > 0 && "USDT " + first.priceUsdt.toLocaleString("en-US")].filter(Boolean);
+    first.priceUsdt > 0 && "USDT " + first.priceUsdt.toLocaleString("en-US"),
+    (first.priceUsd ?? 0) > 0 && "$" + first.priceUsd?.toLocaleString("en-US")].filter(Boolean);
   return first.name + " starts at " + prices.join(" / ") + ".";
 }
 
 export function serviceForTopic(topic: string) {
   if (/\b(game|games|gaming|unity|godot)\b/i.test(topic)) return "game-dev";
+  if (/motion graphics|explainer video|product launch video|demo animation|after effects/i.test(topic)) return "motion-graphics";
   if (/e-?commerce|shopify|online store|woocommerce/i.test(topic)) return "ecommerce";
   if (/\bai\b|chatbot|automation|whatsapp/i.test(topic)) return "ai-automation";
   if (/\bcrm\b|inventory|point of sale/i.test(topic)) return "crm-systems";
@@ -47,6 +49,7 @@ export const buyerQuestions: Record<string, [string, string]> = {
   "game-dev": ["What should a first playable prototype include?", "Pick a target device, one level and one action players repeat. Test controls, feedback and performance before investing in more levels or final art."],
   "saas-apps": ["What belongs in a SaaS MVP?", "Start with one customer workflow, account access and a way to measure completion. Add billing if customers will pay during the pilot. Defer advanced reporting until the team knows which decisions it supports."],
   "crm-systems": ["Should I choose a CRM or custom SaaS?", "A CRM helps an internal team track records and follow-ups. Choose SaaS when separate customer organisations need their own accounts, permissions and subscription plans."],
+  "motion-graphics": ["What can a motion graphics video show?", "A short video can explain a product, demonstrate an app interface, introduce a launch, or make a service and its pricing easier to understand."],
   ecommerce: ["Can I keep my current product catalogue?", "Share a sample export with variants, stock levels and image links. We can map fields, check missing data and plan redirects for existing product URLs before migration."],
   "ai-automation": ["Do I need a chatbot, an AI agent or a workflow?", "Use a chatbot to answer questions from approved content. Use fixed rules for predictable steps such as routing WhatsApp enquiries. Consider an agent when the next step depends on context, with human approval for sensitive actions."],
 };

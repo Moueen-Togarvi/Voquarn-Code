@@ -19,6 +19,13 @@ async function checkContent() {
   for (const [name, list] of Object.entries({ services, portfolio, team, testimonials, faq, stats, logos })) {
     assert.ok(list.length > 0, `${name} must not be empty`);
   }
+  const motion = services.find((service) => service.id === "motion-graphics");
+  assert.equal(motion?.subServices?.length, 5, "Motion graphics must list all five video packages");
+  for (const packageItem of motion?.subServices ?? []) {
+    assert.equal(packageItem.priceUsd, 15);
+    assert.equal(packageItem.pricePkr, 0);
+    assert.equal(packageItem.priceUsdt, 0);
+  }
   assert.equal(new Set(jobs.map((job) => job.id)).size, jobs.length, "Career ids must be unique");
   assert.match(settings.email, /^[^\s@]+@[^\s@]+$/);
   assert.match(settings.whatsapp, /^\d+$/);

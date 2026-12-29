@@ -33,6 +33,7 @@ export const getServices = cache(async (): Promise<Service[]> => {
       description: item.optionalText("description"),
       pricePkr: item.number("pricePkr", 0),
       priceUsdt: item.number("priceUsdt", 0),
+      priceUsd: item.number("priceUsd", 0),
       features: item.textList("features"),
     })),
   })));
