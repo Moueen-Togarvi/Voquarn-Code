@@ -219,7 +219,7 @@ export function CareersClient({ jobs, preview = false }: { jobs: JobOpening[]; p
   return (
     <>
       <div className="n-wrap">
-        <PageHead title="Careers" intro={preview ? "Example roles for layout preview. These are not active openings." : "Do your best work, minus the bureaucracy. We decide within 48 hours."} />
+        <PageHead title="Careers" intro={preview ? "Example roles for layout preview. These are not active openings." : jobs.length ? "Do your best work, minus the bureaucracy. We decide within 48 hours." : "There are no open positions right now. Check back for future opportunities."} />
 
         {jobs.length > 0 ? (
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
@@ -283,7 +283,7 @@ export function CareersClient({ jobs, preview = false }: { jobs: JobOpening[]; p
           </p>
         )}
 
-        {!preview ? <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        {!preview && jobs.length > 0 ? <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <p className="max-w-md text-[15px] text-[var(--ink-2)]">
             Nothing that fits? Send your GitHub, Figma or past work. If it is exceptional, we will make room.
           </p>
