@@ -8,7 +8,7 @@ import { PageIntro, Section } from "@/components/studio/page-intro";
 import { FaqRows } from "@/components/studio/faq-rows";
 import { ULink } from "@/components/studio/buttons";
 
-const description = "Compare Voquarn Code starting prices in PKR and USD, project timelines, support and communication before requesting a quote.";
+const description = "Compare Voquarn Code starting prices in PKR and USDT, project timelines, support and communication before requesting a quote.";
 export const metadata = buildMetadata("Project pricing, timelines and support | Voquarn Code", description, "/faq");
 export default async function Questions() {
   const [items, services] = await Promise.all([getFaqItems(), getServices()]);

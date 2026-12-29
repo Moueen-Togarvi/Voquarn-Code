@@ -52,7 +52,7 @@ export function siteIdentityJsonLd(site: SiteSettings): JsonLdData {
         description: site.description,
         email: site.email,
         telephone: site.phone,
-        currenciesAccepted: "PKR, USD",
+        currenciesAccepted: "PKR, USDT",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Bahawalnagar",
@@ -148,7 +148,7 @@ export function breadcrumbJsonLd(items: BreadcrumbItem[]): Record<string, unknow
 export function serviceJsonLd(service: Service): Record<string, unknown> {
   const subServices = service.subServices ?? [];
   const url = absoluteUrl(`/services/${service.id}`);
-  const isMonthly = service.id === "crm-systems";
+  const isYearly = service.id === "crm-systems";
 
   // Keep the billing period consistent with the visible service cards.
   const offer = (subService: SubService) => {
@@ -158,15 +158,15 @@ export function serviceJsonLd(service: Service): Record<string, unknown> {
         "@type": "UnitPriceSpecification",
         price: subService.pricePkr,
         priceCurrency: "PKR",
-        ...(isMonthly ? { billingDuration: "P1M", unitText: "month" } : {}),
+        ...(isYearly ? { billingDuration: "P1Y", unitText: "year" } : {}),
       });
     }
-    if (subService.priceUsd > 0) {
+    if (subService.priceUsdt > 0) {
       priceSpecification.push({
         "@type": "UnitPriceSpecification",
-        price: subService.priceUsd,
-        priceCurrency: "USD",
-        ...(isMonthly ? { billingDuration: "P1M", unitText: "month" } : {}),
+        price: subService.priceUsdt,
+        priceCurrency: "USDT",
+        ...(isYearly ? { billingDuration: "P1Y", unitText: "year" } : {}),
       });
     }
 
@@ -197,7 +197,7 @@ export function serviceJsonLd(service: Service): Record<string, unknown> {
     url,
     provider: { "@id": organizationId() },
     areaServed: ["Pakistan", "United States", "United Kingdom", "United Arab Emirates"],
-    ...(isMonthly && subServices.length > 0
+    ...(isYearly && subServices.length > 0
       ? { offers: subServices.map(offer) }
       : pkrPrices.length > 0
       ? {

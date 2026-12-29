@@ -36,8 +36,8 @@ async function main() {
   assert.ok(Array.isArray(service.offers) && service.offers.length > 0);
   for (const offer of service.offers) {
     for (const price of offer.priceSpecification ?? []) {
-      assert.equal(price.billingDuration, "P1M");
-      assert.equal(price.unitText, "month");
+      assert.equal(price.billingDuration, "P1Y");
+      assert.equal(price.unitText, "year");
     }
   }
   assert.equal(summary.status, 200);
@@ -45,8 +45,8 @@ async function main() {
   assert.ok(crmSummary, "CRM must appear in the LLM summary");
   const startingPrices = crmSummary.split("\n").filter((line) => line.includes("starting at"));
   assert.ok(startingPrices.length > 0);
-  for (const line of startingPrices) assert.match(line, /per month/);
-  console.log("Public SEO checks passed: archive canonicals, filtered noindex, pagination 404s, and monthly CRM prices in schema and llms.txt.");
+  for (const line of startingPrices) assert.match(line, /per year/);
+  console.log("Public SEO checks passed: archive canonicals, filtered noindex, pagination 404s, and yearly CRM prices in schema and llms.txt.");
 }
 
 main().catch((error) => { console.error(error); process.exitCode = 1; });

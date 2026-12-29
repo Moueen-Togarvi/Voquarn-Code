@@ -11,7 +11,7 @@ packages:
     name: MVP SaaS Build
     description: A basic, working version of your software to test your business idea with real users quickly.
     pricePkr: 30000
-    priceUsd: 100
+    priceUsdt: 107
     features:
       - Core features only
       - User login & sign up
@@ -22,7 +22,7 @@ packages:
     name: Scale-Ready SaaS
     description: A complete, heavy-duty software system built for thousands of customers without slowing down.
     pricePkr: 40000
-    priceUsd: 120
+    priceUsdt: 140
     features:
       - Advanced billing options
       - Team member account invites

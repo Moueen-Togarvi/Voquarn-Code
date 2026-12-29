@@ -29,7 +29,7 @@ export default async function Solution(props: Props) {
   const crm = await getService("crm-systems");
   const path = "/solutions/" + s.slug;
   const plan = s.packageId ? crm?.subServices?.find(item => item.id === s.packageId) : undefined;
-  const price = crm && plan && (plan.pricePkr > 0 || plan.priceUsd > 0)
+  const price = crm && plan && (plan.pricePkr > 0 || plan.priceUsdt > 0)
     ? startingPrice({ ...crm, subServices: [plan] })
     : null;
   const demo = "/contact#suite-" + s.id;

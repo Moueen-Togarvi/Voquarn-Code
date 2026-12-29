@@ -14,8 +14,8 @@ import type { Service } from "@/lib/site-data";
 const extras: Record<string, { unit?: string; note: string }> = {
   "web-dev": { note: "Free domain and hosting for the first year." },
   "crm-systems": {
-    unit: "/month",
-    note: "Or PKR 20,000 a year, or PKR 30,000 one-time. See a working demo within 4 hours.",
+    unit: "/year",
+    note: "See a working demo within 4 hours.",
   },
 };
 
@@ -99,8 +99,8 @@ export default async function ServicesPage() {
                         {sub.name}
                         <span className="flex-none tabular-nums text-[var(--ink-2)]">
                           {sub.pricePkr > 0
-                            ? `PKR ${sub.pricePkr.toLocaleString("en-US")}${sub.priceUsd > 0 ? ` / $${sub.priceUsd.toLocaleString("en-US")}` : ""}`
-                            : "On request"}
+                            ? `PKR ${sub.pricePkr.toLocaleString("en-US")}${sub.priceUsdt > 0 ? ` / USDT ${sub.priceUsdt.toLocaleString("en-US")}` : ""}${extra?.unit ?? ""}`
+                            : `PKR on request${sub.priceUsdt > 0 ? ` / USDT ${sub.priceUsdt.toLocaleString("en-US")}` : ""}`}
                         </span>
                       </li>
                     ))}

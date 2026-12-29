@@ -19,12 +19,12 @@ export function publicServices(services: Service[]): Service[] {
 }
 
 export function startingPrice(service?: Service) {
-  const first = service?.subServices?.filter(p => p.pricePkr > 0 || p.priceUsd > 0)
-    .sort((a, b) => (a.pricePkr || Infinity) - (b.pricePkr || Infinity) || a.priceUsd - b.priceUsd)[0];
+  const first = service?.subServices?.filter(p => p.pricePkr > 0 || p.priceUsdt > 0)
+    .sort((a, b) => (a.pricePkr || Infinity) - (b.pricePkr || Infinity) || a.priceUsdt - b.priceUsdt)[0];
   if (!first) return "Request a quote based on your scope, integrations and support needs.";
   const prices = [first.pricePkr > 0 && "PKR " + first.pricePkr.toLocaleString("en-US"),
-    first.priceUsd > 0 && "USD " + first.priceUsd.toLocaleString("en-US")].filter(Boolean);
-  return first.name + " starts at " + prices.join(" / ") + (service?.id === "crm-systems" ? " per month." : ".");
+    first.priceUsdt > 0 && "USDT " + first.priceUsdt.toLocaleString("en-US")].filter(Boolean);
+  return first.name + " starts at " + prices.join(" / ") + (service?.id === "crm-systems" ? " per year." : ".");
 }
 
 export function serviceForTopic(topic: string) {

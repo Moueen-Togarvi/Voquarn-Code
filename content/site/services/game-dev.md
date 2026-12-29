@@ -11,8 +11,8 @@ packages:
   - id: starter-browser-game
     name: Starter Browser Game
     description: A focused 2D game that runs in any browser, ready to publish on itch.io or your own site.
-    pricePkr: 60000
-    priceUsd: 220
+    pricePkr: 15000
+    priceUsdt: 53
     features:
       - Core gameplay loop and up to 5 levels
       - 2D art direction and animation
@@ -21,8 +21,8 @@ packages:
   - id: mobile-game
     name: Mobile Game (Android / iOS)
     description: A polished mobile game with store-ready builds, menus, saves and sound.
-    pricePkr: 150000
-    priceUsd: 550
+    pricePkr: 20000
+    priceUsdt: 70
     features:
       - Android and iOS builds
       - Menus, settings and save system
@@ -31,8 +31,8 @@ packages:
   - id: custom-advanced-game
     name: Custom / Advanced Game
     description: Larger games with custom systems, more content, or multiplayer and online features.
-    pricePkr: 300000
-    priceUsd: 1100
+    pricePkr: 40000
+    priceUsdt: 140
     features:
       - Custom mechanics and systems
       - Extended content and chapters

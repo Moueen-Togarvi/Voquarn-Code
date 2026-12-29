@@ -18,15 +18,11 @@ type ServiceDetailPageProps = {
 };
 
 // Matches the "Best for SaaS" / "Most Popular" badges used in services-toggle.tsx.
-const featuredSubServiceIds = new Set(["ecommerce-web", "saas-web", "saas-app", "full-saas", "business-crm"]);
+const featuredSubServiceIds = new Set(["ecommerce-web", "saas-web", "saas-app", "full-saas", "custom-crm"]);
 
-// Mirrors servicePlans in services-toggle.tsx: for subscription services the
-// listed price is the monthly entry point, so the card must say so and show
-// the other ways to buy.
-const servicePlans: Record<string, { unit: string; alternatives: string[] }> = {
+const servicePlans: Record<string, { unit: string }> = {
   "crm-systems": {
-    unit: "/mo",
-    alternatives: ["PKR 20,000 per year", "PKR 30,000 one-time"],
+    unit: "/year",
   },
 };
 
@@ -191,9 +187,8 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                       {plan ? <span className="text-[13px] font-normal tracking-normal text-[var(--ink-2)]">{plan.unit}</span> : null}
                     </p>
                     <p className="mt-1 text-[12px] text-[var(--ink-2)]">
-                      Starting from{sub.priceUsd ? ` · USD ${sub.priceUsd.toLocaleString()}` : ""}
+                      Starting from{sub.priceUsdt ? ` · USDT ${sub.priceUsdt.toLocaleString()}${plan?.unit ?? ""}` : ""}
                     </p>
-                    {plan ? <p className="mt-3 text-[12px] text-[var(--ink-2)]">Or {plan.alternatives.join("  ·  ")}</p> : null}
                     <ul className="mt-6 border-b border-[var(--line)]">
                       {sub.features.slice(0, 5).map((feature) => (
                         <li key={feature} className="border-t border-[var(--line)] py-2.5 text-[13px] leading-5 text-[var(--ink-2)]">

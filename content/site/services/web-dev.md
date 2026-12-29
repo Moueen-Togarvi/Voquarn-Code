@@ -11,7 +11,7 @@ packages:
     name: Basic Website
     description: A clean, modern page to display your work, location, and phone number. Perfect for shops, doctors, or individuals.
     pricePkr: 8000
-    priceUsd: 30
+    priceUsdt: 28
     features:
       - Up to 5 Pages
       - Simple animations
@@ -19,10 +19,10 @@ packages:
       - Direct WhatsApp contact link
       - Free website setup help
   - id: tools-web
-    name: Tools Website
+    name: Platform Website
     description: A website designed to show listings (like properties, cars, or jobs) or calculate prices automatically.
-    pricePkr: 12000
-    priceUsd: 40
+    pricePkr: 14000
+    priceUsdt: 50
     features:
       - Automatic price calculation
       - Easy search & filter tools
@@ -32,8 +32,8 @@ packages:
   - id: ecommerce-web
     name: E-commerce Website
     description: A complete online shop where customers can view products, add them to a cart, and pay directly online.
-    pricePkr: 20000
-    priceUsd: 70
+    pricePkr: 17000
+    priceUsdt: 60
     features:
       - Accept cards & bank transfers
       - Add unlimited products easily

@@ -105,17 +105,17 @@ async function main() {
   assert.equal(about.twitter?.images, undefined);
   const pricedService: Service = {
     id: "crm-systems", title: "CRM systems", description: "Business CRM", deliverables: [],
-    subServices: [{ id: "clinic", name: "Clinic CRM", description: "Clinic workflow", features: [], pricePkr: 2000, priceUsd: 7 }],
+    subServices: [{ id: "clinic", name: "Clinic CRM", description: "Clinic workflow", features: [], pricePkr: 15000, priceUsdt: 50 }],
   };
-  assert.equal(startingPrice(pricedService), "Clinic CRM starts at PKR 2,000 / USD 7 per month.");
+  assert.equal(startingPrice(pricedService), "Clinic CRM starts at PKR 15,000 / USDT 50 per year.");
   const catalogue = publicServices([{ ...pricedService, id: "web-dev" }]);
   assert.equal(publicServices(catalogue).length, catalogue.length);
   assert.ok(!catalogue.find(s => s.id === "ecommerce")?.subServices?.length);
-  const monthlyOffers = serviceJsonLd(pricedService).offers as Array<{ priceSpecification: Array<Record<string, unknown>> }>;
-  assert.equal(monthlyOffers.length, 1);
-  assert.deepEqual(monthlyOffers[0].priceSpecification.map(({ price, priceCurrency, billingDuration, unitText }) => ({ price, priceCurrency, billingDuration, unitText })), [
-    { price: 2000, priceCurrency: "PKR", billingDuration: "P1M", unitText: "month" },
-    { price: 7, priceCurrency: "USD", billingDuration: "P1M", unitText: "month" },
+  const yearlyOffers = serviceJsonLd(pricedService).offers as Array<{ priceSpecification: Array<Record<string, unknown>> }>;
+  assert.equal(yearlyOffers.length, 1);
+  assert.deepEqual(yearlyOffers[0].priceSpecification.map(({ price, priceCurrency, billingDuration, unitText }) => ({ price, priceCurrency, billingDuration, unitText })), [
+    { price: 15000, priceCurrency: "PKR", billingDuration: "P1Y", unitText: "year" },
+    { price: 50, priceCurrency: "USDT", billingDuration: "P1Y", unitText: "year" },
   ]);
   assert.ok(!JSON.stringify(serviceJsonLd({ ...pricedService, id: "web-dev" })).includes('"billingDuration"'), "Project prices must not acquire a subscription billing period");
   const rules = await robots().text();

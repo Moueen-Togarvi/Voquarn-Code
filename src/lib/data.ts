@@ -32,7 +32,7 @@ export const getServices = cache(async (): Promise<Service[]> => {
       name: item.text("name"),
       description: item.optionalText("description"),
       pricePkr: item.number("pricePkr", 0),
-      priceUsd: item.number("priceUsd", 0),
+      priceUsdt: item.number("priceUsdt", 0),
       features: item.textList("features"),
     })),
   })));
@@ -93,7 +93,7 @@ export const getFaqItems = cache(async (): Promise<FaqItem[]> => {
     const answer = entry.requiredBody();
     return {
       question: entry.text("question"),
-      answer: answer.startsWith("We offer fixed-price packages starting from PKR 10,000")
+      answer: answer.startsWith("We offer fixed-price packages starting from PKR 8,000 / USDT 28")
         ? startingPrice(catalogue.find((s) => s.id === "web-dev")) + " Custom projects are quoted individually."
         : answer.startsWith("Absolutely. Our portfolio showcases") ? portfolioAnswer(work) : answer,
     };

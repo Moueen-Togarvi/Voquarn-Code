@@ -4,14 +4,14 @@ order: 2
 deliverables:
   - Custom CRM
   - Role-based dashboards
-  - Monthly or one-time plans
+  - Yearly plans
   - Live demo in 4 hours
 packages:
   - id: school-management
     name: School Management System
     description: One system for students, teachers, attendance, exams, and fee collection — no more registers.
-    pricePkr: 2000
-    priceUsd: 7
+    pricePkr: 15000
+    priceUsdt: 50
     features:
       - Student & teacher records
       - Attendance and exam results
@@ -21,8 +21,8 @@ packages:
   - id: college-management
     name: College Management System
     description: "Built for colleges and universities: admissions, semesters, faculty timetables, and fee tracking."
-    pricePkr: 2000
-    priceUsd: 7
+    pricePkr: 15000
+    priceUsdt: 50
     features:
       - Admissions and enrollment
       - Semester & course management
@@ -32,8 +32,8 @@ packages:
   - id: hospital-management
     name: Hospital Management System
     description: "Runs the whole hospital: patient files, doctor duties, wards, pharmacy, lab, and billing."
-    pricePkr: 2000
-    priceUsd: 7
+    pricePkr: 15000
+    priceUsdt: 50
     features:
       - Patient records and history
       - Doctor and ward scheduling
@@ -43,8 +43,8 @@ packages:
   - id: clinic-management
     name: Clinic Management System
     description: Light and fast system for a single clinic — appointments, visit history, and printed prescriptions.
-    pricePkr: 2000
-    priceUsd: 7
+    pricePkr: 15000
+    priceUsdt: 50
     features:
       - Appointment booking
       - Patient visit history
@@ -54,25 +54,47 @@ packages:
   - id: farm-management
     name: Farm Management System
     description: Track crops, livestock, feed, stock, labour wages, and see exactly where the profit goes.
-    pricePkr: 2000
-    priceUsd: 7
+    pricePkr: 15000
+    priceUsdt: 50
     features:
       - Crop and livestock records
       - Feed, stock and expense logs
       - Worker attendance & wages
       - Yield and profit reports
       - Working demo in 4 hours
-  - id: business-crm
-    name: Business CRM & Custom System
-    description: A CRM shaped around your own business — leads, customers, invoices, staff roles, and reports.
-    pricePkr: 2000
-    priceUsd: 7
+  - id: custom-crm
+    name: Custom CRM
+    description: A CRM shaped around your business — leads, customers, invoices, staff roles, and reports.
+    pricePkr: 15000
+    priceUsdt: 50
     features:
       - Leads and deal pipeline
       - Customer profiles and notes
       - Invoices and payment tracking
       - Staff roles and permissions
       - Working demo in 4 hours
+  - id: company-management
+    name: Company Management System
+    description: Manage company teams, departments, projects, approvals, and internal reporting in one place.
+    pricePkr: 15000
+    priceUsdt: 50
+    features:
+      - Department and employee records
+      - Project and task tracking
+      - Approval workflows
+      - Company reports and dashboards
+      - Working demo in 4 hours
+  - id: business-management
+    name: Business Management System
+    description: Run daily business operations across sales, customers, inventory, expenses, and reporting.
+    pricePkr: 15000
+    priceUsdt: 50
+    features:
+      - Sales and customer records
+      - Inventory and order tracking
+      - Expense and invoice management
+      - Business performance reports
+      - Working demo in 4 hours
 ---
 
-Complete management software for schools, colleges, hospitals, clinics, farms, and any business — PKR 2,000/month, and a working demo within 4 hours.
+Complete management software for schools, colleges, hospitals, clinics, farms, companies, and businesses — PKR 15,000 / USDT 50 per year, and a working demo within 4 hours.

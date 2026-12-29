@@ -8,7 +8,7 @@ export type SubService = {
   name: string;
   description: string;
   pricePkr: number;
-  priceUsd: number;
+  priceUsdt: number;
   features: string[];
 };
 

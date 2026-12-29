@@ -12,11 +12,11 @@ import {
 // Built once per deployment, like the Markdown content it summarises.
 export const dynamic = "force-static";
 
-function formatPrice(pkr: number, usd: number) {
-  if (!pkr && !usd) return "";
+function formatPrice(pkr: number, usdt: number) {
+  if (!pkr && !usdt) return "";
   const parts: string[] = [];
   if (pkr) parts.push(`PKR ${pkr.toLocaleString("en-PK")}`);
-  if (usd) parts.push(`USD ${usd.toLocaleString("en-US")}`);
+  if (usdt) parts.push(`USDT ${usdt.toLocaleString("en-US")}`);
   return parts.join(" / ");
 }
 
@@ -54,7 +54,7 @@ export async function GET() {
   lines.push(`> ${site.description}`);
   lines.push("");
   lines.push(
-    `${site.name} is a digital agency based in ${site.location}, serving clients in Pakistan and internationally. We build websites, mobile apps, SaaS products, games, and AI automation workflows. Published starting prices use PKR and USD; billing terms and final scope depend on the service.`,
+    `${site.name} is a digital agency based in ${site.location}, serving clients in Pakistan and internationally. We build websites, mobile apps, SaaS products, games, and AI automation workflows. Published starting prices use PKR and USDT; billing terms and final scope depend on the service.`,
   );
   lines.push("");
   lines.push(`- Website: ${abs("/")}`);
@@ -72,7 +72,7 @@ export async function GET() {
   lines.push(`- **Where is ${site.name} based?** ${site.location}.`);
   lines.push("- **Who does the agency serve?** Startups, local businesses, service companies, ecommerce brands, and international teams.");
   lines.push("- **Which markets are served?** Pakistan and remote clients worldwide, including the United States, United Kingdom, and United Arab Emirates.");
-  lines.push("- **What currencies are supported?** Published packages use PKR and USD.");
+  lines.push("- **What currencies are supported?** Published packages use PKR and USDT.");
   lines.push("- **How can a client start?** Use the contact page or WhatsApp to request discovery and a scoped quote.");
   lines.push("");
 
@@ -81,23 +81,23 @@ export async function GET() {
     lines.push("## Services and pricing");
     lines.push("");
     for (const service of services) {
-      const isMonthly = service.id === "crm-systems";
+      const isYearly = service.id === "crm-systems";
       lines.push(`### ${service.title}`);
       lines.push("");
       lines.push(service.description);
       lines.push("");
       lines.push(`Page: ${abs(`/services/${service.id}`)}`);
-      if (isMonthly) {
-        lines.push("Billing: the starting prices below are per month. Annual and one-time purchase options are shown on the service page.");
+      if (isYearly) {
+        lines.push("Billing: the starting prices below are per year.");
       }
       if (service.deliverables.length > 0) {
         lines.push(`Deliverables: ${service.deliverables.join(", ")}`);
       }
       lines.push("");
       for (const sub of service.subServices || []) {
-        const price = formatPrice(sub.pricePkr, sub.priceUsd);
+        const price = formatPrice(sub.pricePkr, sub.priceUsdt);
         lines.push(
-          `- **${sub.name}**${price ? ` — starting at ${price}${isMonthly ? " per month" : ""}` : ""}: ${sub.description}`,
+          `- **${sub.name}**${price ? ` — starting at ${price}${isYearly ? " per year" : ""}` : ""}: ${sub.description}`,
         );
         if (sub.features.length > 0) {
           lines.push(`  - Includes: ${sub.features.join("; ")}`);
