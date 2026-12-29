@@ -459,7 +459,7 @@
   scroll-snap-type: x mandatory;
   margin-right: calc(50% - 50vw);
   padding-right: 20px;
-  scrollbar-width: none;
+  scrollbar-width: thin;
 }
 .ed-hl {
   flex: 0 0 360px;

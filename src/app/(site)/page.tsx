@@ -82,7 +82,7 @@ export default async function HomePage() {
       getSiteSettings(),
       getStats(),
     ]);
-  const work = portfolioItems.filter((item) => item.imageUrl).slice(0, 10);
+  const work = portfolioItems.filter((item) => item.imageUrl);
   const socials = [
     { label: "LinkedIn", icon: "linkedin" as const, href: settings.socials.linkedin },
     { label: "Instagram", icon: "instagram" as const, href: settings.socials.instagram },
@@ -205,6 +205,7 @@ export default async function HomePage() {
           <h2 className="n-h2">Work</h2>
           <Link href="/portfolio" className="n-link text-sm">All work →</Link>
         </div>
+        <p className="mt-2 text-sm text-[var(--ink-2)]">Scroll through all {work.length} projects →</p>
         <div className="ed-rail">
           {work.map((item) => (
             <a
