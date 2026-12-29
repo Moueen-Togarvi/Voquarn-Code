@@ -5,6 +5,7 @@ import { PageStructuredData } from "@/components/seo/page-structured-data";
 import { Reveal, RevealLines } from "@/components/studio/reveal";
 import { Btn, ULink } from "@/components/studio/buttons";
 import { FaqRows } from "@/components/studio/faq-rows";
+import { FeaturedVideos } from "@/components/studio/featured-videos";
 import { buildMetadata } from "@/lib/metadata";
 import { faqJsonLd, serviceJsonLd } from "@/lib/schema";
 import { buyerQuestions, startingPrice, serviceForTopic } from "@/lib/discovery";
@@ -49,22 +50,26 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
 function getRelatedWork(serviceTitle: string, portfolioItems: PortfolioItem[]) {
   const title = serviceTitle.toLowerCase();
   const keywordToCategory: [string, PortfolioItem["category"]][] = [
+    ["motion", "Motion Graphics"],
+    ["video", "Motion Graphics"],
     ["game", "Game Development"],
     ["ai", "AI Solutions"],
     ["design", "Graphic Design"],
     ["app", "App Development"],
     ["ecommerce", "Ecommerce"],
+    ["crm", "Web Development"],
+    ["saas", "Web Development"],
     ["web", "Web Development"],
   ];
 
   for (const [keyword, category] of keywordToCategory) {
     if (title.includes(keyword)) {
       const matches = portfolioItems.filter((item) => item.category === category);
-      if (matches.length > 0) return matches;
+      if (matches.length > 0) return matches.reverse();
     }
   }
 
-  return [];
+  return portfolioItems.slice(-4).reverse();
 }
 
 export default async function ServiceDetailPage({ params }: ServiceDetailPageProps) {
@@ -212,35 +217,39 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         <section className="n-night py-10 md:py-14" data-nav-theme="dark">
           <div className="n-wrap">
             <div className="mb-10 flex items-baseline justify-between gap-6">
-              <h2 className="text-[13px]">Related work</h2>
+              <h2 className="text-[13px]">Recent Work</h2>
               <ULink href="/portfolio" accent className="text-[13px]">
                 All work
               </ULink>
             </div>
-            <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
-              {relatedWork.slice(0, 4).map((item) => (
-                <Reveal key={item.slug} as="article">
-                  <a href={`/portfolio/${item.slug}`} className="group block">
-                    <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-[#111]">
-                      {item.imageUrl ? (
-                        <Image
-                          src={item.imageUrl}
-                          alt={`${item.title} preview`}
-                          fill
-                          sizes="(min-width: 768px) 45vw, 92vw"
-                          className="object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                        />
-                      ) : null}
-                    </div>
-                    <p className="mt-4 text-[13px]">
-                      {item.title}
-                      <span className="text-[var(--on-night-2)]"> / {item.category}</span>
-                    </p>
-                    {item.outcome ? <p className="mt-1 text-[13px] text-[var(--on-night-2)]">{item.outcome}</p> : null}
-                  </a>
-                </Reveal>
-              ))}
-            </div>
+            {id === "motion-graphics" ? (
+              <FeaturedVideos items={relatedWork.filter((item) => item.videoUrl)} />
+            ) : (
+              <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+                {relatedWork.slice(0, 4).map((item) => (
+                  <Reveal key={item.slug} as="article">
+                    <a href={`/portfolio/${item.slug}`} className="group block">
+                      <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-[#111]">
+                        {item.imageUrl ? (
+                          <Image
+                            src={item.imageUrl}
+                            alt={`${item.title} preview`}
+                            fill
+                            sizes="(min-width: 768px) 45vw, 92vw"
+                            className="object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                          />
+                        ) : null}
+                      </div>
+                      <p className="mt-4 text-[13px]">
+                        {item.title}
+                        <span className="text-[var(--on-night-2)]"> / {item.category}</span>
+                      </p>
+                      {item.outcome ? <p className="mt-1 text-[13px] text-[var(--on-night-2)]">{item.outcome}</p> : null}
+                    </a>
+                  </Reveal>
+                ))}
+              </div>
+            )}
           </div>
         </section>
       ) : null}

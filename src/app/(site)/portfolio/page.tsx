@@ -8,7 +8,7 @@ import { getPortfolioItems } from "@/lib/data";
 
 const pageTitle = "Portfolio & Case Studies | Voquarn Code";
 const pageDescription =
-  "Explore Voquarn Code projects, including ecommerce stores and games. See project outcomes, technologies and live examples.";
+  "Explore Voquarn Code projects, including ecommerce stores, games and motion graphics videos. See project outcomes, technologies and live examples.";
 const pageKeywords = [
   "web development portfolio Pakistan",
   "website design case studies",
@@ -52,7 +52,7 @@ export default async function PortfolioPage() {
           "Voquarn Code case studies",
         )}
       />
-      <PageHead title="Work" intro="Sites, apps and games we have shipped, and what changed for the client." />
+      <PageHead title="Work" intro="Sites, apps, games and motion graphics we have created." />
       <PortfolioGrid items={portfolioItems} />
     </div>
   );

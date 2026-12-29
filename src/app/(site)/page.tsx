@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Briefcase, CalendarDays, Code2, Compass, FlaskConical, Hotel, PenTool, Rocket, Sprout, Stethoscope, Store } from "lucide-react";
+import { ArrowRight, Briefcase, CalendarDays, Code2, Compass, FlaskConical, Hotel, PenTool, Rocket, Sprout, Stethoscope, Store } from "lucide-react";
 import { SocialIcon } from "@/components/studio/social-icon";
 import { BlogCover } from "@/components/studio/blog-cover";
 import { FaqRows } from "@/components/studio/faq-rows";
 import { HomeServices } from "@/components/studio/home-services";
 import { GamesSpotlight } from "@/components/studio/games-spotlight";
+import { FeaturedVideos } from "@/components/studio/featured-videos";
 import { SUITES } from "@/lib/suites";
 import { gamesFirst } from "@/lib/service-priority";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
@@ -80,6 +81,7 @@ export default async function HomePage() {
       getSiteSettings(),
     ]);
   const work = portfolioItems.filter((item) => item.imageUrl);
+  const videoWork = portfolioItems.filter((item) => item.videoUrl);
   const socials = [
     { label: "Instagram", icon: "instagram" as const, href: settings.socials.instagram },
     { label: "Facebook", icon: "facebook" as const, href: settings.socials.facebook },
@@ -108,11 +110,10 @@ export default async function HomePage() {
         </span>
         <div className="min-w-0">
           <h1 className="n-h1">
-            Voquarn Code
-            <BadgeCheck className="size-6 fill-[#3b82f6] text-white" aria-hidden="true" />
+            Voquarn
             <span className="ed-meta">Est. 2026, Pakistan</span>
           </h1>
-          <p className="mt-3 text-[1.375rem] font-medium text-[var(--ink-2)]">Software &amp; Game Studio</p>
+          <p className="mt-3 text-[1.375rem] font-medium text-[var(--ink-2)]">Software, Games &amp; Motion Graphics Studio</p>
           <p className="mt-6 max-w-[38rem] text-[clamp(1.4rem,2.6vw,1.875rem)] leading-[1.45] tracking-[-0.035em] text-[var(--ink-2)]" data-speakable>
             Voquarn Code is a Pakistan-based studio for{" "}
             <span className="inline-flex max-w-full items-center gap-2 align-middle">
@@ -158,7 +159,7 @@ export default async function HomePage() {
             <a
               key={item.slug}
               className="ed-hl"
-              href={item.liveUrl || "/portfolio"}
+              href={item.liveUrl || `/portfolio/${item.slug}`}
               {...(item.liveUrl ? { target: "_blank", rel: "noreferrer" } : {})}
             >
               <span className="ed-shot">
@@ -170,6 +171,19 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {videoWork.length > 0 ? (
+        <section className="ed-section" aria-labelledby="video-work-heading">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <h2 id="video-work-heading" className="n-h2">Video work</h2>
+              <p className="mt-2 text-sm text-[var(--ink-2)]">Watch our motion graphics projects, one after another.</p>
+            </div>
+            <Link href="/services/motion-graphics" className="n-link text-sm">Explore the service →</Link>
+          </div>
+          <FeaturedVideos items={videoWork} />
+        </section>
+      ) : null}
 
       {clientLogos.length ? (
         <section id="trusted" className="ed-section">

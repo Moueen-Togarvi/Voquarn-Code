@@ -34,7 +34,14 @@ export default async function CaseStudy(props: Props) {
     </PageIntro>
     <Section label="Project details">
       <div className="grid gap-10 md:grid-cols-2">
-        {p.imageUrl && <div className="relative aspect-[16/10]"><Image src={p.imageUrl} alt={p.title + " preview"} fill sizes="(min-width:768px) 45vw, 92vw" className="object-contain object-top" /></div>}
+        {p.videoUrl ? (
+          <video className="aspect-video w-full rounded-lg bg-[#111]" poster={p.imageUrl} controls playsInline preload="metadata" aria-label={p.title}>
+            <source src={p.videoUrl} type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+        ) : p.imageUrl ? (
+          <div className="relative aspect-[16/10]"><Image src={p.imageUrl} alt={p.title + " preview"} fill sizes="(min-width:768px) 45vw, 92vw" className="object-contain object-top" /></div>
+        ) : null}
         <div className="space-y-6">
           {p.outcome && <><h2 className="n-h3">Outcome</h2><p className="n-lead">{p.outcome}</p></>}
           {p.stack.length > 0 && <><h2 className="n-h4">Technology</h2><p>{p.stack.join(" · ")}</p></>}

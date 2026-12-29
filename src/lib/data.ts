@@ -55,6 +55,7 @@ export const getPortfolioItems = cache(async (): Promise<PortfolioItem[]> => {
     stack: entry.textList("stack"),
     liveUrl: entry.optionalText("liveUrl"),
     imageUrl: entry.optionalText("imageUrl"),
+    videoUrl: entry.optionalText("videoUrl"),
   }));
 });
 

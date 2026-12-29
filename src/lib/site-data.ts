@@ -24,12 +24,13 @@ export type Service = {
 export type PortfolioItem = {
   slug: string;
   title: string;
-  category: "Web Development" | "App Development" | "Game Development" | "AI Solutions" | "Graphic Design" | "Ecommerce";
+  category: "Web Development" | "App Development" | "Game Development" | "AI Solutions" | "Graphic Design" | "Ecommerce" | "Motion Graphics";
   summary: string;
   outcome: string;
   stack: string[];
   liveUrl: string;
   imageUrl: string;
+  videoUrl?: string;
 };
 
 export type TeamMember = {

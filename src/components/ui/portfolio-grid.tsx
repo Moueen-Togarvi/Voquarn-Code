@@ -33,6 +33,7 @@ export function PortfolioGrid({ items }: { items: PortfolioItem[] }) {
                 {item.imageUrl ? (
                   <Image src={item.imageUrl} alt={`${item.title} preview`} fill sizes="(min-width: 640px) 380px, 92vw" />
                 ) : null}
+                {item.videoUrl ? <span className="absolute bottom-3 right-3 z-10 rounded-full bg-black/75 px-3 py-1.5 text-xs text-white">▶ Watch video</span> : null}
               </span>
               <h2 className="font-medium">{item.title}</h2>
             </Link>

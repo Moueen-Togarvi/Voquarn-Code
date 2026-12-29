@@ -20,6 +20,13 @@ async function checkContent() {
     assert.ok(list.length > 0, `${name} must not be empty`);
   }
   assert.ok(!services.some((service) => service.id === "ai-automation"));
+  const videoProjects = portfolio.filter((item) => item.videoUrl);
+  assert.equal(videoProjects.length, 4, "All four video projects must be in the portfolio");
+  for (const item of videoProjects) {
+    assert.equal(item.category, "Motion Graphics");
+    assert.ok(item.imageUrl, `${item.title} needs a video poster`);
+    assert.ok(existsSync(path.join("public", item.videoUrl!)), `Missing video public${item.videoUrl}`);
+  }
   const motion = services.find((service) => service.id === "motion-graphics");
   assert.equal(motion?.subServices?.length, 5, "Motion graphics must list all five video packages");
   for (const packageItem of motion?.subServices ?? []) {
