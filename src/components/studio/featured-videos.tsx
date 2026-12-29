@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { PortfolioItem } from "@/lib/site-data";
 
@@ -31,8 +32,8 @@ export function FeaturedVideos({ items }: { items: PortfolioItem[] }) {
   const changeVideo = (offset: number) => setActive((index) => (index + offset + videos.length) % videos.length);
 
   return (
-    <div ref={container} className="mx-auto max-w-[840px] overflow-hidden rounded-xl border border-[var(--line)] bg-[#111] text-white">
-      <div className="relative aspect-video w-full bg-[#111]">
+    <div ref={container} className="mx-auto max-w-[840px]">
+      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[#111]">
         {ready ? (
           <video
             key={current.slug}
@@ -53,9 +54,9 @@ export function FeaturedVideos({ items }: { items: PortfolioItem[] }) {
           <Image src={current.imageUrl} alt={`${current.title} video preview`} fill sizes="(min-width: 1024px) 960px, 100vw" className="object-contain" />
         )}
       </div>
-      <div className="flex items-center justify-center gap-3 px-4 py-3" role="group" aria-label="Video navigation">
-        <button type="button" onClick={() => changeVideo(-1)} aria-label="Previous video" className="rounded-full border border-white/30 px-5 py-2 text-lg leading-none hover:bg-white/10">←</button>
-        <button type="button" onClick={() => changeVideo(1)} aria-label="Next video" className="rounded-full border border-white/30 px-5 py-2 text-lg leading-none hover:bg-white/10">→</button>
+      <div className="mt-3 flex items-center justify-center gap-3" role="group" aria-label="Video navigation">
+        <button type="button" onClick={() => changeVideo(-1)} aria-label="Previous video" className="flex size-11 items-center justify-center rounded-full border border-current bg-transparent opacity-75 transition-opacity hover:opacity-100"><ArrowLeft size={19} strokeWidth={1.8} aria-hidden="true" /></button>
+        <button type="button" onClick={() => changeVideo(1)} aria-label="Next video" className="flex size-11 items-center justify-center rounded-full border border-current bg-transparent opacity-75 transition-opacity hover:opacity-100"><ArrowRight size={19} strokeWidth={1.8} aria-hidden="true" /></button>
       </div>
     </div>
   );
