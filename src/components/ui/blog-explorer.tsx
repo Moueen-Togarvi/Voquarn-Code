@@ -21,7 +21,6 @@ export const blogTopics: BlogTopic[] = [
   { label: "Web Development", value: "web-development", terms: ["web development", "website agency", "web agency"] },
   { label: "Digital marketing", value: "digital-marketing", terms: ["digital agency", "marketing", "seo", "aeo", "geo"] },
   { label: "Ecommerce", value: "ecommerce", terms: ["shopify", "ecommerce", "e-commerce"] },
-  { label: "AI & Automation", value: "ai-automation", terms: ["artificial intelligence", "ai ", "automation", "agent"] },
 ];
 
 export function blogSearchText(post: BlogExplorerPost) {

@@ -10,7 +10,7 @@ import { GamesSpotlight } from "@/components/studio/games-spotlight";
 
 const pageTitle = "Moueen Togarvi, Founder & CEO | Voquarn";
 const pageDescription =
-  "Meet Moueen Togarvi, Founder and CEO of Voquarn, leading web development, AI automation, and product engineering delivery.";
+  "Meet Moueen Togarvi, Founder and CEO of Voquarn, leading web development, game development, and product engineering delivery.";
 
 export const metadata = buildMetadata(
   pageTitle,
@@ -21,7 +21,7 @@ export const metadata = buildMetadata(
       "Moueen Togarvi",
       "Voquarn founder",
       "software engineer CEO Pakistan",
-      "AI automation expert",
+      "game development studio founder",
       "web development leader",
     ],
   },
@@ -62,7 +62,7 @@ export default async function CeoPage() {
             Moueen started as a solo software engineer in a small town. <strong>Voquarn grew from a practical idea:</strong> help businesses build a digital presence without a large upfront investment.
           </p>
           <p>
-            Today he leads the <strong>engineering, AI workflows and product delivery</strong> behind the studio&apos;s work, turning ambitious ideas into practical websites, apps and software.
+            Today he leads the <strong>engineering, games and product delivery</strong> behind the studio&apos;s work, turning ambitious ideas into practical websites, apps and software.
           </p>
         </div>
         <div className="ceo-hero__links">

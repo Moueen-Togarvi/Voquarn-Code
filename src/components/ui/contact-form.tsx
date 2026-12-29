@@ -25,7 +25,6 @@ const categoryOptions = [
   "App Development",
   "SaaS Applications",
   "Motion Graphics & Video Production",
-  "AI & Automation",
   "CRM & Management Systems",
   "Graphic Design",
   "Something else",

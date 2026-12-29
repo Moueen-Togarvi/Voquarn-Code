@@ -19,7 +19,7 @@ export default async function AboutPage() {
   const site = await getSiteSettings();
   const facts = [
     ["Based in", site.location],
-    ["We build", "Websites, apps, games, SaaS and AI workflows"],
+    ["We build", "Websites, apps, games, SaaS and motion graphics"],
     ["We work with", "Clients in Pakistan and worldwide"],
     ["We reply", "Within a few hours, Monday to Saturday"],
   ];

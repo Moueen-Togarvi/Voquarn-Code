@@ -19,6 +19,7 @@ async function checkContent() {
   for (const [name, list] of Object.entries({ services, portfolio, team, testimonials, faq, stats, logos })) {
     assert.ok(list.length > 0, `${name} must not be empty`);
   }
+  assert.ok(!services.some((service) => service.id === "ai-automation"));
   const motion = services.find((service) => service.id === "motion-graphics");
   assert.equal(motion?.subServices?.length, 5, "Motion graphics must list all five video packages");
   for (const packageItem of motion?.subServices ?? []) {
@@ -50,7 +51,7 @@ async function checkContent() {
   assert.equal(urls.filter((url) => url.includes("/solutions/")).length, 6);
   assert.equal(urls.filter((url) => url.includes("/blog/")).length, posts.length);
   const expected = [
-    "/faq", "/locations/bahawalnagar", "/services/ai-automation", "/services/ecommerce",
+    "/faq", "/locations/bahawalnagar", "/services/ecommerce",
     ...services.map((item) => `/services/${item.id}`), ...portfolio.map((item) => `/portfolio/${item.slug}`),
     ...jobs.map((job) => `/careers/${job.id}`), ...posts.map((post) => `/blog/${post.slug}`),
   ];

@@ -113,7 +113,7 @@ export const site = {
     youtube: "https://www.youtube.com/@Voquarn",
   },
   description:
-    "Voquarn Code builds websites, apps, games, AI workflows, and motion graphics videos for businesses that want sharp execution and clear outcomes.",
+    "Voquarn Code builds websites, apps, games, SaaS products, and motion graphics videos for businesses that want sharp execution and clear outcomes.",
 };
 
 export const navItems: NavItem[] = [

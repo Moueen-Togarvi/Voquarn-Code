@@ -22,8 +22,8 @@ const hand = localFont({
 });
 
 export const metadata: Metadata = buildMetadata(
-  "Voquarn Code | Web Development, Apps, Games, and AI Automation",
-  "Voquarn Code builds conversion-focused websites, apps, games, and AI automation workflows for businesses in Pakistan and worldwide.",
+  "Voquarn Code | Websites, Apps, Games, and Motion Graphics",
+  "Voquarn Code builds websites, apps, games, SaaS products, and motion graphics videos for businesses in Pakistan and worldwide.",
 );
 
 // True root: html/body + theming only. Site chrome (navbar, footer, etc.)

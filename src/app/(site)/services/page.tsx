@@ -26,15 +26,13 @@ function fromPrice(service: Service) {
   return "On request";
 }
 
-const pageTitle = "Web, App, Game, AI & Motion Graphics Services | Voquarn Code";
+const pageTitle = "Web, App, Game & Motion Graphics Services | Voquarn Code";
 const pageDescription =
-  "Explore Voquarn Code services for websites, mobile apps, SaaS products, games, AI automation, and motion graphics videos.";
+  "Explore Voquarn Code services for websites, mobile apps, SaaS products, games, and motion graphics videos.";
 const pageKeywords = [
   "web development services Pakistan",
   "mobile app development services",
   "SaaS development agency",
-  "AI automation services",
-  "AI agent development",
   "Next.js website development",
   "ecommerce development Pakistan",
   "custom business software",

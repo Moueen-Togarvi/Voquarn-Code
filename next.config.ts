@@ -103,6 +103,7 @@ const nextConfig: NextConfig = {
       { source: "/services/game-development", destination: "/services/game-dev", permanent: true },
       { source: "/services/web-development", destination: "/services/web-dev", permanent: true },
       { source: "/services/app-development", destination: "/services/app-dev", permanent: true },
+      { source: "/services/ai-automation", destination: "/services", permanent: true },
       // Consolidate matching retired articles into substantive guides. Other
       // retired URLs return 404 instead of redirecting to an unrelated page.
       ...Object.entries(blogRedirects).map(([source, destination]) => ({

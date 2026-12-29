@@ -15,7 +15,7 @@ const pageKeywords = [
   "get website development quote",
   "hire mobile app developers",
   "SaaS development consultation",
-  "AI automation consultation Pakistan",
+  "motion graphics video production Pakistan",
   "web development company Bahawalnagar contact",
   "software house Punjab Pakistan",
 ];

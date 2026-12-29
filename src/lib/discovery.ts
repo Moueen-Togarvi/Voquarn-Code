@@ -4,11 +4,6 @@ export function publicServices(services: Service[]): Service[] {
   const web = services.find(s => s.id === "web-dev");
   const specialties: Service[] = [
     {
-      id: "ai-automation", title: "AI Automation",
-      description: "Connect customer questions, lead forms and routine tasks to the tools your team uses. Start with one workflow and decide which actions need human approval.",
-      deliverables: ["Workflow mapping and integration requirements", "Chatbot answers grounded in approved business content", "Lead routing and CRM updates", "Test scenarios and handoff rules"],
-    },
-    {
       id: "ecommerce", title: "Ecommerce Development",
       description: "We build online stores for businesses that need product variants, a mobile checkout and a clear way to handle orders after payment.",
       deliverables: ["Product catalogue and filters", "Cart and checkout", "Payment and shipping configuration", "Order and inventory workflows"],
@@ -32,7 +27,6 @@ export function serviceForTopic(topic: string) {
   if (/\b(game|games|gaming|unity|godot)\b/i.test(topic)) return "game-dev";
   if (/motion graphics|explainer video|product launch video|demo animation|after effects/i.test(topic)) return "motion-graphics";
   if (/e-?commerce|shopify|online store|woocommerce/i.test(topic)) return "ecommerce";
-  if (/\bai\b|chatbot|automation|whatsapp/i.test(topic)) return "ai-automation";
   if (/\bcrm\b|inventory|point of sale/i.test(topic)) return "crm-systems";
   if (/saas/i.test(topic)) return "saas-apps";
   if (/mobile app|android|ios app|app development/i.test(topic)) return "app-dev";
@@ -51,5 +45,4 @@ export const buyerQuestions: Record<string, [string, string]> = {
   "crm-systems": ["Should I choose a CRM or custom SaaS?", "A CRM helps an internal team track records and follow-ups. Choose SaaS when separate customer organisations need their own accounts, permissions and subscription plans."],
   "motion-graphics": ["What can a motion graphics video show?", "A short video can explain a product, demonstrate an app interface, introduce a launch, or make a service and its pricing easier to understand."],
   ecommerce: ["Can I keep my current product catalogue?", "Share a sample export with variants, stock levels and image links. We can map fields, check missing data and plan redirects for existing product URLs before migration."],
-  "ai-automation": ["Do I need a chatbot, an AI agent or a workflow?", "Use a chatbot to answer questions from approved content. Use fixed rules for predictable steps such as routing WhatsApp enquiries. Consider an agent when the next step depends on context, with human approval for sensitive actions."],
 };

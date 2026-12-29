@@ -219,7 +219,7 @@ export default function SamplePage() {
               Gamified <span className="text-[#ff5400]">Client ROI & Growth</span> Calculator
             </h2>
             <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-              Turns the hero space into an interactive lead generator. Visitors drag sliders for their current traffic and conversion rates to instantly see the projected revenue and lead boost Voquarn&apos;s redesign and AI workflows can generate.
+              Turns the hero space into an interactive lead generator. Visitors drag sliders for their current traffic and conversion rates to instantly see the projected revenue and lead boost Voquarn&apos;s redesign can generate.
             </p>
           </div>
 

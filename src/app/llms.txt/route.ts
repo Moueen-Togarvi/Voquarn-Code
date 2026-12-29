@@ -55,7 +55,7 @@ export async function GET() {
   lines.push(`> ${site.description}`);
   lines.push("");
   lines.push(
-    `${site.name} is a digital agency based in ${site.location}, serving clients in Pakistan and internationally. We build websites, mobile apps, SaaS products, games, AI automation workflows, and motion graphics videos. Published starting prices use PKR, USDT, and USD; final scope depends on the service.`,
+    `${site.name} is a digital agency based in ${site.location}, serving clients in Pakistan and internationally. We build websites, mobile apps, SaaS products, games, and motion graphics videos. Published starting prices use PKR, USDT, and USD; final scope depends on the service.`,
   );
   lines.push("");
   lines.push(`- Website: ${abs("/")}`);
@@ -69,7 +69,7 @@ export async function GET() {
   // ── Concise entity facts for direct answers and citations ──
   lines.push("## Quick facts");
   lines.push("");
-  lines.push(`- **What is ${site.name}?** A web development, mobile app, SaaS, game development, AI automation, and motion graphics studio.`);
+  lines.push(`- **What is ${site.name}?** A web development, mobile app, SaaS, game development, and motion graphics studio.`);
   lines.push(`- **Where is ${site.name} based?** ${site.location}.`);
   lines.push("- **Who does the agency serve?** Startups, local businesses, service companies, ecommerce brands, and international teams.");
   lines.push("- **Which markets are served?** Pakistan and remote clients worldwide, including the United States, United Kingdom, and United Arab Emirates.");

@@ -15,7 +15,7 @@ const pageKeywords = [
   "Next.js projects portfolio",
   "mobile app development portfolio",
   "SaaS development case studies",
-  "AI automation projects",
+  "software development projects",
   "ecommerce website portfolio",
   "UI UX design portfolio Pakistan",
   "software agency case studies",

@@ -20,7 +20,6 @@ const pageKeywords = [
   "web development tutorials",
   "Next.js performance guides",
   "website conversion optimization",
-  "AI automation guides",
   "AI agents for business",
   "SaaS product development articles",
   "digital growth strategy Pakistan",

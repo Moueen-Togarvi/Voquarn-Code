@@ -23,16 +23,14 @@ import {
   getStats,
 } from "@/lib/data";
 
-const pageTitle = "Web, Apps, Games, AI & Motion Graphics | Voquarn Code";
+const pageTitle = "Web, Apps, Games & Motion Graphics | Voquarn Code";
 const pageDescription =
-  "Voquarn Code builds websites, mobile apps, games, AI workflows, and motion graphics videos for businesses in Pakistan and worldwide.";
+  "Voquarn Code builds websites, mobile apps, games, SaaS products, and motion graphics videos for businesses in Pakistan and worldwide.";
 const pageKeywords = [
   "web development company Pakistan",
   "web design agency Pakistan",
   "mobile app development company Pakistan",
   "SaaS development company Pakistan",
-  "AI automation agency Pakistan",
-  "AI agent development company",
   "Next.js development agency",
   "ecommerce website development Pakistan",
   "custom software development Pakistan",
@@ -124,7 +122,7 @@ export default async function HomePage() {
               <strong className="whitespace-nowrap font-medium text-[var(--ink)]">game development,</strong>
               <GamesSpotlight />
             </span>{" "}
-            <strong className="font-medium text-[var(--ink)]">websites, mobile apps, SaaS, AI automation and motion graphics</strong>
+            <strong className="font-medium text-[var(--ink)]">websites, mobile apps, SaaS and motion graphics</strong>
             {", serving businesses locally and worldwide."}
           </p>
           <div className="ed-cta mt-6 flex flex-wrap gap-4 text-sm text-[var(--ink-2)]">

@@ -58,6 +58,7 @@ async function main() {
   assert.ok(reviewed.length > 0);
   const slugs = new Set(posts.map((post) => post.slug));
   const redirects = await nextConfig.redirects!();
+  assert.ok(redirects.some(rule => rule.source === "/services/ai-automation" && rule.destination === "/services" && rule.permanent));
   for (const suite of SUITES) {
     const destination = "/solutions/" + suite.slug;
     assert.ok(redirects.some(rule => rule.source === "/solutions/" + suite.id &&
@@ -110,6 +111,7 @@ async function main() {
   assert.equal(startingPrice(pricedService), "Clinic CRM starts at PKR 15,000 / USDT 50.");
   const catalogue = publicServices([{ ...pricedService, id: "web-dev" }]);
   assert.equal(publicServices(catalogue).length, catalogue.length);
+  assert.ok(!catalogue.some(s => s.id === "ai-automation"));
   assert.ok(!catalogue.find(s => s.id === "ecommerce")?.subServices?.length);
   const crmOffers = serviceJsonLd(pricedService).offers as Array<{ priceSpecification: Array<Record<string, unknown>> }>;
   assert.equal(crmOffers.length, 1);

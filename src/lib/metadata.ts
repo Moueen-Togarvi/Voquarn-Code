@@ -9,7 +9,6 @@ const defaultKeywords = [
   "Voquarn Code",
   "web development agency",
   "app development",
-  "AI automation",
   "Next.js development",
   "digital agency Pakistan",
   "website design Pakistan",
@@ -18,7 +17,6 @@ const defaultKeywords = [
   "web design company Punjab",
   "hire Next.js developers",
   "custom software development agency",
-  "AI chatbot development",
   "SaaS development company",
   "ecommerce website development Pakistan",
 ];
@@ -121,7 +119,7 @@ export function buildMetadata(
     category: options.section === "Sport" ? "Sport" : "Technology",
     classification: options.section === "Sport"
       ? "Sports articles and fixture guides"
-      : "Web development, mobile apps, SaaS, games, and AI automation",
+      : "Web development, mobile apps, SaaS, games, and motion graphics",
     referrer: "origin-when-cross-origin",
     formatDetection: {
       email: false,

@@ -28,17 +28,6 @@ const serviceClusters: Array<{ match: RegExp; keywords: string[] }> = [
     ],
   },
   {
-    match: /ai|automation|agent|workflow/i,
-    keywords: [
-      "AI automation agency Pakistan",
-      "AI agent development",
-      "business process automation",
-      "custom AI chatbot development",
-      "AI workflow integration",
-      "generative AI development company",
-    ],
-  },
-  {
     match: /saas|software|portal/i,
     keywords: [
       "SaaS development company Pakistan",

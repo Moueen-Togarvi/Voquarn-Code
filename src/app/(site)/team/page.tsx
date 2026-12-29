@@ -11,7 +11,7 @@ import { getTeamMembers, getSiteSettings, localPreview } from "@/lib/data";
 
 const pageTitle = "Voquarn Code Team | Engineering, Design & Growth Leadership";
 const pageDescription =
-  "Meet the Voquarn Code team behind high-converting websites, apps, games, AI automation, and client delivery.";
+  "Meet the Voquarn Code team behind websites, apps, games, motion graphics, and client delivery.";
 
 export const metadata = buildMetadata(
   pageTitle,
