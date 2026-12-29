@@ -116,16 +116,14 @@ export default async function HomePage() {
           <p className="mt-6 max-w-[38rem] text-[clamp(1.4rem,2.6vw,1.875rem)] leading-[1.45] tracking-[-0.035em] text-[var(--ink-2)]" data-speakable>
             Voquarn Code is a Pakistan-based studio for{" "}
             <span className="inline-flex max-w-full items-center gap-2 align-middle">
-              <strong className="ed-hero-service ed-hero-service--game whitespace-nowrap">game development,</strong>
+              <strong className="ed-hero-service whitespace-nowrap">game development,</strong>
               <GamesSpotlight />
             </span>{" "}
-            <strong className="ed-hero-service ed-hero-service--web">websites</strong>{", "}
-            <strong className="ed-hero-service ed-hero-service--apps">mobile apps</strong>{", and "}
-            <strong className="ed-hero-service ed-hero-service--saas">SaaS</strong>{", plus "}
+            <strong className="ed-hero-service">websites</strong>{", "}
+            <strong className="ed-hero-service">mobile apps</strong>{", and "}
+            <strong className="ed-hero-service">SaaS</strong>{", plus "}
             <Link href="/services/motion-graphics" className="ed-hero-service-link">
-              <span className="ed-hero-service ed-hero-service--motion">Motion Graphics</span>{" & "}
-              <span className="ed-hero-service ed-hero-service--animation">Animation</span>{" & "}
-              <span className="ed-hero-service ed-hero-service--explainer">SaaS Explainer Videos</span>
+              Motion Graphics &amp; Animation &amp; SaaS Explainer Videos
             </Link>
             {", serving businesses locally and worldwide."}
           </p>

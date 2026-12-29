@@ -147,23 +147,11 @@
   letter-spacing: 0;
   color: var(--ink-2);
 }
-.ed-hero-service {
-  font-weight: 600;
+.ed-hero-service,
+.ed-hero-service-link {
+  color: var(--ink);
+  font-weight: 700;
 }
-.ed-hero-service--game { color: #73cdc2; }
-.ed-hero-service--web { color: #8bb6ea; }
-.ed-hero-service--apps { color: #d4b1e6; }
-.ed-hero-service--saas { color: #e8b982; }
-.ed-hero-service--motion { color: #89d0dc; }
-.ed-hero-service--animation { color: #c9b1e7; }
-.ed-hero-service--explainer { color: #badb8b; }
-:root.light .ed-hero-service--game { color: #146e69; }
-:root.light .ed-hero-service--web { color: #285e9b; }
-:root.light .ed-hero-service--apps { color: #795395; }
-:root.light .ed-hero-service--saas { color: #8a561f; }
-:root.light .ed-hero-service--motion { color: #176e83; }
-:root.light .ed-hero-service--animation { color: #765091; }
-:root.light .ed-hero-service--explainer { color: #557929; }
 .ed-hero-service-link:hover {
   text-decoration: underline;
   text-underline-offset: 0.16em;
