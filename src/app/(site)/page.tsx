@@ -114,8 +114,10 @@ export default async function HomePage() {
             <BadgeCheck className="size-6 fill-[#3b82f6] text-white" aria-hidden="true" />
             <span className="ed-meta">Est. 2026, Pakistan</span>
           </h1>
-          <p className="mt-3 text-[1.375rem] font-medium text-[var(--ink-2)]">Software, Games &amp; Motion Graphics Studio</p>
-          <Link href="/services/motion-graphics" className="n-link mt-2 inline-block text-sm">Animation &amp; Explainer Videos →</Link>
+          <p className="mt-3 text-[1.375rem] font-medium text-[var(--ink-2)]">Software &amp; Game Studio</p>
+          <p className="mt-3 max-w-[38rem] leading-relaxed">
+            <Link href="/services/motion-graphics" className="ed-hero-highlight">Motion Graphics &amp; Animation &amp; SaaS Explainer Videos</Link>
+          </p>
           <p className="mt-6 max-w-[38rem] text-[clamp(1.4rem,2.6vw,1.875rem)] leading-[1.45] tracking-[-0.035em] text-[var(--ink-2)]" data-speakable>
             Voquarn Code is a Pakistan-based studio for{" "}
             <span className="inline-flex max-w-full items-center gap-2 align-middle">
