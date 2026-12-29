@@ -4,7 +4,7 @@ order: 2
 deliverables:
   - Custom CRM
   - Role-based dashboards
-  - Yearly plans
+  - Custom management packages
   - Live demo in 4 hours
 packages:
   - id: school-management
@@ -97,4 +97,4 @@ packages:
       - Working demo in 4 hours
 ---
 
-Complete management software for schools, colleges, hospitals, clinics, farms, companies, and businesses — PKR 15,000 / USDT 50 per year, and a working demo within 4 hours.
+Complete management software for schools, colleges, hospitals, clinics, farms, companies, and businesses — starting at PKR 15,000 / USDT 50, with a working demo within 4 hours.

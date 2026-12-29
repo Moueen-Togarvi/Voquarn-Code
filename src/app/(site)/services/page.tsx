@@ -10,11 +10,10 @@ import { ServiceIcon } from "@/components/studio/service-icon";
 import { gamesFirst } from "@/lib/service-priority";
 import type { Service } from "@/lib/site-data";
 
-/** Extras that are not stored with the packages. `unit` marks a subscription. */
-const extras: Record<string, { unit?: string; note: string }> = {
+/** Extras that are not stored with the packages. */
+const extras: Record<string, { note: string }> = {
   "web-dev": { note: "Free domain and hosting for the first year." },
   "crm-systems": {
-    unit: "/year",
     note: "See a working demo within 4 hours.",
   },
 };
@@ -22,7 +21,7 @@ const extras: Record<string, { unit?: string; note: string }> = {
 function fromPrice(service: Service) {
   const prices = (service.subServices ?? []).map((sub) => sub.pricePkr).filter((price) => price > 0);
   if (!prices.length) return "On request";
-  return `from PKR ${Math.min(...prices).toLocaleString("en-US")}${extras[service.id]?.unit ?? ""}`;
+  return `from PKR ${Math.min(...prices).toLocaleString("en-US")}`;
 }
 
 const pageTitle = "Web, App, Game & AI Automation Services | Voquarn Code";
@@ -99,7 +98,7 @@ export default async function ServicesPage() {
                         {sub.name}
                         <span className="flex-none tabular-nums text-[var(--ink-2)]">
                           {sub.pricePkr > 0
-                            ? `PKR ${sub.pricePkr.toLocaleString("en-US")}${sub.priceUsdt > 0 ? ` / USDT ${sub.priceUsdt.toLocaleString("en-US")}` : ""}${extra?.unit ?? ""}`
+                            ? `PKR ${sub.pricePkr.toLocaleString("en-US")}${sub.priceUsdt > 0 ? ` / USDT ${sub.priceUsdt.toLocaleString("en-US")}` : ""}`
                             : `PKR on request${sub.priceUsdt > 0 ? ` / USDT ${sub.priceUsdt.toLocaleString("en-US")}` : ""}`}
                         </span>
                       </li>

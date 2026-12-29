@@ -81,15 +81,11 @@ export async function GET() {
     lines.push("## Services and pricing");
     lines.push("");
     for (const service of services) {
-      const isYearly = service.id === "crm-systems";
       lines.push(`### ${service.title}`);
       lines.push("");
       lines.push(service.description);
       lines.push("");
       lines.push(`Page: ${abs(`/services/${service.id}`)}`);
-      if (isYearly) {
-        lines.push("Billing: the starting prices below are per year.");
-      }
       if (service.deliverables.length > 0) {
         lines.push(`Deliverables: ${service.deliverables.join(", ")}`);
       }
@@ -97,7 +93,7 @@ export async function GET() {
       for (const sub of service.subServices || []) {
         const price = formatPrice(sub.pricePkr, sub.priceUsdt);
         lines.push(
-          `- **${sub.name}**${price ? ` — starting at ${price}${isYearly ? " per year" : ""}` : ""}: ${sub.description}`,
+          `- **${sub.name}**${price ? ` — starting at ${price}` : ""}: ${sub.description}`,
         );
         if (sub.features.length > 0) {
           lines.push(`  - Includes: ${sub.features.join("; ")}`);

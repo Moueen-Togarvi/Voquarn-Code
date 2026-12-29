@@ -148,9 +148,8 @@ export function breadcrumbJsonLd(items: BreadcrumbItem[]): Record<string, unknow
 export function serviceJsonLd(service: Service): Record<string, unknown> {
   const subServices = service.subServices ?? [];
   const url = absoluteUrl(`/services/${service.id}`);
-  const isYearly = service.id === "crm-systems";
+  const isCrm = service.id === "crm-systems";
 
-  // Keep the billing period consistent with the visible service cards.
   const offer = (subService: SubService) => {
     const priceSpecification: Record<string, unknown>[] = [];
     if (subService.pricePkr > 0) {
@@ -158,7 +157,6 @@ export function serviceJsonLd(service: Service): Record<string, unknown> {
         "@type": "UnitPriceSpecification",
         price: subService.pricePkr,
         priceCurrency: "PKR",
-        ...(isYearly ? { billingDuration: "P1Y", unitText: "year" } : {}),
       });
     }
     if (subService.priceUsdt > 0) {
@@ -166,7 +164,6 @@ export function serviceJsonLd(service: Service): Record<string, unknown> {
         "@type": "UnitPriceSpecification",
         price: subService.priceUsdt,
         priceCurrency: "USDT",
-        ...(isYearly ? { billingDuration: "P1Y", unitText: "year" } : {}),
       });
     }
 
@@ -197,7 +194,7 @@ export function serviceJsonLd(service: Service): Record<string, unknown> {
     url,
     provider: { "@id": organizationId() },
     areaServed: ["Pakistan", "United States", "United Kingdom", "United Arab Emirates"],
-    ...(isYearly && subServices.length > 0
+    ...(isCrm && subServices.length > 0
       ? { offers: subServices.map(offer) }
       : pkrPrices.length > 0
       ? {

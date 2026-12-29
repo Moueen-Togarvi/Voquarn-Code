@@ -20,12 +20,6 @@ type ServiceDetailPageProps = {
 // Matches the "Best for SaaS" / "Most Popular" badges used in services-toggle.tsx.
 const featuredSubServiceIds = new Set(["ecommerce-web", "saas-web", "saas-app", "full-saas", "custom-crm"]);
 
-const servicePlans: Record<string, { unit: string }> = {
-  "crm-systems": {
-    unit: "/year",
-  },
-};
-
 export async function generateStaticParams() {
   const services = await getServices();
   return services.map((service) => ({ id: service.id }));
@@ -165,7 +159,6 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
             <div className="grid border-l border-t border-[var(--line)] md:grid-cols-2 lg:grid-cols-3">
               {service.subServices.map((sub) => {
                 const featured = featuredSubServiceIds.has(sub.id);
-                const plan = servicePlans[service.id] ?? null;
                 return (
                   <article
                     key={sub.id}
@@ -184,10 +177,9 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
                     <p className="mt-6 text-[2rem] font-medium leading-none tracking-[-0.04em]">
                       <span className="mr-1 align-top text-[12px] font-normal tracking-normal text-[var(--ink-2)]">PKR</span>
                       {sub.pricePkr ? sub.pricePkr.toLocaleString("en-US") : "On request"}
-                      {plan ? <span className="text-[13px] font-normal tracking-normal text-[var(--ink-2)]">{plan.unit}</span> : null}
                     </p>
                     <p className="mt-1 text-[12px] text-[var(--ink-2)]">
-                      Starting from{sub.priceUsdt ? ` · USDT ${sub.priceUsdt.toLocaleString()}${plan?.unit ?? ""}` : ""}
+                      Starting from{sub.priceUsdt ? ` · USDT ${sub.priceUsdt.toLocaleString()}` : ""}
                     </p>
                     <ul className="mt-6 border-b border-[var(--line)]">
                       {sub.features.slice(0, 5).map((feature) => (

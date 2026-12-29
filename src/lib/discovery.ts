@@ -24,7 +24,7 @@ export function startingPrice(service?: Service) {
   if (!first) return "Request a quote based on your scope, integrations and support needs.";
   const prices = [first.pricePkr > 0 && "PKR " + first.pricePkr.toLocaleString("en-US"),
     first.priceUsdt > 0 && "USDT " + first.priceUsdt.toLocaleString("en-US")].filter(Boolean);
-  return first.name + " starts at " + prices.join(" / ") + (service?.id === "crm-systems" ? " per year." : ".");
+  return first.name + " starts at " + prices.join(" / ") + ".";
 }
 
 export function serviceForTopic(topic: string) {
