@@ -1,6 +1,6 @@
 ---
 title: CS Department CRM
-order: 17
+order: 16
 category: Web Development
 outcome: Manages students, faculty, courses, timetables, attendance, results and final year projects through coordinator, faculty and student accounts.
 stack:

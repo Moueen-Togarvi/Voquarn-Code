@@ -1,6 +1,6 @@
 ---
 title: Aria Intake Engine
-order: 18
+order: 17
 category: AI Solutions
 outcome: Guides each conversation through set steps so details are never asked for twice, with an admin dashboard for reviewing every lead.
 stack:

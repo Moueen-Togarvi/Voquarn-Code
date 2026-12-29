@@ -1,6 +1,6 @@
 ---
 title: Barqway
-order: 19
+order: 18
 category: Web Development
 outcome: Presents the fleet, routes, destinations and services, with a trip search and booking form for pilgrims.
 stack:
