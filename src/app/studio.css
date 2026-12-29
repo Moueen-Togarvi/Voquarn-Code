@@ -348,7 +348,8 @@
 @media (min-width: 640px) {
   .ed-timeline .ed-step {
     display: grid;
-    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 24px;
     align-items: start;
   }
   .ed-timeline .ed-step p {
