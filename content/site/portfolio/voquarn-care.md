@@ -9,7 +9,7 @@ stack:
   - PostgreSQL
   - Prisma
 liveUrl: https://voquarn-care.vercel.app
-imageUrl: /uploads/voquarn-care-portfolio.jpg
+imageUrl: /uploads/voquarn-care-portfolio.png
 ---
 
 A healthcare platform that puts five products behind one account: hospital management, pharmacy point of sale, lab reporting, quick invoicing and a private clinic tool.
