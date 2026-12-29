@@ -20,7 +20,6 @@ import {
   getClientLogos,
   getBlogPosts,
   getSiteSettings,
-  getStats,
 } from "@/lib/data";
 
 const pageTitle = "Web, Apps, Games & Motion Graphics | Voquarn Code";
@@ -70,7 +69,7 @@ const processSteps = [
 ];
 
 export default async function HomePage() {
-  const [services, portfolioItems, testimonials, faqItems, clientLogos, posts, settings, stats] =
+  const [services, portfolioItems, testimonials, faqItems, clientLogos, posts, settings] =
     await Promise.all([
       getServices(),
       getPortfolioItems(),
@@ -79,7 +78,6 @@ export default async function HomePage() {
       getClientLogos(),
       getBlogPosts(),
       getSiteSettings(),
-      getStats(),
     ]);
   const work = portfolioItems.filter((item) => item.imageUrl);
   const socials = [
@@ -118,11 +116,17 @@ export default async function HomePage() {
           <p className="mt-6 max-w-[38rem] text-[clamp(1.4rem,2.6vw,1.875rem)] leading-[1.45] tracking-[-0.035em] text-[var(--ink-2)]" data-speakable>
             Voquarn Code is a Pakistan-based studio for{" "}
             <span className="inline-flex max-w-full items-center gap-2 align-middle">
-              <strong className="whitespace-nowrap font-medium text-[var(--ink)]">game development,</strong>
+              <strong className="ed-hero-service ed-hero-service--game whitespace-nowrap">game development,</strong>
               <GamesSpotlight />
             </span>{" "}
-            <strong className="font-medium text-[var(--ink)]">websites, mobile apps and SaaS, plus</strong>{" "}
-            <Link href="/services/motion-graphics" className="ed-hero-highlight">Motion Graphics &amp; Animation &amp; SaaS Explainer Videos</Link>
+            <strong className="ed-hero-service ed-hero-service--web">websites</strong>{", "}
+            <strong className="ed-hero-service ed-hero-service--apps">mobile apps</strong>{", and "}
+            <strong className="ed-hero-service ed-hero-service--saas">SaaS</strong>{", plus "}
+            <Link href="/services/motion-graphics" className="ed-hero-service-link">
+              <span className="ed-hero-service ed-hero-service--motion">Motion Graphics</span>{" & "}
+              <span className="ed-hero-service ed-hero-service--animation">Animation</span>{" & "}
+              <span className="ed-hero-service ed-hero-service--explainer">SaaS Explainer Videos</span>
+            </Link>
             {", serving businesses locally and worldwide."}
           </p>
           <div className="ed-cta mt-6 flex flex-wrap gap-4 text-sm text-[var(--ink-2)]">
@@ -168,22 +172,6 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
-
-      {stats.length > 0 && (
-        <section className="ed-section" aria-label="Studio in numbers">
-          <div className="ed-numbers-row">
-            <h2 className="n-h2">By the numbers</h2>
-            <dl>
-              {stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt>{stat.label}</dt>
-                  <dd>{stat.value}{stat.suffix}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-      )}
 
       {clientLogos.length ? (
         <section id="trusted" className="ed-section">

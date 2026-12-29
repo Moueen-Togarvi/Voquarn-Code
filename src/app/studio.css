@@ -147,20 +147,28 @@
   letter-spacing: 0;
   color: var(--ink-2);
 }
-.ed-hero-highlight {
-  padding: 0.08em 0.22em;
-  border-radius: 0.2em;
-  background: #d9f570;
-  color: #17210e;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  font-size: inherit;
-  font-weight: 700;
+.ed-hero-service {
+  font-weight: 600;
 }
-.ed-hero-highlight:hover {
-  background: #c5ec4f;
+.ed-hero-service--game { color: #73cdc2; }
+.ed-hero-service--web { color: #8bb6ea; }
+.ed-hero-service--apps { color: #d4b1e6; }
+.ed-hero-service--saas { color: #e8b982; }
+.ed-hero-service--motion { color: #89d0dc; }
+.ed-hero-service--animation { color: #c9b1e7; }
+.ed-hero-service--explainer { color: #badb8b; }
+:root.light .ed-hero-service--game { color: #146e69; }
+:root.light .ed-hero-service--web { color: #285e9b; }
+:root.light .ed-hero-service--apps { color: #795395; }
+:root.light .ed-hero-service--saas { color: #8a561f; }
+:root.light .ed-hero-service--motion { color: #176e83; }
+:root.light .ed-hero-service--animation { color: #765091; }
+:root.light .ed-hero-service--explainer { color: #557929; }
+.ed-hero-service-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
 }
-.ed-hero-highlight:focus-visible {
+.ed-hero-service-link:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -216,46 +224,6 @@
 .ed-section {
   margin-top: 88px;
   scroll-margin-top: 64px;
-}
-.ed-numbers-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 32px;
-  row-gap: 12px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-}
-.ed-numbers-row .n-h2 {
-  flex: none;
-  font-size: 1.875rem;
-}
-.ed-numbers-row dl {
-  display: flex;
-  flex: 1 1 18rem;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-evenly;
-  min-width: 0;
-  gap: 10px 0;
-}
-.ed-numbers-row dl > div {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  white-space: nowrap;
-}
-.ed-numbers-row dd {
-  order: -1;
-  font-size: 1.625rem;
-  font-weight: 500;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-.ed-numbers-row dt {
-  font-size: 0.8125rem;
-  color: var(--ink-2);
 }
 .ed-groups {
   border-top: 2px dotted color-mix(in srgb, var(--ink) 24%, transparent);
