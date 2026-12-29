@@ -7,7 +7,7 @@ stack:
   - React
   - Node.js
   - Express
-  - MongoDB
+  - PostgreSQL
 liveUrl: https://hms-cms-ashy.vercel.app
 imageUrl: /uploads/city-care-hms-portfolio.jpg
 ---
