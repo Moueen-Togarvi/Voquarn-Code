@@ -17,7 +17,6 @@ export function BlogCover({ title, category, className = "" }: {
     <span className={`blog-cover ${className}`} aria-hidden="true">
       <Image src="/blog-cover-grey.png" alt="" fill sizes="(min-width: 720px) 688px, 114px" className="blog-cover__image" />
       <span className="blog-cover__title">{shortBlogTitle(title)}</span>
-      <Image src="/blog-cover-grey.png" alt="" fill sizes="(min-width: 720px) 688px, 114px" className="blog-cover__orb" />
       <span className="blog-cover__tag">{category}</span>
     </span>
   );

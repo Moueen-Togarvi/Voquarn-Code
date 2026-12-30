@@ -777,7 +777,7 @@
   background: #fff;
   color: #f4f4f4;
 }
-.blog-cover__image, .blog-cover__orb { object-fit: cover; }
+.blog-cover__image { object-fit: cover; }
 .blog-cover__image { z-index: 0; }
 .blog-cover__title {
   position: absolute;
@@ -792,10 +792,6 @@
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
-}
-.blog-cover__orb {
-  z-index: 2;
-  clip-path: ellipse(14% 25% at 50% 31%);
 }
 .blog-cover__tag {
   position: absolute;

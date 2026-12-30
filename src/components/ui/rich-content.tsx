@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 type RichNode = {
   type?: string;
@@ -111,19 +111,14 @@ function Node({ node, nodeKey, headingAnchor }: { node: RichNode; nodeKey: strin
   }
 }
 
-export function RichContent({ content, middleSlot }: { content: Record<string, unknown>[]; middleSlot?: ReactNode }) {
+export function RichContent({ content }: { content: Record<string, unknown>[] }) {
   const nodes = content as RichNode[];
   const ids = headingIds(nodes);
-  const insertAfter = Math.ceil(nodes.length / 2);
   return (
     <div className="blog-content">
       {nodes.map((node, index) => (
-        <Fragment key={index}>
-          <Node node={node} nodeKey={String(index)} headingAnchor={ids[index]} />
-          {middleSlot && index + 1 === insertAfter ? middleSlot : null}
-        </Fragment>
+        <Node key={index} node={node} nodeKey={String(index)} headingAnchor={ids[index]} />
       ))}
-      {nodes.length === 0 ? middleSlot : null}
     </div>
   );
 }
