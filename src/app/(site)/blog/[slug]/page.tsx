@@ -12,7 +12,7 @@ import { articleKeywordCluster } from "@/lib/seo-keywords";
 import { blogPostJsonLd } from "@/lib/schema";
 import { serviceForTopic } from "@/lib/discovery";
 import { getSiteUrl } from "@/lib/site-url";
-import { AdsterraNative } from "@/components/ui/adsterra-native";
+import { AdSenseUnit } from "@/components/ui/adsense-unit";
 
 function byline(post: { studioByline?: boolean }) {
   return post.studioByline ? { name: "Voquarn Code", url: "/about" } : { name: "Moueen Togarvi", url: "/ceo" };
@@ -143,13 +143,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </details>
           ) : null}
 
-          <AdsterraNative key={post.slug + "-start"} placement={"blog-" + post.slug + "-start"} />
-
           {hasRichContent ? (
-            <RichContent
-              content={post.content!}
-              middleSlot={<AdsterraNative key={post.slug + "-middle"} placement={"blog-" + post.slug + "-middle"} />}
-            />
+            <RichContent content={post.content!} />
           ) : post.sections?.length ? (
             <div className="n-prose">{post.sections.map((section, index) => <p key={index}>{section}</p>)}</div>
           ) : null}
@@ -196,7 +191,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </aside>
         ) : null}
       </div>
-      <AdsterraNative key={post.slug + "-end"} placement={"blog-" + post.slug + "-end"} />
+      <AdSenseUnit key={post.slug} placement={"blog-" + post.slug} />
     </>
   );
 }

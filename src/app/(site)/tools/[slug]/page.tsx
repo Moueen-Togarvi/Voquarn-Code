@@ -13,7 +13,7 @@ import {
 import { Directory } from "@/components/tools/directory";
 import { abs, DirectorySchema, Schema } from "@/components/tools/schema";
 import Workspace from "@/components/tools/workspace";
-import { AdsterraNative } from "@/components/ui/adsterra-native";
+import { AdSenseUnit } from "@/components/ui/adsense-unit";
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return [...groups, ...toolsCatalog.map((t) => t.slug)].map((slug) => ({
@@ -44,7 +44,7 @@ export default async function ToolPage({ params }: Props) {
       <>
         <DirectorySchema category={slug} />
         <Directory category={slug} />
-        <AdsterraNative placement={"tools-category-" + slug} />
+        <AdSenseUnit placement={"tools-category-" + slug} />
       </>
     );
   const t = bySlug.get(slug);
@@ -91,7 +91,6 @@ export default async function ToolPage({ params }: Props) {
       </h1>
       <p>{t.description}</p>
       <Workspace key={slug} tool={t} />
-      <AdsterraNative key={"tool-ad-" + slug} placement={"tool-" + slug} />
       <div className="vt-guide">
         <div>
           <h2>Using {t.name}</h2>
@@ -148,6 +147,7 @@ export default async function ToolPage({ params }: Props) {
             : "SaaS development"}{" "}
         services <ArrowUpRight />
       </Link>
+      <AdSenseUnit key={slug} placement={"tool-" + slug} />
     </div>
   );
 }

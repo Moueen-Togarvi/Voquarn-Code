@@ -9,7 +9,7 @@ import {
 import { buildMetadata, parseBlogPage } from "@/lib/metadata";
 import { blogJsonLd } from "@/lib/schema";
 import { getBlogPosts } from "@/lib/data";
-import { AdsterraNative } from "@/components/ui/adsterra-native";
+import { AdSenseUnit } from "@/components/ui/adsense-unit";
 
 const pageTitle = "Voquarn Code Blog | Game Development, AI, Web & Sport";
 const pageDescription =
@@ -114,10 +114,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         query={query}
         activeTopic={activeTopic?.value ?? null}
       />
-      <AdsterraNative
-        key={query + ":" + requestedTopic + ":" + currentPage}
-        placement="blog-index"
-      />
+      <AdSenseUnit key={query + ":" + requestedTopic + ":" + currentPage} placement="blog-index" />
     </>
   );
 }

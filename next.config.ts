@@ -7,9 +7,6 @@ const imageHosts = (process.env.IMAGE_REMOTE_HOSTS || "images.unsplash.com,api.d
   .map((host) => host.trim().toLowerCase())
   .filter((host) => /^[a-z0-9.-]+$/.test(host));
 
-const adsterraOrigin = "https://bauval.org";
-const adsterraFrameOrigin = "https://cdn.cloudvideosa.com";
-
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://connect.facebook.net https://analytics.tiktok.com https://www.googletagmanager.com https://va.vercel-scripts.com`,
@@ -27,14 +24,17 @@ const contentSecurityPolicy = [
   "object-src 'none'",
   "upgrade-insecure-requests",
 ].join("; ");
-const adsterraContentSecurityPolicy = contentSecurityPolicy
+// Only Blog and Tools load AdSense; keep its known origins off other routes.
+const adsenseContentSecurityPolicy = contentSecurityPolicy
   .split("; ")
   .map((directive) =>
-    directive.startsWith("script-src ") || directive.startsWith("connect-src ")
-      ? directive + " " + adsterraOrigin
-      : directive.startsWith("frame-src ")
-        ? directive + " " + adsterraOrigin + " " + adsterraFrameOrigin
-        : directive,
+    directive.startsWith("script-src ")
+      ? directive + " https://pagead2.googlesyndication.com"
+      : directive.startsWith("img-src ") || directive.startsWith("connect-src ")
+        ? directive + " https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net"
+        : directive.startsWith("frame-src ")
+          ? directive + " https://googleads.g.doubleclick.net https://tpc.googlesyndication.com"
+          : directive,
   )
   .join("; ");
 
@@ -149,7 +149,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: adsterraContentSecurityPolicy,
+            value: adsenseContentSecurityPolicy,
           },
         ],
       },
@@ -158,7 +158,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Content-Security-Policy",
-            value: adsterraContentSecurityPolicy,
+            value: adsenseContentSecurityPolicy,
           },
         ],
       },
