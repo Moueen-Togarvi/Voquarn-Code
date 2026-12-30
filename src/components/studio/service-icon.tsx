@@ -1,6 +1,8 @@
-import { Clapperboard, Database, Gamepad2, Globe, Layers, Palette, ShoppingCart, Smartphone, Sparkles, type LucideIcon } from "lucide-react";
+import { Clapperboard, SearchCheck, ScanSearch, Database, Gamepad2, Globe, Layers, Palette, ShoppingCart, Smartphone, Sparkles, type LucideIcon } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
+  aeo: SearchCheck,
+  geo: ScanSearch,
   "web-dev": Globe,
   "app-dev": Smartphone,
   "game-dev": Gamepad2,

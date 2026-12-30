@@ -6,6 +6,8 @@ const locationKeywords = [
 ];
 
 const serviceClusters: Array<{ match: RegExp; keywords: string[] }> = [
+  { match: /answer engine optimization|\baeo\b/i, keywords: ["answer engine optimization services", "AI answer accuracy review", "AEO services Pakistan"] },
+  { match: /generative engine optimization|\bgeo\b/i, keywords: ["generative engine optimization services", "AI search visibility audit", "GEO services Pakistan"] },
   {
     match: /motion|animation|explainer|video/i,
     keywords: [

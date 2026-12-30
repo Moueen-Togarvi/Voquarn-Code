@@ -26,9 +26,9 @@ function fromPrice(service: Service) {
   return "On request";
 }
 
-const pageTitle = "Web, App, Game & Motion Graphics Services | Voquarn Code";
+const pageTitle = "Web, App, Game, Motion Graphics, AEO & GEO Services | Voquarn Code";
 const pageDescription =
-  "Explore Voquarn Code services for websites, mobile apps, SaaS products, games, and motion graphics videos.";
+  "Explore Voquarn Code services for websites, mobile apps, SaaS products, games, motion graphics videos, answer engine optimization, and generative engine optimization.";
 const pageKeywords = [
   "web development services Pakistan",
   "mobile app development services",
@@ -39,6 +39,8 @@ const pageKeywords = [
   "UI UX design services Pakistan",
   "digital transformation agency Pakistan",
   "motion graphics video production Pakistan",
+  "answer engine optimization services Pakistan",
+  "generative engine optimization services Pakistan",
 ];
 
 export const metadata = buildMetadata(

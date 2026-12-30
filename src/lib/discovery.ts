@@ -24,6 +24,8 @@ export function startingPrice(service?: Service) {
 }
 
 export function serviceForTopic(topic: string) {
+  if (/answer engine optimization|\baeo\b/i.test(topic)) return "aeo";
+  if (/generative engine optimization|ai search visibility|llm citation|\bgeo\b/i.test(topic)) return "geo";
   if (/\b(game|games|gaming|unity|godot)\b/i.test(topic)) return "game-dev";
   if (/motion graphics|explainer video|product launch video|demo animation|after effects/i.test(topic)) return "motion-graphics";
   if (/e-?commerce|shopify|online store|woocommerce/i.test(topic)) return "ecommerce";
@@ -38,6 +40,8 @@ export function portfolioAnswer(items: PortfolioItem[]) {
 }
 
 export const buyerQuestions: Record<string, [string, string]> = {
+  aeo: ["What do you need to review our answers?", "Share the pages buyers visit before contacting you, recurring sales questions and approved pricing or scope details. We use them to identify missing answers and conflicting claims."],
+  geo: ["How do you measure AI visibility?", "We agree on buyer prompts and markets, record the sources each answer cites and check whether it describes your business accurately. We repeat the prompts after changes to compare observations."],
   "web-dev": ["Do I need a website or a web app?", "A website works for publishing services and collecting enquiries. Choose a web app when customers need accounts, saved data or a dashboard."],
   "app-dev": ["When is a mobile app worth building?", "An app makes sense when customers return often or need phone features such as notifications, a camera or offline access. A responsive website can cover occasional visits."],
   "game-dev": ["What should a first playable prototype include?", "Pick a target device, one level and one action players repeat. Test controls, feedback and performance before investing in more levels or final art."],

@@ -79,6 +79,8 @@ export function siteIdentityJsonLd(site: SiteSettings): JsonLdData {
           "AI app development",
           "Brand and interface design",
           "Motion graphics and video production",
+          "Answer engine optimization",
+          "Generative engine optimization",
         ],
       },
       {
