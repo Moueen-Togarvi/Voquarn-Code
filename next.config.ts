@@ -30,9 +30,11 @@ const adsenseContentSecurityPolicy = contentSecurityPolicy
   .map((directive) =>
     directive.startsWith("script-src ")
       ? directive + " https://pagead2.googlesyndication.com"
-      : directive.startsWith("img-src ") || directive.startsWith("connect-src ")
-        ? directive + " https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net"
-        : directive.startsWith("frame-src ")
+      : directive.startsWith("connect-src ")
+        ? directive + " https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://ep1.adtrafficquality.google"
+        : directive.startsWith("img-src ")
+          ? directive + " https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net"
+          : directive.startsWith("frame-src ")
           ? directive + " https://googleads.g.doubleclick.net https://tpc.googlesyndication.com"
           : directive,
   )

@@ -22,7 +22,7 @@ export function AdSenseUnit({ placement }: { placement: string }) {
   }, []);
 
   return (
-    <aside className="mx-auto my-10 w-full max-w-[728px] px-4" aria-label="Advertisement" data-ad-placement={placement}>
+    <aside className="voquarn-ad-placement mx-auto my-10 w-full max-w-[728px] px-4" aria-label="Advertisement" data-ad-placement={placement}>
       <Script
         id="voquarn-adsense"
         src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
