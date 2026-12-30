@@ -102,8 +102,8 @@ async function main() {
   assert.ok(!("image" in blogPostJsonLd({ ...post, coverImage: null })));
   const about = buildMetadata("About", "Studio", "/about");
   assert.ok(JSON.stringify(about.robots).includes('"max-image-preview":"none"'));
-  assert.equal(about.openGraph?.images, undefined);
-  assert.equal(about.twitter?.images, undefined);
+  assert.ok(JSON.stringify(about.openGraph?.images).includes("/studio-preview.png"));
+  assert.ok(JSON.stringify(about.twitter?.images).includes("/studio-preview.png"));
   const pricedService: Service = {
     id: "crm-systems", title: "CRM systems", description: "Business CRM", deliverables: [],
     subServices: [{ id: "clinic", name: "Clinic CRM", description: "Clinic workflow", features: [], pricePkr: 15000, priceUsdt: 50 }],

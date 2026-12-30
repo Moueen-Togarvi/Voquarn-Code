@@ -86,4 +86,4 @@ Use the [AI quality monitoring approach](/blog/ai-quality-monitoring-architectur
 
 Place the candidate value beside the relevant page region. Show the original text, the field label and the calculation that produced the exception. Keep an option to mark the document unreadable. Asking someone to type an invented value just to close a queue teaches the system the wrong lesson.
 
-Before enabling an [automated workflow](/services/ai-automation), run a shadow batch beside ordinary processing. Compare corrections, total reviewer time and unresolved exceptions. An extraction tool earns its place when it helps the reviewer find the 5,000 stamp and understand exactly why it matters.
+Before enabling an [automated workflow](/blog/ai-automation-cost-pakistan-workflow-budget-2026), run a shadow batch beside ordinary processing. Compare corrections, total reviewer time and unresolved exceptions. An extraction tool earns its place when it helps the reviewer find the 5,000 stamp and understand exactly why it matters.

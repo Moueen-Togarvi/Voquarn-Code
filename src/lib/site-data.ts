@@ -31,6 +31,8 @@ export type PortfolioItem = {
   liveUrl: string;
   imageUrl: string;
   videoUrl?: string;
+  uploadDate?: string;
+  duration?: string;
 };
 
 export type TeamMember = {
@@ -87,6 +89,7 @@ export type FaqItem = {
 };
 
 export type JobOpening = {
+  datePosted?: string;
   id: number;
   title: string;
   department: string;

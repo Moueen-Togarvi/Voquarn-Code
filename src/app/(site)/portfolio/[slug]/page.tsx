@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/json-ld";
+import { absoluteUrl } from "@/lib/schema";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { PageIntro, Section } from "@/components/studio/page-intro";
@@ -24,6 +26,11 @@ export default async function CaseStudy(props: Props) {
   const path = "/portfolio/" + p.slug;
   const service = serviceForTopic(p.category);
   return <>
+    {p.videoUrl && p.uploadDate && <JsonLd data={{
+      "@context": "https://schema.org", "@type": "VideoObject", name: p.title,
+      description: p.summary, thumbnailUrl: absoluteUrl(p.imageUrl), uploadDate: p.uploadDate,
+      duration: p.duration, contentUrl: absoluteUrl(p.videoUrl), mainEntityOfPage: absoluteUrl(path),
+    }} />}
     <PageStructuredData path={path} name={p.title} description={p.summary}
       breadcrumbs={[{name:"Home",path:"/"},{name:"Portfolio",path:"/portfolio"},{name:p.title,path}]} />
     <PageIntro eyebrow={p.category} title={[p.title]} intro={p.summary}>

@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/json-ld";
+import { absoluteUrl } from "@/lib/schema";
 import { notFound } from "next/navigation";
 import { getJobOpenings, localPreview } from "@/lib/data";
 import { buildMetadata } from "@/lib/metadata";
@@ -21,6 +23,14 @@ export default async function Job(props:Props) {
   const j = await opening(props);
   const path = "/careers/" + j.id;
   return <>
+    {!localPreview && j.datePosted && <JsonLd data={{
+      "@context": "https://schema.org", "@type": "JobPosting", title: j.title,
+      description: j.description, datePosted: j.datePosted, url: absoluteUrl(path),
+      hiringOrganization: { "@type": "Organization", name: "Voquarn Code", sameAs: absoluteUrl("/") },
+      employmentType: j.type === "Full-time" ? "FULL_TIME" : undefined,
+      jobLocationType: j.location.startsWith("Remote") ? "TELECOMMUTE" : undefined,
+      applicantLocationRequirements: j.location === "Remote (Pakistan only)" ? { "@type": "Country", name: "Pakistan" } : undefined,
+    }} />}
     <PageStructuredData name={j.title} path={path} description={j.description}
       breadcrumbs={[{name:"Home",path:"/"},{name:"Careers",path:"/careers"},{name:j.title,path}]} />
     <PageIntro eyebrow={j.department} title={[j.title]} intro={[j.location, j.type, j.salary].filter(Boolean).join(" · ")} />

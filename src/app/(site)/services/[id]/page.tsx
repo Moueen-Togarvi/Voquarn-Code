@@ -44,32 +44,16 @@ export async function generateMetadata({ params }: ServiceDetailPageProps) {
   );
 }
 
-// Match portfolio items to a service by comparing keywords in the service title
-// against portfolio categories, since service files don't carry
-// a fixed foreign key to portfolio categories.
-function getRelatedWork(serviceTitle: string, portfolioItems: PortfolioItem[]) {
-  const title = serviceTitle.toLowerCase();
-  const keywordToCategory: [string, PortfolioItem["category"]][] = [
-    ["motion", "Motion Graphics"],
-    ["video", "Motion Graphics"],
-    ["game", "Game Development"],
-    ["ai", "AI Solutions"],
-    ["design", "Graphic Design"],
-    ["app", "App Development"],
-    ["ecommerce", "Ecommerce"],
-    ["crm", "Web Development"],
-    ["saas", "Web Development"],
-    ["web", "Web Development"],
-  ];
+const projectSlugs: Record<string, string[]> = {
+  "crm-systems": ["cs-department-crm", "dairy-farm-management", "city-care-hms"],
+  "saas-apps": ["voquarn-care", "sightline"],
+  "web-dev": ["sunrise-path", "barqway", "gpgc-bahawalnagar"],
+};
 
-  for (const [keyword, category] of keywordToCategory) {
-    if (title.includes(keyword)) {
-      const matches = portfolioItems.filter((item) => item.category === category);
-      if (matches.length > 0) return matches.reverse();
-    }
-  }
-
-  return portfolioItems.slice(-4).reverse();
+function getRelatedWork(id: string, items: PortfolioItem[]) {
+  const selected = projectSlugs[id];
+  if (selected) return items.filter(item => selected.includes(item.slug));
+  return items.filter(item => serviceForTopic(item.category) === id);
 }
 
 export default async function ServiceDetailPage({ params }: ServiceDetailPageProps) {
@@ -84,11 +68,14 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
     notFound();
   }
 
-  const relatedWork = getRelatedWork(service.title, portfolioItems);
+  const relatedWork = getRelatedWork(id, portfolioItems);
   const pageKeywords = serviceKeywordCluster(service.title, service.id);
   const guides = (await getBlogPosts()).filter(p => serviceForTopic(p.title) === id).slice(0, 3);
   const buyer = buyerQuestions[id];
+  const firstPackage = service.subServices?.[0];
   const serviceFaqs = [
+    ...(firstPackage ? [{ question: `What does the ${firstPackage.name} package include?`, answer: firstPackage.features.join("; ") + "." }] : []),
+    { question: "When can we expect delivery?", answer: id === "web-dev" ? "Basic sites typically take 2–3 weeks. We confirm the schedule after reviewing your pages and content." : id === "saas-apps" ? "Custom web apps and SaaS products typically take 4–8 weeks depending on scope. We confirm milestones before development." : `Share your scope for ${service.title.toLowerCase()} and your required launch date. We confirm the delivery schedule before work begins.` },
 
     { question: `Can international clients hire Voquarn Code for ${service.title.toLowerCase()}?`, answer: `Yes. Voquarn Code is based in ${site.location} and works with clients in Pakistan and internationally. Use the contact page to discuss your market, project requirements, and preferred communication schedule.` },
     { question: `How is ${service.title.toLowerCase()} priced?`, answer: startingPrice(service) + " Confirm deliverables, revisions and support before work starts." },
@@ -223,7 +210,10 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
               </ULink>
             </div>
             {id === "motion-graphics" ? (
-              <FeaturedVideos items={relatedWork.filter((item) => item.videoUrl)} />
+              <>
+                <FeaturedVideos items={relatedWork} />
+                <ul className="mt-6 flex flex-wrap gap-5">{relatedWork.map(item => <li key={item.slug}><ULink href={`/portfolio/${item.slug}`}>{item.title}</ULink></li>)}</ul>
+              </>
             ) : (
               <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
                 {relatedWork.slice(0, 4).map((item) => (

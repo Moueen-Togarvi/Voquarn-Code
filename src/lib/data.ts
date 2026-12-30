@@ -56,6 +56,8 @@ export const getPortfolioItems = cache(async (): Promise<PortfolioItem[]> => {
     liveUrl: entry.optionalText("liveUrl"),
     imageUrl: entry.optionalText("imageUrl"),
     videoUrl: entry.optionalText("videoUrl"),
+    uploadDate: entry.optionalText("uploadDate"),
+    duration: entry.optionalText("duration"),
   }));
 });
 
@@ -107,6 +109,7 @@ export const getJobOpenings = cache(async (): Promise<JobOpening[]> => {
   if (localPreview) return previewJobOpenings;
   return (await readSiteCollection("careers")).map((entry) => ({
     id: entry.number("id"),
+    datePosted: entry.optionalText("datePosted"),
     title: entry.text("title"),
     department: entry.text("department"),
     location: entry.text("location"),

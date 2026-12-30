@@ -64,7 +64,7 @@ export default async function AboutPage() {
           {facts.map(([label, value]) => (
             <div key={label} className="ed-group !py-3.5">
               <dt className="text-[var(--ink-2)]">{label}</dt>
-              <dd className="font-medium">{value}</dd>
+              <dd className="font-medium">{label === "Based in" ? <Link className="n-link" href="/locations/bahawalnagar">{value}</Link> : value}</dd>
             </div>
           ))}
         </dl>

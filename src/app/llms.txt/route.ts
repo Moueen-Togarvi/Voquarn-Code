@@ -63,7 +63,9 @@ export async function GET() {
   lines.push(`- Email: ${site.email}`);
   lines.push(`- Phone: ${site.phone}`);
   lines.push(`- WhatsApp: https://wa.me/${site.whatsapp}`);
-  lines.push(`- LinkedIn: ${site.socials.linkedin}`);
+  for (const [platform, url] of Object.entries(site.socials)) {
+    if (url) lines.push(`- ${platform}: ${url}`);
+  }
   lines.push("");
 
   // ── Concise entity facts for direct answers and citations ──

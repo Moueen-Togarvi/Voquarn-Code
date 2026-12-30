@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ContactPanel } from "@/components/ui/contact-panel";
 import { PageStructuredData } from "@/components/seo/page-structured-data";
@@ -85,7 +86,7 @@ export default async function ContactPage() {
 
           <div className="contact-story-bottom">
             <div className="contact-story-meta">
-              <span>{site.location}</span>
+              <Link href="/locations/bahawalnagar" className="n-link">{site.location}</Link>
               <span>Pakistan · Worldwide</span>
             </div>
           </div>

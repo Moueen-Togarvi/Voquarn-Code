@@ -52,17 +52,6 @@ function BlogRow({ post }: { post: BlogExplorerPost }) {
   );
 }
 
-function paginationItems(currentPage: number, totalPages: number) {
-  const pages = new Set([1, totalPages, currentPage - 1, currentPage, currentPage + 1]);
-  const visiblePages = [...pages].filter((page) => page > 0 && page <= totalPages).sort((a, b) => a - b);
-  const items: Array<number | "ellipsis"> = [];
-  visiblePages.forEach((page, index) => {
-    if (index > 0 && page - visiblePages[index - 1] > 1) items.push("ellipsis");
-    items.push(page);
-  });
-  return items;
-}
-
 function BlogPagination({ currentPage, totalPages, query, topic }: { currentPage: number; totalPages: number; query: string; topic: string | null }) {
   if (totalPages <= 1) return null;
   return (
@@ -75,12 +64,7 @@ function BlogPagination({ currentPage, totalPages, query, topic }: { currentPage
         ) : null}
       </div>
       <div className="flex flex-wrap items-center gap-1">
-        {paginationItems(currentPage, totalPages).map((item, index) =>
-          item === "ellipsis" ? (
-            <span key={`ellipsis-${index}`} className="px-2 text-[var(--ink-2)]" aria-hidden="true">
-              …
-            </span>
-          ) : (
+        {Array.from({ length: totalPages }, (_, index) => index + 1).map(item => (
             <Link
               key={item}
               prefetch={false}
@@ -91,8 +75,7 @@ function BlogPagination({ currentPage, totalPages, query, topic }: { currentPage
             >
               {item}
             </Link>
-          ),
-        )}
+          ))}
       </div>
       <div className="min-w-24 text-right">
         {currentPage < totalPages ? (
